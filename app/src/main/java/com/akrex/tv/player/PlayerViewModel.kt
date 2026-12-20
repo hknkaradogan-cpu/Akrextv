@@ -2,6 +2,7 @@ package com.akrex.tv.player
 
 import android.app.Application
 import android.net.Uri
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -86,6 +87,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                         if (it.status == PlayStatus.ERROR) it else it.copy(status = PlayStatus.LOADING)
                     }
                     Player.STATE_READY -> {
+                        Log.i(TAG, "READY id=${_state.value.channel?.id} source=${_state.value.sourceIndex}")
                         networkRetries = 0
                         watchdogJob?.cancel()
                         _state.update {
@@ -111,7 +113,12 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
 
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (isPlaying) Log.i(TAG, "PLAYING id=${_state.value.channel?.id} pos=${player.currentPosition}")
+            }
+
             override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) {
+                if (videoSize.height > 0) Log.i(TAG, "VIDEO id=${_state.value.channel?.id} ${videoSize.width}x${videoSize.height}")
                 _state.update { it.copy(videoHeight = videoSize.height) }
             }
 
@@ -248,6 +255,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun handleError(error: PlaybackException) {
         watchdogJob?.cancel()
+        Log.w(TAG, "PLAYER_ERROR id=${_state.value.channel?.id} code=${error.errorCodeName} ${error.cause?.message ?: ""}")
         when (error.errorCode) {
             PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> {
                 player.seekToDefaultPosition()
@@ -296,6 +304,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
             startSource()
         } else {
             player.stop()
+            Log.w(TAG, "FAILED id=${s.channel?.id} reason=$reason")
             val geo = s.channel?.geo
             _state.update {
                 it.copy(status = PlayStatus.ERROR, reconnecting = false,
@@ -334,6 +343,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         private const val MAX_NETWORK_RETRIES = 4
+        private const val TAG = "AkrexPlayer"
         const val DEFAULT_UA =
             "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36 AkrexTV"
     }

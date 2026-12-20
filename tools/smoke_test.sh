@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# AKREX TV emülatör testi: uygulamayı açar, ekran görüntüsü alır ve gerçek kanalları tek tek oynatır.
+set -u
+APK="$1"; PKG="$2"; IDS="$3"
+mkdir -p shots
+adb root >/dev/null 2>&1; sleep 3
+adb install -r "$APK"
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb logcat -c
+adb shell am start -W -n "$PKG/com.akrex.tv.MainActivity"
+sleep 15
+adb exec-out screencap -p > shots/01_ana_sayfa.png
+adb shell input swipe 540 1700 540 700 500; sleep 3
+adb exec-out screencap -p > shots/02_ana_sayfa_asagi.png
+adb shell input swipe 540 1700 540 700 500; sleep 3
+adb exec-out screencap -p > shots/03_ana_sayfa_alt.png
+# Alt menü: Canlı TV sekmesi (ekranın altında 2. öğe)
+W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
+adb shell input tap $((W*3/10)) $((H-90)); sleep 4
+adb exec-out screencap -p > shots/04_canli_tv.png
+adb shell input tap $((W*9/10)) $((H-90)); sleep 3
+adb exec-out screencap -p > shots/05_ayarlar.png
+
+i=0
+for id in ${IDS//,/ }; do
+  i=$((i+1))
+  adb shell am force-stop "$PKG" >/dev/null 2>&1
+  adb logcat -c
+  adb shell am start -n "$PKG/com.akrex.tv.player.PlayerActivity" --es channel_id "$id" --esal channel_ids "$id" >/dev/null
+  ok=0
+  for t in $(seq 1 30); do
+    sleep 1
+    if adb logcat -d -s AkrexPlayer:I | grep -q "PLAYING id=$id"; then ok=1; break; fi
+    if adb logcat -d -s AkrexPlayer:W | grep -q "FAILED id=$id"; then break; fi
+  done
+  sleep 4
+  safe=$(echo "$id" | tr -c 'A-Za-z0-9._-' '_')
+  adb exec-out screencap -p > "shots/play_${i}_${safe}.png"
+  video=$(adb logcat -d -s AkrexPlayer:I | grep -o "VIDEO id=$id [0-9x]*" | tail -1 | awk '{print $3}')
+  crash=$(adb logcat -d -b crash | grep -c "FATAL EXCEPTION" || true)
+  if [ "$ok" = 1 ]; then echo "OYNADI   $id ${video:-?}" | tee -a shots/result.txt
+  else echo "OYNAMADI $id $(adb logcat -d -s AkrexPlayer:W | tail -2 | tr '\n' ' ')" | tee -a shots/result.txt; fi
+  [ "$crash" != "0" ] && echo "ÇÖKME $id" | tee -a shots/result.txt
+done
+adb logcat -d -b crash > shots/crash_log.txt
+echo "---"; cat shots/result.txt
