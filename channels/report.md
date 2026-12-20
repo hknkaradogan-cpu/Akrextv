@@ -1,21 +1,21 @@
 # AKREX TV yayın test raporu
 
-Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
+Son test: 2026-12-20T19:52:09+00:00 (GitHub Actions, ABD sunucusu)
 
-**Listelenen kanal: 264** (ABD'den doğrulanan: 258, bölge kısıtlı: 6) | Testte başarısız: 52 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 112
+**Listelenen kanal: 316** (ABD'den doğrulanan: 309, bölge kısıtlı: 7) | Testte başarısız: 55 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 112
 
 ## Ülke grubuna göre çalışan kanallar
 
 - ARAB: 30
-- AZ: 6
+- AZ: 14
 - DE: 23
 - ES: 14
 - FR: 22
-- GB: 3
+- GB: 28
 - IT: 21
 - RU: 24
-- TR: 54
-- US: 23
+- TR: 52
+- US: 44
 - WORLD: 44
 
 ## Çalışan kanallar
@@ -46,12 +46,10 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] Sözcü TV (1080p, 1 adres)
 - [TR] A Haber (1080p, 1 adres)
 - [TR] 24 (1080p, 2 adres)
-- [TR] TGRT Haber (?, 1 adres)
 - [TR] Bloomberg HT (1080p, 2 adres)
 - [TR] Ekotürk (720p, 1 adres)
 - [TR] Haber Global (?, 1 adres)
 - [TR] KRT TV (1080p, 1 adres)
-- [TR] Tele 1 (?, 1 adres)
 - [TR] DMAX (1080p, 1 adres)
 - [TR] Minika Çocuk (720p, 2 adres)
 - [TR] Minika Go (720p, 2 adres)
@@ -93,9 +91,55 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [US] World Poker Tour (1080p, 16 adres)
 - [US] Pursuit Up (1080p, 4 adres)
 - [US] Classic Movies Channel (?, 1 adres)
+- [US] Bloomberg TV (2160p, 23 adres)
+- [US] CBS News New York (?, 2 adres)
+- [US] CBS News Los Angeles (?, 3 adres)
+- [US] Cheddar News (1080p, 2 adres)
+- [US] Documentary+ (1080p, 2 adres)
+- [US] PBS Nature (1080p, 4 adres)
+- [US] PBS Antiques Roadshow (1080p, 5 adres)
+- [US] Pluto TV Westerns (?, 2 adres)
+- [US] Pluto TV Comedy (?, 2 adres)
+- [US] Pluto TV Kids (?, 2 adres)
+- [US] Dry Bar Comedy+ (720p, 4 adres)
+- [US] Comedy Dynamics (1080p, 3 adres)
+- [US] MovieSphere (1080p, 9 adres)
+- [US] ARTFLIX Movie Classics (720p, 2 adres)
+- [US] HappyKids (1080p, 2 adres)
+- [US] SportsGrid (1080p, 6 adres)
+- [US] Swerve Sports (720p, 2 adres)
+- [US] Fubo Sports Network (1080p, 2 adres)
+- [US] NBC Sports NOW (1080p, 4 adres)
+- [US] California Music Channel (1080p, 4 adres)
+- [US] 30A Music (720p, 2 adres)
 - [GB] GB News (1080p, 11 adres)
 - [GB] TalkTV (1080p, 1 adres)
 - [GB] Real Wild (1080p, 5 adres)
+- [GB] FIFA+ (1080p, 22 adres)
+- [GB] Eurovision Sport (1080p, 1 adres)
+- [GB] History Hit (1080p, 6 adres)
+- [GB] GREAT! movies (1080p, 2 adres)
+- [GB] GREAT! romance (1080p, 2 adres)
+- [GB] Horse & Country TV (1080p, 3 adres)
+- [GB] NOW Rock (1080p, 6 adres)
+- [GB] Now 80s (1080p, 7 adres)
+- [GB] Now 90s00s (1080p, 5 adres)
+- [GB] Now 70s (720p, 5 adres)
+- [GB] Moonbug Kids (1080p, 4 adres)
+- [GB] Mr Bean Animated (1080p, 8 adres)
+- [GB] Tiny Pop (1080p, 5 adres)
+- [GB] Pop (1080p, 6 adres)
+- [GB] Top Gear (1080p, 11 adres)
+- [GB] Wonder (1080p, 5 adres)
+- [GB] Space Live powered by sen (1080p, 9 adres)
+- [GB] Strongman Champions League (1080p, 8 adres)
+- [GB] Most Haunted (1080p, 3 adres)
+- [GB] talkSPORT (1080p, 1 adres)
+- [GB] That's 80s (?, 1 adres)
+- [GB] Trace UK (720p, 2 adres)
+- [GB] True Crime (1080p, 2 adres)
+- [GB] The Graham Norton Show (1080p, 7 adres)
+- [GB] Teletubbies (720p, 3 adres)
 - [DE] Das Erste (1080p, 2 adres)
 - [DE] ZDF (?, 1 adres)
 - [DE] 3sat (?, 1 adres)
@@ -137,7 +181,7 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [FR] France 3 (1080p, 2 adres)
 - [FR] France 4 (1080p, 1 adres)
 - [FR] France 5 (1080p, 1 adres)
-- [FR] Gulli (1080p, 2 adres)
+- [FR] Gulli (720p, 2 adres)
 - [FR] Melody (720p, 1 adres)
 - [FR] L'Équipe (1080p, 2 adres)
 - [FR] Africa 24 (1080p, 1 adres)
@@ -180,10 +224,10 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [RU] Россия 1 (1080p, 150 adres)
 - [RU] Россия 24 (1080p, 92 adres)
 - [RU] Россия К (1080p, 11 adres)
-- [RU] НТВ (1080p, 9 adres)
+- [RU] НТВ (1080p, 10 adres)
 - [RU] Пятый канал (576p, 2 adres)
 - [RU] Карусель (576p, 5 adres)
-- [RU] Звезда (1080p, 4 adres)
+- [RU] Звезда (1080p, 5 adres)
 - [RU] ТВ Центр (576p, 5 adres)
 - [RU] Мир (1080p, 7 adres)
 - [RU] Мир 24 (1080p, 1 adres)
@@ -204,6 +248,13 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [AZ] Space TV (1080p, 1 adres)
 - [AZ] ARB 24 (1080p, 1 adres)
 - [AZ] Baku TV (1080p, 2 adres)
+- [AZ] AnewZ TV (1080p, 1 adres)
+- [AZ] Azad TV (?, 1 adres)
+- [AZ] Ayaz TV (1080p, 3 adres)
+- [AZ] Kapaz TV (?, 1 adres)
+- [AZ] Vilayet TV (?, 1 adres)
+- [AZ] EL TV (360p, 1 adres)
+- [AZ] Show Plus TV (?, 1 adres)
 - [ARAB] Al Jazeera (1080p, 17 adres)
 - [ARAB] Al Jazeera Mubasher (1080p, 4 adres)
 - [ARAB] Al Arabiya (1080p, 4 adres)
@@ -218,11 +269,11 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [ARAB] Al Sunnah Al Nabawiyah (1080p, 4 adres)
 - [ARAB] Thikrayat (1080p, 2 adres)
 - [ARAB] Sharjah TV (1080p, 2 adres)
-- [ARAB] Qatar TV (1080p, 1 adres)
+- [ARAB] Qatar TV (1080p, 2 adres)
 - [ARAB] Al Rayyan (1080p, 1 adres)
 - [ARAB] KTV Sport (1080p, 1 adres)
 - [ARAB] Bahrain TV (720p, 1 adres)
-- [ARAB] Oman TV (360p, 1 adres)
+- [ARAB] Oman TV (1080p, 2 adres)
 - [ARAB] Jordan TV (?, 1 adres)
 - [ARAB] 2M (576p, 1 adres)
 - [ARAB] 2M Monde (1080p, 3 adres)
@@ -256,7 +307,7 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - [WORLD] M1 (?, 1 adres)
 - [WORLD] ERT News (1080p, 1 adres)
 - [WORLD] RTP Internacional (540p, 1 adres)
-- [WORLD] RTP 3 (?, 2 adres)
+- [WORLD] RTP 3 (?, 1 adres)
 - [WORLD] ORF 1 (720p, 1 adres)
 - [WORLD] ORF 2 (?, 1 adres)
 - [WORLD] ORF III (?, 1 adres)
@@ -287,18 +338,22 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - TR: TRT 2
 - AZ: Xəzər TV
 - AZ: CBC Sport
+- AZ: KN Music TV
 
 ## Testte başarısız (listeden çıkarıldı)
 
 - TR: TRT 1 — HTTP 404
 - TR: TV8 — HTTP 401
 - TR: Kanal 7 — HTTP 401
+- TR: TGRT Haber — HTTP 404
+- TR: Tele 1 — HTTP 404
 - TR: Semerkand TV — HTTP 404
-- TR: Meltem TV — varyant playlist bozuk
+- TR: Meltem TV — playlist değil (HTTP 200)
 - US: Docurama — HTTP 502, URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: cer
 - GB: CBBC — HTTP 403
 - GB: S4C — HTTP 403
 - GB: Together TV — HTTP 403
+- GB: Jail — HTTP 504
 - DE: phoenix — HTTP 403
 - DE: Radio Bremen TV — HTTP 403
 - DE: Hope TV — playlist değil (HTTP 204)
@@ -330,7 +385,7 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - ARAB: A3 — HTTP 403
 - ARAB: Libya Al Ahrar — HTTP 404
 - ARAB: Tele Liban — HTTP 401
-- ARAB: Al Mayadeen — varyant playlist bozuk
+- ARAB: Al Mayadeen — playlist değil (HTTP 200)
 - WORLD: KBS World — URLError: <urlopen error timed out>
 - WORLD: CPAC — HTTP 503
 - WORLD: HRT 1 — HTTP 403
@@ -445,10 +500,10 @@ Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 - US: NASA TV
 - US: NASA TV Public
 - US: NASA+
-- US: FIFA+
 - US: Red Bull TV
 - US: Pluto TV Movies
 - US: Real Stories
+- US: Love Nature
 - GB: Euronews English
 - GB: Al Jazeera English
 - GB: Bloomberg Television UK
