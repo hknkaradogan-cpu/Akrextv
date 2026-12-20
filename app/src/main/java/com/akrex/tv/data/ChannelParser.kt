@@ -56,6 +56,7 @@ object ChannelParser {
                 quality = o.optString("quality").ifBlank { null },
                 featured = o.optBoolean("featured", false),
                 verifiedAt = o.optString("verified_at").ifBlank { null },
+                geo = o.optString("geo").ifBlank { null },
             )
         }
         return Parsed(list.distinctBy { it.id }, root.optString("updated").ifBlank { null })

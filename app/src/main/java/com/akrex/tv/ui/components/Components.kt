@@ -267,7 +267,8 @@ fun ChannelCard(
                 Spacer(Modifier.width(4.dp))
                 Text(
                     "${Catalog.countryName(channel.country)} • ${Catalog.category(channel.category).name}" +
-                        (channel.quality?.let { " • $it" } ?: ""),
+                        (channel.quality?.let { " • $it" } ?: "") +
+                        (channel.geo?.let { " • yalnızca ${Catalog.countryName(it)}" } ?: ""),
                     color = AkrexColors.TextSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }

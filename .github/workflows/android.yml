@@ -53,7 +53,12 @@ jobs:
           AKREX_KEY_PASSWORD: ${{ secrets.AKREX_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug assembleRelease
+          for i in 1 2 3; do
+            ./gradlew --no-daemon --stacktrace assembleDebug assembleRelease && exit 0
+            echo "Derleme denemesi $i başarısız (bağımlılık sunucusu geçici hata verebilir), tekrar deneniyor…"
+            sleep 30
+          done
+          exit 1
 
       - name: APK dosyalarını adlandır
         run: |

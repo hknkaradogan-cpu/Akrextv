@@ -296,9 +296,12 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
             startSource()
         } else {
             player.stop()
+            val geo = s.channel?.geo
             _state.update {
                 it.copy(status = PlayStatus.ERROR, reconnecting = false,
-                    message = "$reason Yayıncı yayını geçici olarak durdurmuş veya bölgenizde kısıtlamış olabilir.")
+                    message = if (geo != null)
+                        "$reason Bu kanal yayıncı tarafından yalnızca ${com.akrex.tv.data.Catalog.countryName(geo)} içinden izlenebilir."
+                    else "$reason Yayıncı yayını geçici olarak durdurmuş veya bölgenizde kısıtlamış olabilir.")
             }
         }
     }

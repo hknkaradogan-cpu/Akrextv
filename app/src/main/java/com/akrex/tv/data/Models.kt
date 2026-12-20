@@ -21,6 +21,8 @@ data class Channel(
     val quality: String? = null,
     val featured: Boolean = false,
     val verifiedAt: String? = null,
+    /** Yayın sadece bu ülkeden izlenebiliyorsa ülke kodu (ör. TR) */
+    val geo: String? = null,
 )
 
 data class CountryGroup(val code: String, val name: String, val flag: String)

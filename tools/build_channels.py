@@ -218,7 +218,7 @@ def main():
             if group == "WORLD":
                 real_group = "ARAB" if country in cfg["groups"]["ARAB"]["countries"] else "WORLD"
             selected.append({
-                "iptv_id": c["id"], "name": c["name"], "country": country, "group": real_group,
+                "iptv_id": c["id"], "name": name, "country": country, "group": real_group,
                 "category": category, "logo": logo_by_channel.get(c["id"]), "order": order,
                 "featured": key in featured or norm(c["name"]) in featured,
                 "candidates": streams_by_channel.get(c["id"], []),
@@ -240,7 +240,7 @@ def main():
                 results[key] = (False, str(e), 0)
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    out_channels, failed, no_stream = [], [], []
+    out_channels, failed, no_stream, geo_kept = [], [], [], []
     for i, ch in enumerate(selected):
         working = []
         reasons = []
@@ -253,9 +253,18 @@ def main():
         if not ch["candidates"]:
             no_stream.append(f"{ch['group']}: {ch['name']}")
             continue
+        geo = None
         if not working:
-            failed.append(f"{ch['group']}: {ch['name']} — {', '.join(sorted(set(reasons)))[:160]}")
-            continue
+            # ABD'deki test sunucusundan 403 alan ev ülkesi kanalları büyük olasılıkla bölge kısıtlıdır:
+            # kendi ülkesinde çalışır. Bunları "bölgesel" işaretiyle tutarız.
+            geo_codes = cfg.get("geo_restricted_groups", {})
+            if ch["group"] in geo_codes and reasons and all(r == "HTTP 403" for r in reasons):
+                geo = geo_codes[ch["group"]]
+                working = [(0, s) for s in ch["candidates"]]
+                geo_kept.append(f"{ch['group']}: {ch['name']}")
+            else:
+                failed.append(f"{ch['group']}: {ch['name']} — {', '.join(sorted(set(reasons)))[:160]}")
+                continue
         working.sort(key=lambda x: -x[0])
         best_h = working[0][0]
         out_channels.append({
@@ -267,7 +276,8 @@ def main():
             "logo": ch.get("logo"),
             "quality": f"{best_h}p" if best_h else None,
             "featured": ch.get("featured", False),
-            "verified_at": now,
+            "verified_at": None if geo else now,
+            "geo": geo,
             "order": ch["order"],
             "streams": [
                 {k: v for k, v in {"url": s["url"], "referrer": s.get("referrer"), "user_agent": s.get("user_agent")}.items() if v}
@@ -279,13 +289,17 @@ def main():
     out_channels.sort(key=lambda c: (group_order.index(c["group"]) if c["group"] in group_order else 99, c["order"]))
     for c in out_channels:
         c.pop("order", None)
+        if not c.get("geo"):
+            c.pop("geo", None)
+        if not c.get("verified_at"):
+            c.pop("verified_at", None)
 
     payload = {"version": 1, "updated": now, "generator": "AKREX TV stream checker", "count": len(out_channels), "channels": out_channels}
 
     # Güvenlik: test ortamı çökerse çalışan listeyi boşaltma
     if len(out_channels) < 20:
         print(f"UYARI: sadece {len(out_channels)} çalışan kanal bulundu; liste güncellenmedi.", file=sys.stderr)
-        write_report(out_channels, failed, no_stream, not_found, now)
+        write_report(out_channels, failed, no_stream, not_found, now, geo_kept)
         sys.exit(2)
 
     text = json.dumps(payload, ensure_ascii=False, indent=1)
@@ -293,22 +307,24 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
-    write_report(out_channels, failed, no_stream, not_found, now)
+    write_report(out_channels, failed, no_stream, not_found, now, geo_kept)
     print(f"Tamam: {len(out_channels)} çalışan kanal yazıldı, {len(failed)} kanal testte başarısız.")
 
 
-def write_report(ok, failed, no_stream, not_found, now):
+def write_report(ok, failed, no_stream, not_found, now, geo_kept=()):
     from collections import Counter
     per_group = Counter(c["group"] for c in ok)
     lines = [
         "# AKREX TV yayın test raporu", "",
         f"Son test: {now} (GitHub Actions, ABD sunucusu)", "",
-        f"**Çalışan kanal: {len(ok)}** | Testte başarısız: {len(failed)} | Yayın adresi yok: {len(no_stream)} | Veritabanında bulunamadı: {len(not_found)}", "",
+        f"**Listelenen kanal: {len(ok)}** (ABD'den doğrulanan: {len(ok) - len(geo_kept)}, bölge kısıtlı: {len(geo_kept)}) | Testte başarısız: {len(failed)} | Yayın adresi yok: {len(no_stream)} | Veritabanında bulunamadı: {len(not_found)}", "",
         "## Ülke grubuna göre çalışan kanallar", "",
         *[f"- {g}: {n}" for g, n in sorted(per_group.items())], "",
         "## Çalışan kanallar", "",
-        *[f"- [{c['group']}] {c['name']} ({c.get('quality') or '?'}, {len(c['streams'])} adres)" for c in ok], "",
-        "## Testte başarısız (bölge kısıtlı veya kapalı olabilir)", "",
+        *[f"- [{c['group']}] {c['name']} ({c.get('quality') or '?'}, {len(c['streams'])} adres)" for c in ok if not c.get("geo")], "",
+        "## Bölge kısıtlı (ABD'den 403, kendi ülkesinde açık olması beklenir)", "",
+        *[f"- {x}" for x in geo_kept], "",
+        "## Testte başarısız (listeden çıkarıldı)", "",
         *[f"- {x}" for x in failed], "",
         "## Yayın adresi olmayan kanallar", "",
         *[f"- {x}" for x in no_stream], "",

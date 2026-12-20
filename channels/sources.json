@@ -35,6 +35,10 @@
     "xxx",
     "adult"
   ],
+  "geo_restricted_groups": {
+    "TR": "TR",
+    "AZ": "AZ"
+  },
   "groups": {
     "TR": {
       "countries": [
