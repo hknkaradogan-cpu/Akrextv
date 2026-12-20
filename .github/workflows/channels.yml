@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 3 * * *"   # her gün 06:17 (Türkiye)
   workflow_dispatch:
+    inputs:
+      list_countries:
+        description: "Sadece listele (ör. UK,US) — liste güncellenmez"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -26,12 +31,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Ülke kanallarını listele
+        if: ${{ github.event.inputs.list_countries != '' && github.event.inputs.list_countries != null }}
+        run: python3 tools/build_channels.py --list "${{ github.event.inputs.list_countries }}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Yayınları test et ve listeyi üret
+        if: ${{ github.event.inputs.list_countries == '' || github.event.inputs.list_countries == null }}
         run: python3 tools/build_channels.py
       - name: Raporu özete ekle
         if: always()
         run: test -f channels/report.md && head -n 400 channels/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Değişiklikleri kaydet
+        if: ${{ github.event.inputs.list_countries == '' || github.event.inputs.list_countries == null }}
         run: |
           git config user.name "akrex-bot"
           git config user.email "akrex-bot@users.noreply.github.com"

@@ -147,7 +147,23 @@ def test_with_retry(s: dict) -> tuple[bool, str, int]:
     return ok, why, h
 
 
+def list_country(codes: list[str]):
+    """Yardımcı: verilen ülkelerde yayın adresi olan kanalları listeler (sources.json düzenlemek için)."""
+    channels = fetch_json("channels")
+    streams = fetch_json("streams")
+    counts: dict[str, int] = {}
+    for st in streams:
+        if st.get("channel") and ".m3u8" in (st.get("url") or "").lower():
+            counts[st["channel"]] = counts.get(st["channel"], 0) + 1
+    for c in sorted(channels, key=lambda c: (c.get("country", ""), c["name"])):
+        if c.get("country") in codes and counts.get(c["id"]) and not c.get("is_nsfw") and not c.get("closed"):
+            print(f"{c['country']}\t{c['name']}\t{','.join(c.get('categories') or [])}\t{counts[c['id']]}")
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--list":
+        list_country(sys.argv[2].split(","))
+        return
     cfg = json.load(open(SOURCES, encoding="utf-8"))
     print("iptv-org veritabanı indiriliyor…")
     channels = fetch_json("channels")
@@ -211,6 +227,10 @@ def main():
             if group == "WORLD" and c.get("country") in ("TR", "US", "UK", "DE", "FR", "IT", "ES", "RU", "AZ"):
                 continue
             seen_ids.add(c["id"])
+            extra_urls = cfg.get("extra_streams", {}).get(name, [])
+            cand = list(streams_by_channel.get(c["id"], []))
+            known = {x["url"] for x in cand}
+            cand = [{"url": u} for u in extra_urls if u not in known] + cand
             cats = c.get("categories") or []
             category = override or next((CATEGORY_MAP[x] for x in cats if x in CATEGORY_MAP), "general")
             country = "GB" if c.get("country") == "UK" else (c.get("country") or "INT")
@@ -221,7 +241,7 @@ def main():
                 "iptv_id": c["id"], "name": name, "country": country, "group": real_group,
                 "category": category, "logo": logo_by_channel.get(c["id"]), "order": order,
                 "featured": key in featured or norm(c["name"]) in featured,
-                "candidates": streams_by_channel.get(c["id"], []),
+                "candidates": cand,
             })
 
     for extra in cfg.get("extra", []):
