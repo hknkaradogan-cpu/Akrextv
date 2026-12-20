@@ -13,6 +13,24 @@ sleep 1.2
 adb exec-out screencap -p > shots/00_acilis.png
 sleep 14
 adb exec-out screencap -p > shots/01_ana_sayfa.png
+if [ "${UPDATE_TEST:-false}" = "true" ]; then
+  tapText() {
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+    b=$(python3 tools/find_text.py /tmp/ui.xml "$1")
+    if [ -n "$b" ]; then adb shell input tap $b; echo "tapped $1 at $b"; return 0; fi
+    return 1
+  }
+  tapText "Şimdi Güncelle"; sleep 25
+  adb exec-out screencap -p > shots/u1_guncelleme.png
+  tapText "Allow from this source" && { sleep 2; adb shell input keyevent 4; sleep 3; }
+  adb exec-out screencap -p > shots/u2_izin.png
+  tapText "Şimdi Güncelle" || tapText "Kur" || true; sleep 15
+  adb exec-out screencap -p > shots/u3_kurulum.png
+  tapText "Update" || tapText "UPDATE" || tapText "Install" || tapText "INSTALL" || true; sleep 25
+  adb exec-out screencap -p > shots/u4_sonuc.png
+  echo "Kurulu sürüm: $(adb shell dumpsys package com.akrex.tv.debug | grep -m2 -E 'versionName|versionCode' | tr -s ' ' | tr '\n' ' ')" | tee -a shots/result.txt
+  exit 0
+fi
 adb shell input swipe 540 1700 540 700 500; sleep 3
 adb exec-out screencap -p > shots/02_ana_sayfa_asagi.png
 adb shell input swipe 540 1700 540 700 500; sleep 3

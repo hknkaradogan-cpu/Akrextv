@@ -7,6 +7,10 @@ on:
         description: "Test edilecek kanal id'leri (virgüllü). Boşsa listeden örnek seçilir."
         required: false
         default: ""
+      update_test:
+        description: "Güncelleme testi (eski sürüm numarasıyla derler)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -23,7 +27,10 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       - name: Debug APK
+        env:
+          OLD_BUILD: ${{ github.event.inputs.update_test }}
         run: |
+          if [ "$OLD_BUILD" = "true" ]; then export AKREX_VERSION_CODE=1 AKREX_VERSION_NAME=0.9.0; fi
           chmod +x gradlew
           for i in 1 2 3; do ./gradlew --no-daemon assembleDebug && break; sleep 30; done
       - name: Test kanallarını seç
@@ -55,7 +62,7 @@ jobs:
           profile: pixel_4
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tools/smoke_test.sh app/build/outputs/apk/debug/app-debug.apk com.akrex.tv.debug "$IDS"
+          script: UPDATE_TEST=${{ github.event.inputs.update_test }} bash tools/smoke_test.sh app/build/outputs/apk/debug/app-debug.apk com.akrex.tv.debug "$IDS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
