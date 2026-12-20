@@ -1,6 +1,6 @@
 # AKREX TV yayın test raporu
 
-Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
+Son test: 2026-12-20T19:48:56+00:00 (GitHub Actions, ABD sunucusu)
 
 **Listelenen kanal: 264** (ABD'den doğrulanan: 258, bölge kısıtlı: 6) | Testte başarısız: 52 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 112
 
@@ -45,12 +45,13 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] Halk TV (1080p, 1 adres)
 - [TR] Sözcü TV (1080p, 1 adres)
 - [TR] A Haber (1080p, 1 adres)
-- [TR] 24 (1080p, 1 adres)
+- [TR] 24 (1080p, 2 adres)
 - [TR] TGRT Haber (?, 1 adres)
 - [TR] Bloomberg HT (1080p, 2 adres)
 - [TR] Ekotürk (720p, 1 adres)
 - [TR] Haber Global (?, 1 adres)
 - [TR] KRT TV (1080p, 1 adres)
+- [TR] Tele 1 (?, 1 adres)
 - [TR] DMAX (1080p, 1 adres)
 - [TR] Minika Çocuk (720p, 2 adres)
 - [TR] Minika Go (720p, 2 adres)
@@ -64,7 +65,6 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] HT Spor (1080p, 1 adres)
 - [TR] Diyanet TV (1080p, 1 adres)
 - [TR] Lalegül TV (720p, 1 adres)
-- [TR] Meltem TV (720p, 1 adres)
 - [TR] Vav TV (1080p, 1 adres)
 - [TR] Kocaeli TV (1080p, 1 adres)
 - [TR] TV 41 (720p, 1 adres)
@@ -85,7 +85,7 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [US] PBS Kids (720p, 1 adres)
 - [US] Jewelry TV (1080p, 1 adres)
 - [US] QVC (1080p, 4 adres)
-- [US] HSN (1080p, 5 adres)
+- [US] HSN (1080p, 4 adres)
 - [US] Free Speech TV (720p, 1 adres)
 - [US] Weather Nation (1080p, 4 adres)
 - [US] AccuWeather Now (1080p, 5 adres)
@@ -153,7 +153,7 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [IT] Rai Italia (1080p, 5 adres)
 - [IT] La7 (1080p, 2 adres)
 - [IT] TV2000 (1080p, 1 adres)
-- [IT] Sportitalia (1080p, 2 adres)
+- [IT] Sportitalia (1080p, 3 adres)
 - [IT] Radio Italia TV (576p, 1 adres)
 - [IT] RTL 102.5 (1080p, 1 adres)
 - [IT] Deejay TV (1080p, 1 adres)
@@ -183,7 +183,7 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [RU] НТВ (1080p, 9 adres)
 - [RU] Пятый канал (576p, 2 adres)
 - [RU] Карусель (576p, 5 adres)
-- [RU] Звезда (1080p, 5 adres)
+- [RU] Звезда (1080p, 4 adres)
 - [RU] ТВ Центр (576p, 5 adres)
 - [RU] Мир (1080p, 7 adres)
 - [RU] Мир 24 (1080p, 1 adres)
@@ -217,12 +217,12 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [ARAB] Al Quran Al Kareem (1080p, 4 adres)
 - [ARAB] Al Sunnah Al Nabawiyah (1080p, 4 adres)
 - [ARAB] Thikrayat (1080p, 2 adres)
-- [ARAB] Sharjah TV (192p, 1 adres)
-- [ARAB] Qatar TV (1080p, 2 adres)
+- [ARAB] Sharjah TV (1080p, 2 adres)
+- [ARAB] Qatar TV (1080p, 1 adres)
 - [ARAB] Al Rayyan (1080p, 1 adres)
 - [ARAB] KTV Sport (1080p, 1 adres)
 - [ARAB] Bahrain TV (720p, 1 adres)
-- [ARAB] Oman TV (1080p, 2 adres)
+- [ARAB] Oman TV (360p, 1 adres)
 - [ARAB] Jordan TV (?, 1 adres)
 - [ARAB] 2M (576p, 1 adres)
 - [ARAB] 2M Monde (1080p, 3 adres)
@@ -256,12 +256,12 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [WORLD] M1 (?, 1 adres)
 - [WORLD] ERT News (1080p, 1 adres)
 - [WORLD] RTP Internacional (540p, 1 adres)
-- [WORLD] RTP 3 (?, 1 adres)
+- [WORLD] RTP 3 (?, 2 adres)
 - [WORLD] ORF 1 (720p, 1 adres)
 - [WORLD] ORF 2 (?, 1 adres)
 - [WORLD] ORF III (?, 1 adres)
 - [WORLD] Euronews Ελληνικά (720p, 1 adres)
-- [WORLD] Qazaqstan (?, 2 adres)
+- [WORLD] Qazaqstan (1080p, 3 adres)
 - [WORLD] Türkmenistan (?, 2 adres)
 - [WORLD] Imedi TV (1080p, 1 adres)
 - [WORLD] Freedom (?, 2 adres)
@@ -271,7 +271,7 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - [WORLD] Fight Network (720p, 1 adres)
 - [WORLD] C5N (?, 1 adres)
 - [WORLD] Telefe (720p, 1 adres)
-- [WORLD] TV Cultura (720p, 4 adres)
+- [WORLD] TV Cultura (1080p, 5 adres)
 - [WORLD] Record News (720p, 3 adres)
 - [WORLD] Caracol TV (1080p, 27 adres)
 - [WORLD] NTN24 (1080p, 5 adres)
@@ -293,8 +293,8 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - TR: TRT 1 — HTTP 404
 - TR: TV8 — HTTP 401
 - TR: Kanal 7 — HTTP 401
-- TR: Tele 1 — HTTP 404
 - TR: Semerkand TV — HTTP 404
+- TR: Meltem TV — varyant playlist bozuk
 - US: Docurama — HTTP 502, URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: cer
 - GB: CBBC — HTTP 403
 - GB: S4C — HTTP 403
@@ -302,7 +302,7 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - DE: phoenix — HTTP 403
 - DE: Radio Bremen TV — HTTP 403
 - DE: Hope TV — playlist değil (HTTP 204)
-- DE: Kabel Eins Doku — HTTP 441
+- DE: Kabel Eins Doku — HTTP 502
 - FR: Mezzo — HTTP 403
 - FR: KTO — HTTP 400
 - IT: Rai Premium — HTTP 403
@@ -330,7 +330,7 @@ Son test: 2026-12-20T19:42:49+00:00 (GitHub Actions, ABD sunucusu)
 - ARAB: A3 — HTTP 403
 - ARAB: Libya Al Ahrar — HTTP 404
 - ARAB: Tele Liban — HTTP 401
-- ARAB: Al Mayadeen — playlist değil (HTTP 200)
+- ARAB: Al Mayadeen — varyant playlist bozuk
 - WORLD: KBS World — URLError: <urlopen error timed out>
 - WORLD: CPAC — HTTP 503
 - WORLD: HRT 1 — HTTP 403
