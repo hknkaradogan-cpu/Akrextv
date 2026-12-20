@@ -137,8 +137,9 @@ fun CountryTile(flag: String, name: String, count: Int?, modifier: Modifier = Mo
         Text(flag, fontSize = 34.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(4.dp))
         Text(
-            name, color = AkrexColors.TextPrimary, style = MaterialTheme.typography.labelMedium,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+            name, color = AkrexColors.TextPrimary, fontSize = if (name.length > 9) 11.sp else 13.sp,
+            fontWeight = FontWeight.Medium, lineHeight = 13.sp,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
         )
         if (count != null) {
             Text("$count kanal", color = AkrexColors.TextSecondary, fontSize = 10.sp)

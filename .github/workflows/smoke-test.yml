@@ -34,11 +34,12 @@ jobs:
             python3 - <<'PY' >> "$GITHUB_ENV"
           import json
           d = json.load(open("channels/channels.json"))["channels"]
-          picks = []
-          for g in ["TR","TR","TR","TR","US","GB","DE","FR","IT","ES","RU","AZ","ARAB","WORLD"]:
-              for c in d:
-                  if c["group"] == g and c["id"] not in picks and not c.get("geo"):
-                      picks.append(c["id"]); break
+          import random
+          random.seed()
+          picks = [c["id"] for c in d if c["group"] == "TR" and not c.get("geo")][:8]
+          for g in ["US","GB","DE","FR","IT","ES","RU","AZ","ARAB","WORLD"]:
+              pool = [c["id"] for c in d if c["group"] == g and not c.get("geo")]
+              picks += random.sample(pool, min(3, len(pool)))
           print("IDS=" + ",".join(picks))
           PY
           fi

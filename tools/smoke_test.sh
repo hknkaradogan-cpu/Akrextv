@@ -17,10 +17,18 @@ adb shell input swipe 540 1700 540 700 500; sleep 3
 adb exec-out screencap -p > shots/03_ana_sayfa_alt.png
 # Alt menü: Canlı TV sekmesi (ekranın altında 2. öğe)
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
-adb shell input tap $((W*3/10)) $((H-90)); sleep 4
+adb shell input tap $((W*3/10)) $((H*91/100)); sleep 5
 adb exec-out screencap -p > shots/04_canli_tv.png
-adb shell input tap $((W*9/10)) $((H-90)); sleep 3
+adb shell input tap $((W*9/10)) $((H*91/100)); sleep 4
 adb exec-out screencap -p > shots/05_ayarlar.png
+# Arama
+adb shell input tap $((W*91/100)) $((H*6/100)); sleep 2
+adb shell input text "trt"; sleep 3
+adb exec-out screencap -p > shots/06_arama.png
+adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
+# Menü
+adb shell input tap $((W*7/100)) $((H*6/100)); sleep 2
+adb exec-out screencap -p > shots/07_menu.png
 
 i=0
 for id in ${IDS//,/ }; do
