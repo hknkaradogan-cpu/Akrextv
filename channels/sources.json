@@ -2,6 +2,7 @@
   "_comment": "AKREX TV kanal seçimi. Yalnızca yayıncının kendi sitesinde/uygulamasında herkese açık ve ücretsiz sunduğu kamu yayıncıları, ulusal açık (FTA) kanallar ve resmi ücretsiz haber kanalları. Ücretli platform kanalları (beIN, S Sport, Exxen, DAZN, Sky Sports, Canal+ vb.) bilerek listeye alınmaz. Adlar iptv-org veritabanındaki kanal adlarıyla eşleştirilir; her yayın GitHub Actions'ta tek tek test edilir ve sadece çalışanlar channels.json'a yazılır.",
   "featured": [
     "TRT 1",
+    "Kanal 7",
     "TRT Haber",
     "Show TV",
     "Kanal D",
@@ -778,6 +779,26 @@
     }
   },
   "extra": [],
+  "web_only": [
+    {
+      "id": "Kanal7.official",
+      "name": "Kanal 7",
+      "country": "TR",
+      "group": "TR",
+      "category": "general",
+      "featured": true,
+      "web_url": "https://www.izle7.com/kanal7/canli-yayin"
+    },
+    {
+      "id": "SSportPlus.official",
+      "name": "S Sport (Resmî erişim)",
+      "country": "TR",
+      "group": "TR",
+      "category": "sports",
+      "featured": true,
+      "web_url": "https://www.ssportplus.com/"
+    }
+  ],
   "extra_streams": {
     "TRT 1": [
       "https://trt.daioncdn.net/trt-1/master.m3u8?app=web",
