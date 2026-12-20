@@ -1,8 +1,8 @@
 # AKREX TV yayın test raporu
 
-Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
+Son test: 2026-12-20T23:42:00+00:00 (GitHub Actions, ABD sunucusu)
 
-**Listelenen kanal: 346** (ABD'den doğrulanan: 336, bölge kısıtlı: 10) | Testte başarısız: 54 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 109
+**Listelenen kanal: 343** (ABD'den doğrulanan: 333, bölge kısıtlı: 10) | Testte başarısız: 54 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 110
 
 ## Elle verilen yayın adreslerinin test sonucu
 
@@ -12,15 +12,14 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - ❌ HTTP 403 — TV8: `https://tv8-live.daioncdn.net/tv8/tv8.m3u8`
 - ❌ URLError: <urlopen error timed out> — Kanal 7: `https://live.kanal7.com/live/kanal7LiveDesktop/index.m3u8`
 - ❌ HTTP 404 — ABC News Live: `https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8`
-- ❌ HTTP 400 — CBS News: `https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8`
+- ❌ HTTP 400 — CBS News 24/7: `https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8`
 - ✅ ÇALIŞIYOR — NBC News NOW: `https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003` (1080p)
-- ✅ ÇALIŞIYOR — Bloomberg Television: `https://bloomberg.com/media-manifest/streams/us.m3u8` (720p)
 - ❌ HTTP 404 — NASA TV: `https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master_2000.m3u8`
+- ✅ ÇALIŞIYOR — Bloomberg TV: `https://bloomberg.com/media-manifest/streams/us.m3u8` (720p)
 - ✅ ÇALIŞIYOR — France 24 English: `https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8`
 - ✅ ÇALIŞIYOR — France 24 Arabic: `https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8`
 - ❌ URLError: <urlopen error timed out> — İctimai TV: `https://live.itv.az/itv.m3u8`
 - ❌ URLError: <urlopen error [Errno -2] Name or service not known> — ATV Azərbaycan: `https://stream.atv.az/WebRTCAppEE/streams/780339739845112514894920_adaptive.m3u8`
-- ✅ ÇALIŞIYOR — France 24 Arabic: `https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8`
 - ⛔ EKLENMEDİ — ARB: `https://raw.githubusercontent.com/UzunMuhalefet/streams/main/myvideo-az/arb.m3u8` — Resmî yayıncı adresi değil (üçüncü kişiye ait GitHub yeniden yayın deposu); kural gereği eklenmedi.
 
 ## Ücretli kanallar (oynatılabilir DEĞİL — resmî platforma yönlendirilir)
@@ -47,16 +46,16 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 
 ## Ülke grubuna göre çalışan kanallar
 
-- ARAB: 31
+- ARAB: 30
 - AZ: 15
 - DE: 23
 - ES: 14
 - FR: 24
 - GB: 28
-- IT: 20
+- IT: 21
 - RU: 24
-- TR: 79
-- US: 45
+- TR: 77
+- US: 44
 - WORLD: 43
 
 ## Çalışan kanallar
@@ -87,7 +86,7 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] Halk TV (1080p, 1 adres)
 - [TR] Sözcü TV (1080p, 1 adres)
 - [TR] A Haber (1080p, 1 adres)
-- [TR] 24 (1080p, 1 adres)
+- [TR] 24 (1080p, 2 adres)
 - [TR] Bloomberg HT (1080p, 2 adres)
 - [TR] Ekotürk (720p, 1 adres)
 - [TR] Haber Global (?, 1 adres)
@@ -104,9 +103,7 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] A Para (1080p, 1 adres)
 - [TR] HT Spor (1080p, 1 adres)
 - [TR] Diyanet TV (1080p, 1 adres)
-- [TR] Semerkand TV (1080p, 1 adres)
 - [TR] Lalegül TV (720p, 1 adres)
-- [TR] Meltem TV (720p, 1 adres)
 - [TR] Vav TV (1080p, 1 adres)
 - [TR] Kocaeli TV (1080p, 1 adres)
 - [TR] TV 41 (720p, 1 adres)
@@ -119,7 +116,6 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - [US] NBC News NOW (1080p, 6 adres)
 - [US] LiveNOW from FOX (1080p, 7 adres)
 - [US] Fox Weather (1080p, 8 adres)
-- [US] Bloomberg Television (720p, 1 adres)
 - [US] Bloomberg Originals (1080p, 7 adres)
 - [US] Scripps News (1080p, 5 adres)
 - [US] Newsmax (1080p, 4 adres)
@@ -245,6 +241,7 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - [IT] Rai Storia (1080p, 2 adres)
 - [IT] Rai Italia (1080p, 5 adres)
 - [IT] La7 (1080p, 2 adres)
+- [IT] TV2000 (1080p, 1 adres)
 - [IT] Sportitalia (1080p, 3 adres)
 - [IT] Radio Italia TV (576p, 1 adres)
 - [IT] RTL 102.5 (1080p, 1 adres)
@@ -316,12 +313,12 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - [ARAB] Al Quran Al Kareem (1080p, 4 adres)
 - [ARAB] Al Sunnah Al Nabawiyah (1080p, 4 adres)
 - [ARAB] Thikrayat (1080p, 2 adres)
-- [ARAB] Sharjah TV (1080p, 2 adres)
-- [ARAB] Qatar TV (1080p, 1 adres)
+- [ARAB] Sharjah TV (192p, 1 adres)
+- [ARAB] Qatar TV (1080p, 2 adres)
 - [ARAB] Al Rayyan (1080p, 1 adres)
 - [ARAB] KTV Sport (1080p, 1 adres)
 - [ARAB] Bahrain TV (720p, 1 adres)
-- [ARAB] Oman TV (1080p, 2 adres)
+- [ARAB] Oman TV (360p, 1 adres)
 - [ARAB] Jordan TV (?, 1 adres)
 - [ARAB] 2M (576p, 1 adres)
 - [ARAB] 2M Monde (1080p, 3 adres)
@@ -333,7 +330,6 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - [ARAB] Al Jadeed (540p, 2 adres)
 - [ARAB] MTV Lebanon (540p, 1 adres)
 - [ARAB] Sudan TV (384p, 1 adres)
-- [ARAB] France 24 Arabic (?, 1 adres)
 - [WORLD] NHK World-Japan (1080p, 7 adres)
 - [WORLD] CGTN (1080p, 7 adres)
 - [WORLD] CGTN Documentary (1080p, 5 adres)
@@ -395,7 +391,8 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 
 - TR: TGRT Haber — HTTP 404
 - TR: Tele 1 — HTTP 404
-- US: CBS News — HTTP 400
+- TR: Semerkand TV — HTTP 404
+- TR: Meltem TV — playlist değil (HTTP 200)
 - US: NASA TV — HTTP 404
 - US: Docurama — HTTP 502, URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: cer
 - GB: CBBC — HTTP 403
@@ -411,7 +408,6 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - IT: Rai Premium — HTTP 403
 - IT: Rai Gulp — URLError: <urlopen error timed out>
 - IT: Rai Sport — HTTP 403
-- IT: TV2000 — HTTP 404, URLError: <urlopen error [Errno 111] Connection refused>, segment indirilemedi (HTTP 200, 200 bayt)
 - IT: Iris — HTTP 403, URLError: <urlopen error [Errno -2] Name or service not known>
 - IT: Cine34 — HTTP 403, URLError: <urlopen error [Errno -2] Name or service not known>
 - IT: Top Crime — HTTP 403
@@ -545,6 +541,7 @@ Son test: 2026-12-20T23:36:41+00:00 (GitHub Actions, ABD sunucusu)
 - TR: Kanal 24
 - TR: Ege TV
 - TR: Bursa AS TV
+- US: CBS News
 - US: NASA TV Public
 - US: NASA+
 - US: Red Bull TV
