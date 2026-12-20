@@ -1,31 +1,30 @@
 # AKREX TV yayın test raporu
 
-Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
+Son test: 2026-12-20T23:20:16+00:00 (GitHub Actions, ABD sunucusu)
 
-**Listelenen kanal: 319** (ABD'den doğrulanan: 312, bölge kısıtlı: 7) | Testte başarısız: 52 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 112
+**Listelenen kanal: 318** (ABD'den doğrulanan: 310, bölge kısıtlı: 8) | Testte başarısız: 53 | Yayın adresi yok: 87 | Veritabanında bulunamadı: 112
 
 ## Ülke grubuna göre çalışan kanallar
 
-- ARAB: 30
+- ARAB: 31
 - AZ: 14
 - DE: 23
 - ES: 14
 - FR: 22
 - GB: 28
-- IT: 21
+- IT: 20
 - RU: 24
-- TR: 55
+- TR: 54
 - US: 44
 - WORLD: 44
 
 ## Çalışan kanallar
 
-- [TR] TRT 1 (1440p, 2 adres)
+- [TR] TRT 1 (1440p, 1 adres)
 - [TR] TRT Haber (1440p, 1 adres)
 - [TR] TRT Müzik (1440p, 1 adres)
 - [TR] TRT Çocuk (1440p, 1 adres)
-- [TR] TRT World (1440p, 5 adres)
-- [TR] TRT Avaz (1440p, 1 adres)
+- [TR] TRT World (1440p, 4 adres)
 - [TR] TRT Türk (1440p, 2 adres)
 - [TR] TRT Kurdî (1440p, 1 adres)
 - [TR] TRT Arabi (1440p, 1 adres)
@@ -36,7 +35,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] Star TV (?, 1 adres)
 - [TR] Kanal D (1080p, 1 adres)
 - [TR] ATV (?, 2 adres)
-- [TR] NOW (720p, 2 adres)
+- [TR] NOW (720p, 3 adres)
 - [TR] Beyaz TV (1080p, 1 adres)
 - [TR] 360 (1080p, 1 adres)
 - [TR] Flash Haber TV (1080p, 1 adres)
@@ -46,8 +45,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] Halk TV (1080p, 1 adres)
 - [TR] Sözcü TV (1080p, 1 adres)
 - [TR] A Haber (1080p, 1 adres)
-- [TR] 24 (1080p, 2 adres)
-- [TR] TGRT Haber (?, 1 adres)
+- [TR] 24 (1080p, 1 adres)
 - [TR] Bloomberg HT (1080p, 2 adres)
 - [TR] Ekotürk (720p, 1 adres)
 - [TR] Haber Global (?, 1 adres)
@@ -64,6 +62,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [TR] A Para (1080p, 1 adres)
 - [TR] HT Spor (1080p, 1 adres)
 - [TR] Diyanet TV (1080p, 1 adres)
+- [TR] Semerkand TV (1080p, 1 adres)
 - [TR] Lalegül TV (720p, 1 adres)
 - [TR] Meltem TV (720p, 1 adres)
 - [TR] Vav TV (1080p, 1 adres)
@@ -94,7 +93,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [US] World Poker Tour (1080p, 16 adres)
 - [US] Pursuit Up (1080p, 4 adres)
 - [US] Classic Movies Channel (?, 1 adres)
-- [US] Bloomberg TV (2160p, 23 adres)
+- [US] Bloomberg TV (2160p, 22 adres)
 - [US] CBS News New York (?, 2 adres)
 - [US] CBS News Los Angeles (?, 3 adres)
 - [US] Cheddar News (1080p, 2 adres)
@@ -108,7 +107,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [US] Comedy Dynamics (1080p, 3 adres)
 - [US] MovieSphere (1080p, 9 adres)
 - [US] ARTFLIX Movie Classics (720p, 2 adres)
-- [US] HappyKids (1080p, 2 adres)
+- [US] HappyKids (1080p, 1 adres)
 - [US] SportsGrid (1080p, 6 adres)
 - [US] Swerve Sports (720p, 2 adres)
 - [US] Fubo Sports Network (1080p, 3 adres)
@@ -128,7 +127,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [GB] Now 80s (1080p, 7 adres)
 - [GB] Now 90s00s (1080p, 5 adres)
 - [GB] Now 70s (720p, 5 adres)
-- [GB] Moonbug Kids (1080p, 4 adres)
+- [GB] Moonbug Kids (1080p, 3 adres)
 - [GB] Mr Bean Animated (1080p, 8 adres)
 - [GB] Tiny Pop (1080p, 5 adres)
 - [GB] Pop (1080p, 6 adres)
@@ -166,7 +165,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [DE] Sport1 (540p, 1 adres)
 - [DE] Bibel TV (720p, 1 adres)
 - [DE] N24 Doku (?, 1 adres)
-- [FR] France 24 (1080p, 44 adres)
+- [FR] France 24 (1080p, 42 adres)
 - [FR] franceinfo (720p, 1 adres)
 - [FR] Euronews Français (720p, 3 adres)
 - [FR] TV5Monde (720p, 1 adres)
@@ -178,7 +177,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [FR] BFM Business (540p, 1 adres)
 - [FR] RMC Story (1080p, 2 adres)
 - [FR] RMC Découverte (1080p, 2 adres)
-- [FR] CNews (720p, 2 adres)
+- [FR] CNews (1080p, 2 adres)
 - [FR] LCI (1080p, 1 adres)
 - [FR] France 2 (1080p, 1 adres)
 - [FR] France 3 (1080p, 2 adres)
@@ -199,8 +198,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [IT] Rai Storia (1080p, 2 adres)
 - [IT] Rai Italia (1080p, 5 adres)
 - [IT] La7 (1080p, 2 adres)
-- [IT] TV2000 (1080p, 1 adres)
-- [IT] Sportitalia (1080p, 2 adres)
+- [IT] Sportitalia (1080p, 3 adres)
 - [IT] Radio Italia TV (576p, 1 adres)
 - [IT] RTL 102.5 (1080p, 1 adres)
 - [IT] Deejay TV (1080p, 1 adres)
@@ -227,7 +225,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [RU] Россия 1 (1080p, 150 adres)
 - [RU] Россия 24 (1080p, 92 adres)
 - [RU] Россия К (1080p, 11 adres)
-- [RU] НТВ (1080p, 10 adres)
+- [RU] НТВ (1080p, 9 adres)
 - [RU] Пятый канал (576p, 2 adres)
 - [RU] Карусель (576p, 5 adres)
 - [RU] Звезда (1080p, 5 adres)
@@ -250,7 +248,6 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [AZ] AzTV (720p, 1 adres)
 - [AZ] Space TV (1080p, 1 adres)
 - [AZ] ARB 24 (1080p, 1 adres)
-- [AZ] Baku TV (1080p, 2 adres)
 - [AZ] AnewZ TV (1080p, 1 adres)
 - [AZ] Azad TV (?, 1 adres)
 - [AZ] Ayaz TV (1080p, 3 adres)
@@ -276,7 +273,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [ARAB] Al Rayyan (1080p, 1 adres)
 - [ARAB] KTV Sport (1080p, 1 adres)
 - [ARAB] Bahrain TV (720p, 1 adres)
-- [ARAB] Oman TV (360p, 1 adres)
+- [ARAB] Oman TV (1080p, 2 adres)
 - [ARAB] Jordan TV (?, 1 adres)
 - [ARAB] 2M (576p, 1 adres)
 - [ARAB] 2M Monde (1080p, 3 adres)
@@ -287,6 +284,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [ARAB] Syria TV (1080p, 3 adres)
 - [ARAB] Al Jadeed (540p, 2 adres)
 - [ARAB] MTV Lebanon (540p, 1 adres)
+- [ARAB] Al Mayadeen (540p, 1 adres)
 - [ARAB] Sudan TV (384p, 1 adres)
 - [WORLD] NHK World-Japan (1080p, 7 adres)
 - [WORLD] CGTN (1080p, 7 adres)
@@ -298,8 +296,8 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [WORLD] Channel NewsAsia (1080p, 1 adres)
 - [WORLD] TVP World (?, 1 adres)
 - [WORLD] WION (1080p, 8 adres)
-- [WORLD] DD India (1080p, 7 adres)
-- [WORLD] DD News (1080p, 4 adres)
+- [WORLD] DD India (1080p, 6 adres)
+- [WORLD] DD News (1080p, 3 adres)
 - [WORLD] India Today (1080p, 4 adres)
 - [WORLD] NDTV 24x7 (720p, 2 adres)
 - [WORLD] RTS 1 (720p, 1 adres)
@@ -315,20 +313,20 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - [WORLD] ORF 2 (?, 1 adres)
 - [WORLD] ORF III (?, 1 adres)
 - [WORLD] Euronews Ελληνικά (720p, 1 adres)
-- [WORLD] Qazaqstan (?, 2 adres)
+- [WORLD] Qazaqstan (1080p, 3 adres)
 - [WORLD] Türkmenistan (?, 2 adres)
 - [WORLD] Imedi TV (1080p, 1 adres)
 - [WORLD] Freedom (?, 2 adres)
 - [WORLD] Red Bull TV (1080p, 15 adres)
 - [WORLD] Stingray Naturescape (1080p, 3 adres)
-- [WORLD] Love Nature (2160p, 8 adres)
+- [WORLD] Love Nature (2160p, 7 adres)
 - [WORLD] Fight Network (720p, 1 adres)
 - [WORLD] C5N (?, 1 adres)
 - [WORLD] Telefe (720p, 1 adres)
 - [WORLD] TV Cultura (1080p, 5 adres)
 - [WORLD] Record News (720p, 3 adres)
-- [WORLD] Caracol TV (1080p, 26 adres)
-- [WORLD] NTN24 (1080p, 4 adres)
+- [WORLD] Caracol TV (1080p, 27 adres)
+- [WORLD] NTN24 (1080p, 5 adres)
 - [WORLD] Telesur (1080p, 5 adres)
 - [WORLD] VTV (720p, 1 adres)
 - [WORLD] SABC News (1080p, 1 adres)
@@ -341,14 +339,16 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - TR: TRT 2
 - AZ: Xəzər TV
 - AZ: CBC Sport
+- AZ: Baku TV
 - AZ: KN Music TV
 
 ## Testte başarısız (listeden çıkarıldı)
 
+- TR: TRT Avaz — HTTP 404
 - TR: TV8 — HTTP 401
 - TR: Kanal 7 — HTTP 401
+- TR: TGRT Haber — HTTP 404
 - TR: Tele 1 — HTTP 404
-- TR: Semerkand TV — HTTP 404
 - US: Docurama — HTTP 502, URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: cer
 - GB: CBBC — HTTP 403
 - GB: S4C — HTTP 403
@@ -363,6 +363,7 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - IT: Rai Premium — HTTP 403
 - IT: Rai Gulp — URLError: <urlopen error timed out>
 - IT: Rai Sport — HTTP 403
+- IT: TV2000 — HTTP 404, URLError: <urlopen error [Errno 111] Connection refused>, segment indirilemedi (HTTP 200, 200 bayt)
 - IT: Iris — HTTP 403, URLError: <urlopen error [Errno -2] Name or service not known>
 - IT: Cine34 — HTTP 403, URLError: <urlopen error [Errno -2] Name or service not known>
 - IT: Top Crime — HTTP 403
@@ -385,7 +386,6 @@ Son test: 2026-12-20T20:32:04+00:00 (GitHub Actions, ABD sunucusu)
 - ARAB: A3 — HTTP 403
 - ARAB: Libya Al Ahrar — HTTP 404
 - ARAB: Tele Liban — HTTP 401
-- ARAB: Al Mayadeen — playlist değil (HTTP 200)
 - WORLD: KBS World — URLError: <urlopen error timed out>
 - WORLD: CPAC — HTTP 503
 - WORLD: HRT 1 — HTTP 403
