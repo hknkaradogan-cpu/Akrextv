@@ -291,10 +291,18 @@ def main():
             # ABD'deki test sunucusundan 403 alan ev ülkesi kanalları büyük olasılıkla bölge kısıtlıdır:
             # kendi ülkesinde çalışır. Bunları "bölgesel" işaretiyle tutarız.
             geo_codes = cfg.get("geo_restricted_groups", {})
+            extra_set = set(cfg.get("extra_streams", {}).get(ch["name"], []))
+            # Resmî yayıncı alan adından elle verilmiş adres: ABD'den 403 / erişilemez / zaman aşımı => bölge kısıtlı olabilir
+            geo_like = [s for j, s in enumerate(ch["candidates"]) if s["url"] in extra_set and any(
+                x in results.get((i, j), (False, "", 0))[1] for x in ("HTTP 403", "No route to host", "timed out"))]
             if ch["group"] in geo_codes and reasons and all(r == "HTTP 403" for r in reasons):
                 geo = geo_codes[ch["group"]]
                 working = [(0, s) for s in ch["candidates"]]
                 geo_kept.append(f"{ch['group']}: {ch['name']}")
+            elif ch["group"] in geo_codes and geo_like:
+                geo = geo_codes[ch["group"]]
+                working = [(0, s) for s in geo_like]
+                geo_kept.append(f"{ch['group']}: {ch['name']} (resmî adres, ABD'den erişilemedi)")
             else:
                 failed.append(f"{ch['group']}: {ch['name']} — {', '.join(sorted(set(reasons)))[:160]}")
                 continue
