@@ -306,6 +306,16 @@ def main():
         })
 
     group_order = list(cfg["groups"].keys())
+    # Resmî web oynatıcısı olan kanallar: uygulama bunları varsayılan tarayıcıda açar.
+    # Bu kayıtlar hiçbir zaman üçüncü taraf/izinsiz HLS akışı olarak değerlendirilmez.
+    for web in cfg.get("web_only", []):
+        out_channels.append({
+            "id": web["id"], "name": web["name"], "country": web.get("country", "TR"),
+            "group": web.get("group", "TR"), "category": web.get("category", "general"),
+            "logo": web.get("logo"), "featured": web.get("featured", False),
+            "web_url": web["web_url"], "order": web.get("order", 9999),
+        })
+
     out_channels.sort(key=lambda c: (group_order.index(c["group"]) if c["group"] in group_order else 99, c["order"]))
     for c in out_channels:
         c.pop("order", None)
