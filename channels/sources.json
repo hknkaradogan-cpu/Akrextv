@@ -161,7 +161,6 @@
         "NBC News NOW",
         "LiveNOW from FOX",
         "Fox Weather",
-        "Bloomberg Television",
         "Bloomberg Originals",
         "Scripps News",
         "Newsmax",
@@ -860,17 +859,17 @@
     "ABC News Live": [
       "https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8"
     ],
-    "CBS News": [
-      "https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8"
-    ],
     "NBC News NOW": [
       "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003"
     ],
-    "Bloomberg Television": [
-      "https://bloomberg.com/media-manifest/streams/us.m3u8"
-    ],
     "NASA TV": [
       "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master_2000.m3u8"
+    ],
+    "Bloomberg TV": [
+      "https://bloomberg.com/media-manifest/streams/us.m3u8"
+    ],
+    "CBS News 24/7": [
+      "https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8"
     ]
   },
   "extra_groups": {
@@ -881,9 +880,7 @@
     "France 24 English": "FR",
     "France 24 Arabic": "FR",
     "ABC News Live": "US",
-    "CBS News": "US",
     "NBC News NOW": "US",
-    "Bloomberg Television": "US",
     "NASA TV": "US"
   },
   "rejected_sources": [

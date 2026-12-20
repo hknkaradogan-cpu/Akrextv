@@ -221,7 +221,7 @@ def main():
                     # Veritabanında yok ama resmî adresi verilmiş: kendi kaydını oluştur (yine test edilir)
                     slug = re.sub(r"[^A-Za-z0-9]+", "", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()) or "Kanal"
                     sid = f"{slug}.{group.lower()}.akrex"
-                    if sid not in seen_ids:
+                    if sid not in seen_ids and not any(norm(x["name"]) == key for x in selected):
                         seen_ids.add(sid)
                         selected.append({
                             "iptv_id": sid, "name": name, "country": gcfg["countries"][0].replace("UK", "GB"),
