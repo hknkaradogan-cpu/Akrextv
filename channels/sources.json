@@ -780,8 +780,9 @@
   "extra": [],
   "extra_streams": {
     "TRT 1": [
-      "https://tv-trt1.medya.trt.com.tr/master.m3u8",
-      "https://tv-trt1.medya.trt.com.tr/master_720.m3u8"
+      "https://trt.daioncdn.net/trt-1/master.m3u8?app=web",
+      "https://trt.daioncdn.net/trt1/master.m3u8?app=web",
+      "https://tv-trt1.medya.trt.com.tr/master.m3u8"
     ]
   }
 }
