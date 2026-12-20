@@ -42,7 +42,8 @@ object ChannelParser {
             if (streams.isEmpty()) {
                 o.str("url")?.let { streams += StreamSource(it) }
             }
-            if (streams.isEmpty()) continue
+            val webUrl = o.str("web_url")
+            if (streams.isEmpty() && webUrl == null) continue
             val country = (o.str("country") ?: "INT").uppercase().let { if (it == "UK") "GB" else it }
             list += Channel(
                 id = o.str("id") ?: ((o.str("name") ?: "kanal") + "_$i"),
@@ -56,6 +57,7 @@ object ChannelParser {
                 featured = o.optBoolean("featured", false),
                 verifiedAt = o.str("verified_at"),
                 geo = o.str("geo"),
+                webUrl = webUrl,
             )
         }
         return Parsed(list.distinctBy { it.id }, root.str("updated"))
