@@ -23,6 +23,8 @@ data class Channel(
     val verifiedAt: String? = null,
     /** Yayın sadece bu ülkeden izlenebiliyorsa ülke kodu (ör. TR) */
     val geo: String? = null,
+    /** Resmî web oynatıcısı: yerel HLS akışı sunulmayan yayınlar için. */
+    val webUrl: String? = null,
 )
 
 data class CountryGroup(val code: String, val name: String, val flag: String)
