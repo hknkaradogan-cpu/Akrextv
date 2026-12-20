@@ -26,6 +26,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.PlayArrow
@@ -60,6 +61,7 @@ import com.akrex.tv.ui.components.CategoryTile
 import com.akrex.tv.ui.components.ChannelMiniCard
 import com.akrex.tv.ui.components.CountryTile
 import com.akrex.tv.ui.components.EmptyState
+import com.akrex.tv.ui.components.PlatformShortcuts
 import com.akrex.tv.ui.components.SectionHeader
 import com.akrex.tv.ui.components.pressable
 import com.akrex.tv.ui.openChannel
@@ -151,6 +153,9 @@ fun HomeScreen(
                     categoryCols,
                 )
             }
+
+            item { SectionHeader(Icons.Filled.Apps, "Diğer Platformlar") }
+            item { PlatformShortcuts() }
 
             item { SectionHeader(Icons.Filled.Star, "Popüler Kanallar", onAllChannels, iconTint = AkrexColors.Gold) }
             item {
