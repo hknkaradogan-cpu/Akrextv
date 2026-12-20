@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.HeartBroken
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.AlertDialog
@@ -53,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.akrex.tv.BuildConfig
 import com.akrex.tv.R
 import com.akrex.tv.ui.AppViewModel
+import com.akrex.tv.ui.UpdateState
 import com.akrex.tv.ui.components.AkrexWordmark
 import com.akrex.tv.ui.components.akrexCard
 import com.akrex.tv.ui.theme.AkrexColors
@@ -65,6 +67,7 @@ fun SettingsScreen(vm: AppViewModel) {
     val saver by vm.dataSaver.collectAsStateWithLifecycle()
     var sourceText by rememberSaveable(custom) { mutableStateOf(custom) }
     var confirm by remember { mutableStateOf<String?>(null) }
+    val update by vm.update.collectAsStateWithLifecycle()
 
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -72,6 +75,35 @@ fun SettingsScreen(vm: AppViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { Text("Ayarlar", style = MaterialTheme.typography.headlineMedium, color = Color.White) }
+
+        item {
+            SettingCard(Icons.Filled.SystemUpdate, "Uygulama güncellemesi") {
+                Text("Yüklü sürüm: ${BuildConfig.VERSION_NAME}", color = AkrexColors.TextSecondary, fontSize = 13.sp)
+                val u = update
+                Text(
+                    when (u) {
+                        UpdateState.Checking -> "Denetleniyor…"
+                        UpdateState.UpToDate -> "Uygulama güncel ✓"
+                        is UpdateState.Available -> "Yeni sürüm hazır: v${u.info.versionName}"
+                        is UpdateState.Downloading -> "İndiriliyor… %${(u.progress * 100).toInt()}"
+                        is UpdateState.Ready -> "İndirildi: v${u.info.versionName} — kurmak için dokunun"
+                        is UpdateState.Failed -> u.message
+                        UpdateState.Idle -> "Açılışta otomatik denetlenir"
+                    },
+                    color = if (u is UpdateState.Failed) AkrexColors.Live else AkrexColors.ElectricLight, fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(
+                    onClick = {
+                        if (u is UpdateState.Available || u is UpdateState.Ready) vm.downloadAndInstall() else vm.checkUpdate(manual = true)
+                    },
+                    enabled = u !is UpdateState.Checking && u !is UpdateState.Downloading,
+                    colors = ButtonDefaults.buttonColors(containerColor = AkrexColors.Electric),
+                ) {
+                    Text(if (u is UpdateState.Available || u is UpdateState.Ready) "Şimdi güncelle" else "Güncellemeleri denetle")
+                }
+            }
+        }
 
         item {
             SettingCard(if (online) Icons.Filled.Wifi else Icons.Filled.WifiOff, "İnternet bağlantısı") {
@@ -98,7 +130,7 @@ fun SettingsScreen(vm: AppViewModel) {
                         Spacer(Modifier.width(8.dp))
                         Text("Güncelleniyor…")
                     } else {
-                        Text("Şimdi güncelle")
+                        Text("Kanal listesini yenile")
                     }
                 }
             }

@@ -65,6 +65,9 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/app-release.apk "out/AkrexTV-${AKREX_VERSION_NAME}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "out/AkrexTV-${AKREX_VERSION_NAME}-debug.apk"
+          cat > out/update.json <<JSON
+          {"versionName": "${AKREX_VERSION_NAME}", "versionCode": ${AKREX_VERSION_CODE}, "releaseApk": "AkrexTV-${AKREX_VERSION_NAME}.apk", "debugApk": "AkrexTV-${AKREX_VERSION_NAME}-debug.apk"}
+          JSON
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -80,7 +83,9 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: AKREX TV v${{ env.AKREX_VERSION_NAME }}
           make_latest: true
-          files: out/*.apk
+          files: |
+            out/*.apk
+            out/update.json
           body: |
             ## AKREX TV v${{ env.AKREX_VERSION_NAME }}
 

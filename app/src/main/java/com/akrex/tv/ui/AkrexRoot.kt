@@ -182,6 +182,8 @@ private fun MainScaffold(vm: AppViewModel) {
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
 
+    UpdatePrompt(vm)
+
     LaunchedEffect(catalog.error) {
         catalog.error?.let {
             snackbar.showSnackbar(it)
@@ -344,4 +346,49 @@ private fun AkrexDrawer(currentRoute: String, onNavigate: (String) -> Unit, onRe
             colors = colors, modifier = Modifier.padding(horizontal = 12.dp),
         )
     }
+}
+
+@Composable
+private fun UpdatePrompt(vm: AppViewModel) {
+    val update by vm.update.collectAsStateWithLifecycle()
+    val dismissed by vm.updateDismissed.collectAsStateWithLifecycle()
+    val info = when (val u = update) {
+        is UpdateState.Available -> u.info
+        is UpdateState.Downloading -> u.info
+        is UpdateState.Ready -> u.info
+        else -> null
+    } ?: return
+    if (dismissed) return
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { if (update !is UpdateState.Downloading) vm.updateDismissed.value = true },
+        containerColor = AkrexColors.Navy,
+        title = { Text("Yeni sürüm: v${info.versionName}", color = Color.White) },
+        text = {
+            Column {
+                Text(
+                    "AKREX TV'nin yeni sürümü hazır. Uygulamayı silmenize gerek yok; mevcut uygulamanın üzerine kurulur, favorileriniz korunur.",
+                    color = AkrexColors.TextSecondary, fontSize = 14.sp,
+                )
+                val u = update
+                if (u is UpdateState.Downloading) {
+                    Spacer(Modifier.height(14.dp))
+                    androidx.compose.material3.LinearProgressIndicator(
+                        progress = { u.progress }, color = AkrexColors.Cyan, modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text("İndiriliyor… %${(u.progress * 100).toInt()}", color = Color.White, fontSize = 12.sp)
+                }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(
+                enabled = update !is UpdateState.Downloading,
+                onClick = { vm.downloadAndInstall() },
+            ) { Text(if (update is UpdateState.Ready) "Kur" else "Şimdi Güncelle") }
+        },
+        dismissButton = {
+            if (update !is UpdateState.Downloading) {
+                androidx.compose.material3.TextButton(onClick = { vm.updateDismissed.value = true }) { Text("Sonra") }
+            }
+        },
+    )
 }
