@@ -309,6 +309,8 @@ def main():
     # Resmî web oynatıcısı olan kanallar: uygulama bunları varsayılan tarayıcıda açar.
     # Bu kayıtlar hiçbir zaman üçüncü taraf/izinsiz HLS akışı olarak değerlendirilmez.
     for web in cfg.get("web_only", []):
+        if any(norm(ch["name"]) == norm(web["name"]) for ch in out_channels):
+            continue
         out_channels.append({
             "id": web["id"], "name": web["name"], "country": web.get("country", "TR"),
             "group": web.get("group", "TR"), "category": web.get("category", "general"),
