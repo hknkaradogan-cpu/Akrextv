@@ -9,12 +9,15 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb logcat -c
 adb shell am start -W -n "$PKG/com.akrex.tv.MainActivity"
-sleep 15
+sleep 1.2
+adb exec-out screencap -p > shots/00_acilis.png
+sleep 14
 adb exec-out screencap -p > shots/01_ana_sayfa.png
 adb shell input swipe 540 1700 540 700 500; sleep 3
 adb exec-out screencap -p > shots/02_ana_sayfa_asagi.png
 adb shell input swipe 540 1700 540 700 500; sleep 3
 adb exec-out screencap -p > shots/03_ana_sayfa_alt.png
+adb shell input swipe 540 700 540 1900 300; adb shell input swipe 540 700 540 1900 300; sleep 2
 # Alt menü: Canlı TV sekmesi (ekranın altında 2. öğe)
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
 adb shell input tap $((W*3/10)) $((H*91/100)); sleep 5
