@@ -1,6 +1,8 @@
 package com.akrex.tv.ui
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -107,6 +109,10 @@ object Routes {
 }
 
 fun openChannel(context: Context, channel: Channel, playlist: List<Channel>) {
+    channel.webUrl?.let { url ->
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        return
+    }
     val ids = ArrayList(playlist.map { it.id }.ifEmpty { listOf(channel.id) })
     if (channel.id !in ids) ids.add(0, channel.id)
     PlayerActivity.start(context, channel.id, ids)
