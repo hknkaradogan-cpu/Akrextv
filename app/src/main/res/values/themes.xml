@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.AkrexTV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/akrex_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/akrex_black</item>
+    </style>
+
+    <style name="Theme.AkrexTV.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/akrex_black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.AkrexTV</item>
+    </style>
+
+    <style name="Theme.AkrexTV.Player" parent="Theme.AkrexTV">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
