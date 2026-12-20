@@ -27,12 +27,9 @@ En son APK: **[Releases](../../releases/latest)** → `AkrexTV-x.y.z.apk` dosyas
 Yeni kanal eklemek için `channels/sources.json` içine kanal adını yazmanız yeterli.
 
 ## Derleme
-GitHub Actions her push'ta debug + release APK üretir. `v1.2.3` biçiminde bir tag gönderildiğinde
-APK'lar otomatik olarak GitHub Releases'a yüklenir.
-
-```bash
-git tag v1.0.1 && git push origin v1.0.1
-```
+GitHub Actions her push'ta debug + release APK üretir ve `VERSION` dosyasındaki sürümle GitHub Releases'a yükler.
+Yeni sürüm yayınlamak için `VERSION` dosyasındaki numarayı artırın (ör. `1.0.1`) ve push edin.
+Aynı sürümde yapılan push'lar o sürümün APK'larını günceller. (`v1.2.3` tag'i göndermek de çalışır.)
 
 Yerel derleme: Android Studio (JDK 17) ile açın veya `./gradlew assembleDebug`.
 
