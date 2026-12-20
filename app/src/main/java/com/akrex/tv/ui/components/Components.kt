@@ -25,6 +25,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Theaters
 import androidx.compose.material.icons.filled.ChildCare
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -151,6 +153,8 @@ fun categoryIcon(key: String): ImageVector = when (key) {
     "news" -> Icons.Filled.Newspaper
     "sports" -> Icons.Filled.SportsSoccer
     "movies" -> Icons.Filled.Movie
+    "series" -> Icons.Filled.Theaters
+    "animation" -> Icons.Filled.AutoAwesome
     "music" -> Icons.Filled.MusicNote
     "documentary" -> Icons.Filled.TravelExplore
     "kids" -> Icons.Filled.ChildCare
@@ -162,6 +166,8 @@ fun categoryColor(key: String): Color = when (key) {
     "news" -> Color(0xFF4FC3FF)
     "sports" -> Color(0xFFFFFFFF)
     "movies" -> Color(0xFF7FB3FF)
+    "series" -> Color(0xFF5CE1E6)
+    "animation" -> Color(0xFFFF8A65)
     "music" -> Color(0xFF2AA8FF)
     "documentary" -> Color(0xFF3DDCFF)
     "kids" -> Color(0xFFFFB74D)
@@ -235,6 +241,14 @@ fun LiveBadge(modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun PaidBadge(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text, color = Color.Black, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+        modifier = modifier.clip(RoundedCornerShape(6.dp)).background(AkrexColors.Gold).padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+@Composable
 fun ChannelCard(
     channel: Channel,
     isFavorite: Boolean,
@@ -248,7 +262,8 @@ fun ChannelCard(
                 .background(Brush.verticalGradient(listOf(Color(0xFF13285A), Color(0xFF081430)))),
         ) {
             ChannelLogo(channel, Modifier.fillMaxSize().padding(10.dp).clip(RoundedCornerShape(10.dp)))
-            LiveBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
+            if (channel.playable) LiveBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
+            else PaidBadge(if (channel.paid) "ÜCRETLİ" else "WEB", Modifier.align(Alignment.TopStart).padding(6.dp))
             IconButton(onClick = onToggleFavorite, modifier = Modifier.align(Alignment.TopEnd).size(36.dp)) {
                 Icon(
                     if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,

@@ -58,6 +58,13 @@ object ChannelParser {
                 verifiedAt = o.str("verified_at"),
                 geo = o.str("geo"),
                 webUrl = webUrl,
+                paid = o.optBoolean("paid", false),
+                description = o.str("description"),
+                platforms = o.optJSONArray("platforms")?.let { pa ->
+                    (0 until pa.length()).mapNotNull { k ->
+                        pa.optJSONObject(k)?.let { po -> po.str("name")?.let { n -> po.str("url")?.let { u -> n to u } } }
+                    }
+                }.orEmpty(),
             )
         }
         return Parsed(list.distinctBy { it.id }, root.str("updated"))
@@ -108,7 +115,7 @@ object ChannelParser {
         val r = raw.lowercase()
         return when {
             r.isBlank() -> "general"
-            r in setOf("news", "sports", "documentary", "music", "movies", "kids", "entertainment", "general") -> r
+            r in setOf("news", "sports", "documentary", "music", "movies", "series", "kids", "animation", "entertainment", "general") -> r
             "news" in r || "haber" in r -> "news"
             "sport" in r || "spor" in r -> "sports"
             "doc" in r || "belgesel" in r -> "documentary"

@@ -36,9 +36,9 @@ jobs:
           d = json.load(open("channels/channels.json"))["channels"]
           import random
           random.seed()
-          picks = [c["id"] for c in d if c["group"] == "TR" and not c.get("geo")][:8]
+          picks = [c["id"] for c in d if c["group"] == "TR" and not c.get("geo") and c.get("streams")][:8]
           for g in ["US","GB","DE","FR","IT","ES","RU","AZ","ARAB","WORLD"]:
-              pool = [c["id"] for c in d if c["group"] == g and not c.get("geo")]
+              pool = [c["id"] for c in d if c["group"] == g and not c.get("geo") and c.get("streams")]
               picks += random.sample(pool, min(3, len(pool)))
           print("IDS=" + ",".join(picks))
           PY

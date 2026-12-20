@@ -88,8 +88,9 @@ fun HomeScreen(
     val countsByGroup = remember(channels) { channels.groupingBy { it.group }.eachCount() }
     val countsByCategory = remember(channels) { channels.groupingBy { it.category }.eachCount() }
     val popular = remember(channels) {
-        val featured = channels.filter { it.featured }
-        (featured + channels.filter { it.group == "TR" } + channels).distinctBy { it.id }.take(16)
+        val playable = channels.filter { it.playable }
+        val featured = playable.filter { it.featured }
+        (featured + playable.filter { it.group == "TR" } + playable).distinctBy { it.id }.take(16)
     }
     val recents = remember(channels, recentIds) { recentIds.mapNotNull { catalog.channel(it) }.take(12) }
 

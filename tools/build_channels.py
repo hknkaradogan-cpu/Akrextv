@@ -217,6 +217,19 @@ def main():
             key = norm(name)
             cands = index.get(key) or index.get(norm(name + " TV")) or index.get(norm(re.sub(r"\s*tv$", "", name, flags=re.I)))
             if not cands:
+                if name in cfg.get("extra_streams", {}):
+                    # Veritabanında yok ama resmî adresi verilmiş: kendi kaydını oluştur (yine test edilir)
+                    slug = re.sub(r"[^A-Za-z0-9]+", "", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()) or "Kanal"
+                    sid = f"{slug}.{group.lower()}.akrex"
+                    if sid not in seen_ids:
+                        seen_ids.add(sid)
+                        selected.append({
+                            "iptv_id": sid, "name": name, "country": gcfg["countries"][0].replace("UK", "GB"),
+                            "group": group, "category": override or "general", "logo": None, "order": order,
+                            "featured": key in featured,
+                            "candidates": [{"url": u} for u in cfg["extra_streams"][name]],
+                        })
+                    continue
                 not_found.append(f"{group}: {name}")
                 continue
             # aynı ada sahip birden fazla kanal varsa yayını olanı tercih et
@@ -318,16 +331,52 @@ def main():
             "web_url": web["web_url"], "order": web.get("order", 9999),
         })
 
+    # Ücretli kanallar: yayın adresi YOK, oynatılabilir gösterilmez; resmî abonelik platformuna yönlendirilir.
+    tr_index: dict[str, dict] = {}
+    for c in by_country.get("TR", []):
+        for n in [c["name"], *(c.get("alt_names") or [])]:
+            tr_index.setdefault(norm(n), c)
+    paid_out = []
+    for k, item in enumerate(cfg.get("paid", [])):
+        if any(norm(ch["name"]) == norm(item["name"]) for ch in out_channels):
+            continue
+        match = tr_index.get(norm(item["name"])) or tr_index.get(norm(item["name"] + " HD"))
+        pid = (match["id"] if match else re.sub(r"[^A-Za-z0-9]+", "", item["name"]) + ".tr") + ".paid"
+        platforms = item.get("platforms", [])
+        entry = {
+            "id": pid, "name": item["name"], "country": "TR", "group": "TR",
+            "category": item.get("category", "general"),
+            "logo": logo_by_channel.get(match["id"]) if match else None,
+            "paid": True, "description": item.get("description"),
+            "platforms": platforms,
+            "web_url": platforms[0]["url"] if platforms else None,
+            "featured": False, "order": 5000 + k,
+        }
+        out_channels.append(entry)
+        paid_out.append(entry["name"])
+
     out_channels.sort(key=lambda c: (group_order.index(c["group"]) if c["group"] in group_order else 99, c["order"]))
     for c in out_channels:
         c.pop("order", None)
         if not c.get("geo"):
             c.pop("geo", None)
-        for k in ("verified_at", "quality", "logo"):
+        for k in ("verified_at", "quality", "logo", "description", "web_url"):
             if not c.get(k):
                 c.pop(k, None)
 
-    payload = {"version": 1, "updated": now, "generator": "AKREX TV stream checker", "count": len(out_channels), "channels": out_channels}
+    url_results = []
+    for i, ch in enumerate(selected):
+        extra = set(cfg.get("extra_streams", {}).get(ch["name"], []))
+        for j, st in enumerate(ch["candidates"]):
+            if st["url"] in extra:
+                ok, why, h = results.get((i, j), (False, "test edilmedi", 0))
+                url_results.append(f"- {'✅ ÇALIŞIYOR' if ok else '❌ ' + why} — {ch['name']}: `{st['url']}`" + (f" ({h}p)" if ok and h else ""))
+    for r in cfg.get("rejected_sources", []):
+        url_results.append(f"- ⛔ EKLENMEDİ — {r['name']}: `{r['url']}` — {r['reason']}")
+    globals()["_EXTRA_REPORT"] = {"urls": url_results, "paid": paid_out}
+
+    stream_count = sum(1 for c in out_channels if c.get("streams"))
+    payload = {"version": 1, "updated": now, "generator": "AKREX TV stream checker", "count": len(out_channels), "playable": stream_count, "channels": out_channels}
 
     # Güvenlik: test ortamı çökerse çalışan listeyi boşaltma
     if len(out_channels) < 20:
@@ -351,10 +400,14 @@ def write_report(ok, failed, no_stream, not_found, now, geo_kept=()):
         "# AKREX TV yayın test raporu", "",
         f"Son test: {now} (GitHub Actions, ABD sunucusu)", "",
         f"**Listelenen kanal: {len(ok)}** (ABD'den doğrulanan: {len(ok) - len(geo_kept)}, bölge kısıtlı: {len(geo_kept)}) | Testte başarısız: {len(failed)} | Yayın adresi yok: {len(no_stream)} | Veritabanında bulunamadı: {len(not_found)}", "",
+        "## Elle verilen yayın adreslerinin test sonucu", "",
+        *globals().get("_EXTRA_REPORT", {}).get("urls", []), "",
+        "## Ücretli kanallar (oynatılabilir DEĞİL — resmî platforma yönlendirilir)", "",
+        *[f"- {x}" for x in globals().get("_EXTRA_REPORT", {}).get("paid", [])], "",
         "## Ülke grubuna göre çalışan kanallar", "",
         *[f"- {g}: {n}" for g, n in sorted(per_group.items())], "",
         "## Çalışan kanallar", "",
-        *[f"- [{c['group']}] {c['name']} ({c.get('quality') or '?'}, {len(c['streams'])} adres)" for c in ok if not c.get("geo")], "",
+        *[f"- [{c['group']}] {c['name']} ({c.get('quality') or '?'}, {len(c['streams'])} adres)" for c in ok if not c.get("geo") and c.get("streams")], "",
         "## Bölge kısıtlı (ABD'den 403, kendi ülkesinde açık olması beklenir)", "",
         *[f"- {x}" for x in geo_kept], "",
         "## Testte başarısız (listeden çıkarıldı)", "",

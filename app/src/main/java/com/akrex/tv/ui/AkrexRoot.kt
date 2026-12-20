@@ -108,12 +108,30 @@ object Routes {
     fun category(key: String) = "category/$key"
 }
 
+private fun openUrl(context: Context, url: String) {
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+}
+
 fun openChannel(context: Context, channel: Channel, playlist: List<Channel>) {
-    channel.webUrl?.let { url ->
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    if (!channel.playable) {
+        // Yayın adresi olmayan kanal: ücretli (abonelik platformu) veya resmî web oynatıcısı
+        val platforms = channel.platforms.ifEmpty { listOfNotNull(channel.webUrl?.let { "Resmî sayfa" to it }) }
+        if (platforms.isEmpty()) return
+        val message = buildString {
+            channel.description?.let { append(it).append("\n\n") }
+            if (channel.paid) append("Bu kanal ücretlidir ve AKREX TV içinde oynatılamaz. Aboneliğiniz varsa resmî platformda izleyebilirsiniz.")
+            else append("Bu kanal yalnızca yayıncının resmî web oynatıcısında izlenebilir.")
+        }
+        val builder = android.app.AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(if (channel.paid) "${channel.name} • Ücretli" else channel.name)
+            .setMessage(message)
+            .setNegativeButton("Kapat", null)
+        builder.setPositiveButton("${platforms[0].first} ile izle") { _, _ -> openUrl(context, platforms[0].second) }
+        if (platforms.size > 1) builder.setNeutralButton("${platforms[1].first} ile izle") { _, _ -> openUrl(context, platforms[1].second) }
+        builder.show()
         return
     }
-    val ids = ArrayList(playlist.map { it.id }.ifEmpty { listOf(channel.id) })
+    val ids = ArrayList(playlist.filter { it.playable }.map { it.id }.ifEmpty { listOf(channel.id) })
     if (channel.id !in ids) ids.add(0, channel.id)
     PlayerActivity.start(context, channel.id, ids)
 }

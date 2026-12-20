@@ -25,7 +25,14 @@ data class Channel(
     val geo: String? = null,
     /** Resmî web oynatıcısı: yerel HLS akışı sunulmayan yayınlar için. */
     val webUrl: String? = null,
-)
+    /** Ücretli kanal: yayın adresi yoktur, resmî abonelik platformuna yönlendirilir. */
+    val paid: Boolean = false,
+    val description: String? = null,
+    /** Resmî izleme platformları (ad, adres) */
+    val platforms: List<Pair<String, String>> = emptyList(),
+) {
+    val playable: Boolean get() = streams.isNotEmpty()
+}
 
 data class CountryGroup(val code: String, val name: String, val flag: String)
 
@@ -62,9 +69,11 @@ object Catalog {
         CategoryInfo("news", "Haber"),
         CategoryInfo("sports", "Spor"),
         CategoryInfo("movies", "Sinema"),
+        CategoryInfo("series", "Film/Dizi"),
         CategoryInfo("music", "Müzik"),
         CategoryInfo("documentary", "Belgesel"),
         CategoryInfo("kids", "Çocuk"),
+        CategoryInfo("animation", "Animasyon"),
         CategoryInfo("entertainment", "Eğlence"),
         CategoryInfo("general", "Genel Yayın"),
     )

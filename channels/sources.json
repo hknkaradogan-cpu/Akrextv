@@ -69,9 +69,15 @@
         "Star TV",
         "Kanal D",
         "ATV",
-        "TV8",
+        {
+          "name": "TV8",
+          "category": "series"
+        },
         "NOW",
-        "Kanal 7",
+        {
+          "name": "Kanal 7",
+          "category": "series"
+        },
         "Beyaz TV",
         "TV8.5",
         "Teve2",
@@ -129,7 +135,19 @@
         "Euro Star",
         "ATV Avrupa",
         "Show Türk",
-        "TRT Belgesel HD"
+        "TRT Belgesel HD",
+        {
+          "name": "A2",
+          "category": "series"
+        },
+        {
+          "name": "TV2",
+          "category": "series"
+        },
+        {
+          "name": "CNBC-e",
+          "category": "series"
+        }
       ]
     },
     "US": {
@@ -197,7 +215,19 @@
         "California Music Channel",
         "30A Music",
         "WeatherNation",
-        "Love Nature"
+        "Love Nature",
+        {
+          "name": "Blippi & Friends",
+          "category": "animation"
+        },
+        {
+          "name": "Blippi",
+          "category": "animation"
+        },
+        {
+          "name": "Moonbug",
+          "category": "animation"
+        }
       ]
     },
     "GB": {
@@ -237,7 +267,10 @@
         "Now 80s",
         "Now 90s00s",
         "Now 70s",
-        "Moonbug Kids",
+        {
+          "name": "Moonbug Kids",
+          "category": "animation"
+        },
         "Mr Bean Animated",
         "Tiny Pop",
         "Pop",
@@ -536,7 +569,8 @@
         "EL TV",
         "Show Plus TV",
         "KN Music TV",
-        "Dunya TV"
+        "Dunya TV",
+        "ATV Azərbaycan"
       ]
     },
     "ARAB": {
@@ -804,6 +838,393 @@
       "https://trt.daioncdn.net/trt-1/master.m3u8?app=web",
       "https://trt.daioncdn.net/trt1/master.m3u8?app=web",
       "https://tv-trt1.medya.trt.com.tr/master.m3u8"
+    ],
+    "Kanal 7": [
+      "https://live.kanal7.com/live/kanal7LiveDesktop/index.m3u8"
+    ],
+    "TV8": [
+      "https://tv8-live.daioncdn.net/tv8/tv8.m3u8"
+    ],
+    "İctimai TV": [
+      "https://live.itv.az/itv.m3u8"
+    ],
+    "ATV Azərbaycan": [
+      "https://stream.atv.az/WebRTCAppEE/streams/780339739845112514894920_adaptive.m3u8"
+    ],
+    "France 24 English": [
+      "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8"
+    ],
+    "France 24 Arabic": [
+      "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8"
+    ],
+    "ABC News Live": [
+      "https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8"
+    ],
+    "CBS News": [
+      "https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8"
+    ],
+    "NBC News NOW": [
+      "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003"
+    ],
+    "Bloomberg Television": [
+      "https://bloomberg.com/media-manifest/streams/us.m3u8"
+    ],
+    "NASA TV": [
+      "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master_2000.m3u8"
     ]
-  }
+  },
+  "extra_groups": {
+    "Kanal 7": "TR",
+    "TV8": "TR",
+    "İctimai TV": "AZ",
+    "ATV Azərbaycan": "AZ",
+    "France 24 English": "FR",
+    "France 24 Arabic": "FR",
+    "ABC News Live": "US",
+    "CBS News": "US",
+    "NBC News NOW": "US",
+    "Bloomberg Television": "US",
+    "NASA TV": "US"
+  },
+  "rejected_sources": [
+    {
+      "name": "ARB",
+      "url": "https://raw.githubusercontent.com/UzunMuhalefet/streams/main/myvideo-az/arb.m3u8",
+      "reason": "Resmî yayıncı adresi değil (üçüncü kişiye ait GitHub yeniden yayın deposu); kural gereği eklenmedi."
+    }
+  ],
+  "paid": [
+    {
+      "name": "Sinema TV",
+      "category": "movies",
+      "description": "Yerli ve yabancı film yayınlayan ücretli sinema kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema TV 2",
+      "category": "movies",
+      "description": "Sinema TV ailesinin ikinci film kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Aksiyon",
+      "category": "movies",
+      "description": "Aksiyon ve macera filmleri yayınlayan ücretli sinema kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Aksiyon 2",
+      "category": "movies",
+      "description": "Aksiyon filmleri yayınlayan ikinci kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Komedi",
+      "category": "movies",
+      "description": "Komedi filmleri yayınlayan ücretli sinema kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Komedi 2",
+      "category": "movies",
+      "description": "Komedi filmleri yayınlayan ikinci kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Aile",
+      "category": "movies",
+      "description": "Tüm aileye uygun filmler yayınlayan ücretli sinema kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Aile 2",
+      "category": "movies",
+      "description": "Aile filmleri yayınlayan ikinci kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Yerli",
+      "category": "movies",
+      "description": "Yerli filmler yayınlayan ücretli sinema kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema Yerli 2",
+      "category": "movies",
+      "description": "Yerli filmler yayınlayan ikinci kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema 1001",
+      "category": "movies",
+      "description": "Farklı türlerde film yayınlayan ücretli sinema kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Sinema 1002",
+      "category": "movies",
+      "description": "Sinema 1001'in kardeş film kanalı.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Cartoon Network",
+      "category": "animation",
+      "description": "Çizgi film ve animasyon dizileri yayınlayan ücretli kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Cartoonito",
+      "category": "animation",
+      "description": "Okul öncesi çocuklar için animasyon kanalı (ücretli).",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Disney Junior",
+      "category": "kids",
+      "description": "Okul öncesi çocuklar için Disney kanalı (ücretli).",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Nickelodeon",
+      "category": "kids",
+      "description": "Çocuk dizileri ve çizgi filmler yayınlayan ücretli kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Nicktoons",
+      "category": "animation",
+      "description": "Nickelodeon animasyon dizileri kanalı (ücretli).",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Nick Jr.",
+      "category": "kids",
+      "description": "Okul öncesi çocuklar için Nickelodeon kanalı (ücretli).",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "BabyTV",
+      "category": "kids",
+      "description": "Bebekler ve küçük çocuklar için ücretli kanal.",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    },
+    {
+      "name": "Da Vinci",
+      "category": "kids",
+      "description": "Çocuklar için eğitici bilim ve keşif kanalı (ücretli).",
+      "platforms": [
+        {
+          "name": "TV+",
+          "url": "https://tvplus.com.tr"
+        },
+        {
+          "name": "Tivibu",
+          "url": "https://www.tivibu.com.tr"
+        },
+        {
+          "name": "D-Smart",
+          "url": "https://www.dsmart.com.tr"
+        }
+      ]
+    }
+  ]
 }
