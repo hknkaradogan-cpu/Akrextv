@@ -8,6 +8,10 @@ import org.json.JSONObject
  */
 object ChannelParser {
 
+    /** JSON null değerleri "null" metni olarak dönmesin diye güvenli okuma. */
+    private fun JSONObject.str(key: String): String? =
+        if (!has(key) || isNull(key)) null else optString(key).trim().ifBlank { null }
+
     data class Parsed(val channels: List<Channel>, val updated: String?)
 
     fun parse(text: String): Parsed {
@@ -29,37 +33,32 @@ object ChannelParser {
             o.optJSONArray("streams")?.let { sa ->
                 for (j in 0 until sa.length()) {
                     val s = sa.optJSONObject(j) ?: continue
-                    val url = s.optString("url").trim()
-                    if (url.isNotEmpty()) {
-                        streams += StreamSource(
-                            url = url,
-                            referrer = s.optString("referrer").ifBlank { null },
-                            userAgent = s.optString("user_agent").ifBlank { null },
-                        )
+                    val url = s.str("url")
+                    if (url != null) {
+                        streams += StreamSource(url = url, referrer = s.str("referrer"), userAgent = s.str("user_agent"))
                     }
                 }
             }
             if (streams.isEmpty()) {
-                val url = o.optString("url").trim()
-                if (url.isNotEmpty()) streams += StreamSource(url)
+                o.str("url")?.let { streams += StreamSource(it) }
             }
             if (streams.isEmpty()) continue
-            val country = o.optString("country", "INT").uppercase().let { if (it == "UK") "GB" else it }
+            val country = (o.str("country") ?: "INT").uppercase().let { if (it == "UK") "GB" else it }
             list += Channel(
-                id = o.optString("id").ifBlank { o.optString("name") + "_$i" },
-                name = o.optString("name").ifBlank { "Kanal ${i + 1}" },
+                id = o.str("id") ?: ((o.str("name") ?: "kanal") + "_$i"),
+                name = o.str("name") ?: "Kanal ${i + 1}",
                 country = country,
-                group = o.optString("group").ifBlank { Catalog.groupForCountry(country) },
-                category = normalizeCategory(o.optString("category")),
-                logo = o.optString("logo").ifBlank { null },
+                group = o.str("group") ?: Catalog.groupForCountry(country),
+                category = normalizeCategory(o.str("category") ?: ""),
+                logo = o.str("logo"),
                 streams = streams,
-                quality = o.optString("quality").ifBlank { null },
+                quality = o.str("quality"),
                 featured = o.optBoolean("featured", false),
-                verifiedAt = o.optString("verified_at").ifBlank { null },
-                geo = o.optString("geo").ifBlank { null },
+                verifiedAt = o.str("verified_at"),
+                geo = o.str("geo"),
             )
         }
-        return Parsed(list.distinctBy { it.id }, root.optString("updated").ifBlank { null })
+        return Parsed(list.distinctBy { it.id }, root.str("updated"))
     }
 
     private val attrRegex = Regex("""([a-zA-Z0-9\-]+)="([^"]*)"""")

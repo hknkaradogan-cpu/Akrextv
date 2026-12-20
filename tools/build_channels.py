@@ -311,8 +311,9 @@ def main():
         c.pop("order", None)
         if not c.get("geo"):
             c.pop("geo", None)
-        if not c.get("verified_at"):
-            c.pop("verified_at", None)
+        for k in ("verified_at", "quality", "logo"):
+            if not c.get(k):
+                c.pop(k, None)
 
     payload = {"version": 1, "updated": now, "generator": "AKREX TV stream checker", "count": len(out_channels), "channels": out_channels}
 
