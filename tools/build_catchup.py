@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "channels", "catchup_sources.json")
 OUT = os.path.join(ROOT, "channels", "catchup.json")
 REPORT = os.path.join(ROOT, "channels", "catchup_report.md")
+DATES = os.path.join(ROOT, "channels", "catchup_dates.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 NOW = datetime.now(timezone.utc)
@@ -155,11 +156,16 @@ def embed_playable(vid):
 
 
 _DATE_CACHE = {}
+try:
+    for _k, _v in json.load(open(DATES, encoding="utf-8")).items():
+        _DATE_CACHE[_k] = datetime.fromisoformat(_v)
+except Exception:  # noqa: BLE001
+    pass
 
 
 def upload_date(vid):
-    """Arama sonucunda tarih yoksa video sayfasındaki yayın tarihini okur."""
-    if vid in _DATE_CACHE:
+    """Arama sonucunda tarih yoksa video sayfasındaki yayın tarihini okur (kalıcı önbellekli)."""
+    if _DATE_CACHE.get(vid):
         return _DATE_CACHE[vid]
     d = None
     try:
@@ -195,7 +201,9 @@ def archive_series(url):
         if not hp.startswith(path + "/") or hp.count("/") != path.count("/") + 1:
             continue
         slug = hp.rsplit("/", 1)[-1]
-        if not slug or slug.isdigit() or slug in ("tum-diziler", "eski-diziler", "yeni-diziler", "fragman", "izle"):
+        if not slug or slug.isdigit() or slug in ("tum-diziler", "eski-diziler", "yeni-diziler", "fragman", "izle", "arsiv", "arsivdeki-diziler",
+                                                  "aile", "aksiyon", "dram", "fantastik", "genclik", "gerilim", "komedi", "macera",
+                                                  "polisiye-suc", "romantik", "romantik-komedi", "tarihi-donem", "tumunu-gor"):
             continue
         text = re.sub(r"<[^>]+>", " ", inner)
         text = re.sub(r"\s+", " ", text).strip()
@@ -345,6 +353,7 @@ def main():
         expect = {norm(x) for x in ch.get("expect_titles", [ch["name"]])}
         got = 0
         why = {}
+        undated = {}
         def rej(k):
             why[k] = why.get(k, 0) + 1
         for sname in sorted(series):
@@ -380,6 +389,7 @@ def main():
                     r["published"] = upload_date(r["id"])
                     time.sleep(0.3)
                 if not r.get("published"):
+                    undated.setdefault(sname, []).append((ep, r))
                     rej("tarih yok"); continue
                 if r["published"] < cutoff:
                     rej("30 günden eski"); continue
@@ -388,6 +398,24 @@ def main():
                     "channel": ch["name"], "channel_id": ch["channel_id"], "source": r["owner"],
                     "duration": r["duration"], "full": True,
                     "published": r["published"].replace(microsecond=0).isoformat(),
+                    "thumbnail": f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg",
+                    "url": f"https://www.youtube.com/watch?v={r['id']}",
+                }
+                got += 1
+        # Tarihi okunamayanlar: dizinin bilinen en yeni bölümlerinin yakınındaki numaralar alınır
+        for sname, lst in undated.items():
+            known = [it["episode"] for it in fresh.values() if it["channel"] == ch["name"] and norm(it["series"]) == norm(sname)]
+            top = max([e for e, _ in lst] + known)
+            window = 20 if top >= 500 else 4
+            for ep, r in lst:
+                if ep < top - window or r["id"] in fresh:
+                    continue
+                est = NOW - timedelta(days=(top - ep) * (1 if top >= 500 else 7))
+                fresh[r["id"]] = {
+                    "id": r["id"], "title": r["title"], "series": sname, "episode": ep,
+                    "channel": ch["name"], "channel_id": ch["channel_id"], "source": r["owner"],
+                    "duration": r["duration"], "full": True, "approx_date": True,
+                    "published": est.replace(microsecond=0).isoformat(),
                     "thumbnail": f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg",
                     "url": f"https://www.youtube.com/watch?v={r['id']}",
                 }
@@ -426,7 +454,7 @@ def main():
         if not v.get("embeddable"):
             best.pop((v["channel"], norm(v["series"]), v["episode"]), None)
             blocked += 1
-    report.append(f"- ⛔ Yayıncının uygulama içinde oynatmayı kapattığı {blocked} bölüm listeye alınmadı (YouTube gömülü oynatıcı kontrolü)")
+    report.append(f"- ⛔ Yayıncının uygulama içinde oynatmayı kapattığı {blocked} bölüm listeye alınmadı (oEmbed kontrolü; kalanlar uygulamada otomatik atlanır)")
     items = sorted(best.values(), key=lambda x: x["published"], reverse=True)
 
     now = NOW.replace(microsecond=0).isoformat()
@@ -437,6 +465,14 @@ def main():
     if not items and not platforms:
         open(REPORT, "w", encoding="utf-8").write("\n".join(header + report))
         sys.exit(2)
+    try:
+        store = {k: v.isoformat() for k, v in _DATE_CACHE.items() if v}
+        for it in items:
+            if not it.get("approx_date"):
+                store.setdefault(it["id"], it["published"])
+        json.dump(store, open(DATES, "w", encoding="utf-8"), indent=0)
+    except Exception:  # noqa: BLE001
+        pass
     json.dump({"version": 2, "updated": now, "days": days, "items": items, "platforms": platforms},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(REPORT, "w", encoding="utf-8").write("\n".join(header + report))
