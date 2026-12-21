@@ -144,8 +144,11 @@ def main():
     old = {}
     if os.path.exists(OUT):
         try:
-            for it in json.load(open(OUT, encoding="utf-8")).get("items", []):
-                old[it["id"]] = it
+            prev = json.load(open(OUT, encoding="utf-8"))
+            if prev.get("version") == 2:  # eski biçimdeki kayıtlar doğrulanmadığı için alınmaz
+                for it in prev.get("items", []):
+                    if all(k in it for k in ("id", "series", "published")):
+                        old[it["id"]] = it
         except Exception:  # noqa: BLE001
             pass
 
