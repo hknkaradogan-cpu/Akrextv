@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-21T21:34:39+00:00",
+ "updated": "2026-12-21T21:54:04+00:00",
  "days": 30,
  "items": [
   {
@@ -219,11 +219,6 @@
    "name": "Kanal D",
    "channel_id": "KanalD.tr",
    "url": "https://www.kanald.com.tr/diziler"
-  },
-  {
-   "name": "Kanal 7",
-   "channel_id": "Kanal7.tr",
-   "url": "https://www.izle7.com"
   },
   {
    "name": "ATV",
