@@ -12,7 +12,7 @@ kanalında (YouTube uygulamasında, reklamlarıyla) açılır.
 Her çalışmada yeni videolar eklenir, 30 günden eski olanlar düşülür. Böylece arşiv
 kendiliğinden 1 aylık geçmişe ulaşır.
 """
-import json, os, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -120,6 +120,46 @@ def videos_page(handle):
     return out
 
 
+def search_long(query):
+    """YouTube araması, yalnızca 20 dk+ videolar. Kanal adı ve mavi tik bilgisiyle döner."""
+    _, html = get("https://www.youtube.com/results?hl=en&gl=TR&sp=EgIYAg%253D%253D&search_query=" + urllib.parse.quote(query))
+    out = []
+    for vr in walk(initial_data(html), "videoRenderer"):
+        vid = vr.get("videoId")
+        title = "".join(r.get("text", "") for r in (vr.get("title", {}).get("runs") or []))
+        owner = "".join(r.get("text", "") for r in (vr.get("ownerText", {}).get("runs") or []))
+        badges = json.dumps(vr.get("ownerBadges") or [])
+        verified = "VERIFIED" in badges
+        if vid and title:
+            out.append({"id": vid, "title": title, "owner": owner, "verified": verified,
+                        "duration": parse_len(vr.get("lengthText", {}).get("simpleText")),
+                        "published": parse_ago(vr.get("publishedTimeText", {}).get("simpleText"))})
+    return out
+
+
+def archive_series(url):
+    """Kanalın kendi dizi arşivi sayfasındaki dizi adları (bağlantı metni/başlığı veya adres kısmından)."""
+    try:
+        _, html = get(url)
+    except Exception:  # noqa: BLE001
+        return []
+    path = urllib.parse.urlparse(url).path.rstrip("/") or "/dizi"
+    names = set()
+    for href, inner in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html, re.S):
+        hp = urllib.parse.urlparse(href).path.rstrip("/")
+        if not hp.startswith(path + "/") or hp.count("/") != path.count("/") + 1:
+            continue
+        slug = hp.rsplit("/", 1)[-1]
+        if not slug or slug.isdigit() or slug in ("tum-diziler", "eski-diziler", "yeni-diziler", "fragman", "izle"):
+            continue
+        text = re.sub(r"<[^>]+>", " ", inner)
+        text = re.sub(r"\s+", " ", text).strip()
+        t = re.search(r'title="([^"]{2,50})"', inner)
+        name = (t.group(1) if t else text) if 1 < len(t.group(1) if t else text) <= 40 else slug.replace("-", " ").title()
+        names.add(name.strip())
+    return sorted(names)[:60]
+
+
 def rss(cid):
     _, xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
     root = ET.fromstring(xml)
@@ -134,13 +174,23 @@ def rss(cid):
     return out
 
 
+def clean_series(name):
+    n = name.strip(" |-–:'’\"“”")
+    n = n.split(",")[-1].strip()
+    n = re.sub(r"(?i)['’](n[ıiuü]n|[ıiuü]n|n[ıiuü]|[ıiuü]|d[ae]|t[ae])$", "", n).strip()            # Gelinim Mutfakta'nın -> Gelinim Mutfakta
+    n = re.sub(r"(?i)\s+\d+\.?\s*(ve|sezon).*$", "", n).strip()          # Asiye Dizisi 11. ve / Gelin Dizisi 4. Sezon
+    n = re.sub(r"(?i)\s*(hint\s+)?dizisi\b.*$", "", n).strip()            # ... Hint Dizisi (Imlie)
+    n = re.sub(r"(?i)^(yeni|son|full|tek parça)\s+", "", n).strip()
+    n = re.sub(r"\s+(hint)$", "", n, flags=re.I).strip()
+    return n
+
+
 def episode_of(title):
     matches = list(EP_RE.finditer(title))
     if not matches:
         return None, None
     m = matches[-1]
-    series = re.sub(r"^(yeni|son|full|tek parça)\s+", "", m.group(1).strip(" |-–:'’\""), flags=re.I).strip()
-    series = re.sub(r"(?i)\s*dizisi$", "", series)
+    series = clean_series(m.group(1))
     if len(series) < 2 or len(series) > 50:
         return None, int(m.group(2))
     return series, int(m.group(2))
@@ -228,7 +278,7 @@ def main():
                 if ep is None:
                     continue
                 fresh[v["id"]] = {
-                    "id": v["id"], "title": t, "series": series or ch["name"], "episode": ep,
+                    "id": v["id"], "title": t, "series": series or (clean_series(title) if not is_main else ch["name"]), "episode": ep,
                     "channel": ch["name"], "channel_id": ch["channel_id"], "source": title,
                     "duration": v.get("duration", 0),
                     "full": v.get("duration", 0) >= full_min,
@@ -240,6 +290,52 @@ def main():
             accepted.append(f"{handle} ({title}): {n} video")
         report.append(f"- 📺 {ch['name']} YouTube: " + ("; ".join(accepted) if accepted else "doğrulanmış resmî hesap yok"))
 
+    # 2. aşama: her dizi için resmî hesaplardaki TAM bölümleri ara
+    import time
+    for ch in cfg["channels"]:
+        series = {it["series"] for it in fresh.values() if it["channel"] == ch["name"] and it["series"] != ch["name"]}
+        from_site = archive_series(ch["archive"]) if cfg.get("scrape_archives", True) else []
+        series |= set(from_site)
+        series |= set(ch.get("series", []))
+        expect = {norm(x) for x in ch.get("expect_titles", [ch["name"]])}
+        got = 0
+        for sname in sorted(series):
+            if not sname or len(sname) < 2:
+                continue
+            try:
+                results = search_long(f"{sname} {ch['name']} bölüm")
+                time.sleep(0.6)
+            except Exception as e:  # noqa: BLE001
+                report.append(f"  - ⚠ arama hatası {sname}: {type(e).__name__}")
+                continue
+            ns = norm(sname)
+            for r in results:
+                no = norm(r["owner"])
+                if not r["verified"] or not r.get("published") or r["published"] < cutoff:
+                    continue
+                if r["duration"] < full_min:
+                    continue
+                if not (no in expect or (len(ns) >= 4 and (ns[:12] in no or no[:12] in ns))):
+                    continue  # yalnızca kanalın kendisi veya dizinin resmî hesabı
+                if ns[:10] not in norm(r["title"]):
+                    continue
+                low = r["title"].lower()
+                if any(w in low for w in SKIP_WORDS):
+                    continue
+                _, ep = episode_of(r["title"])
+                if ep is None:
+                    continue
+                fresh[r["id"]] = {
+                    "id": r["id"], "title": r["title"], "series": sname, "episode": ep,
+                    "channel": ch["name"], "channel_id": ch["channel_id"], "source": r["owner"],
+                    "duration": r["duration"], "full": True,
+                    "published": r["published"].replace(microsecond=0).isoformat(),
+                    "thumbnail": f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg",
+                    "url": f"https://www.youtube.com/watch?v={r['id']}",
+                }
+                got += 1
+        report.append(f"- 🔎 {ch['name']}: {len(series)} dizi/program arandı (sitesinden {len(from_site)}), {got} tam bölüm bulundu")
+
     merged = {**old, **fresh}
     for k, v in list(merged.items()):
         if old.get(k) and not fresh.get(k):
@@ -247,12 +343,37 @@ def main():
             pass
         if datetime.fromisoformat(v["published"]) < cutoff:
             merged.pop(k)
-    items = sorted(merged.values(), key=lambda x: x["published"], reverse=True)
+    best = {}
+    for v in merged.values():
+        if not v.get("full"):
+            continue  # kesit / fragman / sahne alınmaz
+        v["series"] = clean_series(v["series"]) or v["series"]
+        k = (v["channel"], norm(v["series"]), v["episode"])
+        if k not in best or v.get("duration", 0) > best[k].get("duration", 0):
+            best[k] = v
+    # Uygulama içinde oynatılabilir mi? (yayıncı gömmeyi kapattıysa oEmbed 401 döner)
+    blocked = 0
+    for v in list(best.values()):
+        if "embeddable" not in v:
+            try:
+                urllib.request.urlopen(urllib.request.Request(
+                    "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(v["url"], safe=""),
+                    headers={"User-Agent": UA}), timeout=15).read()
+                v["embeddable"] = True
+            except urllib.error.HTTPError as e:
+                v["embeddable"] = e.code not in (401, 403, 404)
+            except Exception:  # noqa: BLE001
+                continue
+        if not v.get("embeddable"):
+            best.pop((v["channel"], norm(v["series"]), v["episode"]), None)
+            blocked += 1
+    report.append(f"- ⛔ Yayıncının uygulama içinde oynatmayı kapattığı {blocked} bölüm listeye alınmadı")
+    items = sorted(best.values(), key=lambda x: x["published"], reverse=True)
 
     now = NOW.replace(microsecond=0).isoformat()
     series_count = len({(i["channel"], i["series"]) for i in items})
     header = ["# Tekrar İzle raporu", "", f"Son çalışma: {now}",
-              f"**{len(items)} video** ({sum(1 for i in items if i['full'])} tam bölüm), {series_count} dizi/program, "
+              f"**{len(items)} tam bölüm**, {series_count} dizi/program, "
               f"{len(platforms)} resmî arşiv sayfası, son {days} gün", ""]
     if not items and not platforms:
         open(REPORT, "w", encoding="utf-8").write("\n".join(header + report))

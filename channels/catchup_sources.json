@@ -1,7 +1,7 @@
 {
   "_comment": "Tekrar İzle (30 günlük arşiv): yalnızca kanalların KENDİ doğrulanmış (mavi tikli) YouTube hesapları, bu hesapların andığı doğrulanmış resmî dizi hesapları ve kanalların kendi web arşivleri. Ana hesap adı expect_titles ile birebir eşleşmeli.",
   "days": 30,
-  "full_episode_minutes": 30,
+  "full_episode_minutes": 40,
   "max_accounts_per_channel": 14,
   "channels": [
     {
