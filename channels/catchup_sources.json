@@ -1,17 +1,102 @@
 {
-  "_comment": "Tekrar İzle kaynakları: yalnızca kanalların KENDİ resmî YouTube hesapları ve resmî arşiv sayfaları. Script her kaynağı doğrular; doğrulanamayan atlanır ve catchup_report.md'ye yazılır.",
-  "hours": 48,
-  "title_keywords": ["bölüm", "bolum", "final", "sezon"],
+  "_comment": "Tekrar İzle (30 günlük arşiv): yalnızca kanalların KENDİ doğrulanmış (mavi tikli) YouTube hesapları, bu hesapların andığı doğrulanmış resmî dizi hesapları ve kanalların kendi web arşivleri. Ana hesap adı expect_titles ile birebir eşleşmeli.",
+  "days": 30,
+  "full_episode_minutes": 30,
+  "max_accounts_per_channel": 14,
   "channels": [
-    {"name": "Show TV", "channel_id": "ShowTV.tr", "youtube": ["@showtv"], "archive": "https://www.showtv.com.tr/diziler"},
-    {"name": "Kanal D", "channel_id": "KanalD.tr", "youtube": ["@kanald"], "archive": "https://www.kanald.com.tr/diziler"},
-    {"name": "Star TV", "channel_id": "StarTV.tr", "youtube": ["@startv", "@StarTVTurkiye"], "archive": "https://www.startv.com.tr/dizi"},
-    {"name": "ATV", "channel_id": "ATV.tr", "youtube": ["@atv", "@atvturkiye"], "archive": "https://www.atv.com.tr/diziler"},
-    {"name": "NOW", "channel_id": "NOW.tr", "youtube": ["@nowtvturkiye", "@NOWTurkiye"], "archive": "https://www.nowtv.com.tr/diziler"},
-    {"name": "TRT 1", "channel_id": "TRT1.tr", "youtube": ["@trt1"], "archive": "https://www.tabii.com"},
-    {"name": "TV8", "channel_id": "TV8.tr", "youtube": ["@tv8"], "archive": "https://www.tv8.com.tr"},
-    {"name": "Kanal 7", "channel_id": "Kanal7.tr", "youtube": ["@kanal7"], "archive": "https://www.izle7.com"},
-    {"name": "TV2", "channel_id": "TV2.tr", "youtube": ["@tv2"], "archive": "https://www.teve2.com.tr"},
-    {"name": "Beyaz TV", "channel_id": "BeyazTV.tr", "youtube": ["@beyaztv"], "archive": "https://www.beyaztv.com.tr"}
+    {
+      "name": "TRT 1",
+      "channel_id": "TRT1.tr",
+      "youtube": [
+        "@trt1"
+      ],
+      "expect_titles": [
+        "TRT 1"
+      ],
+      "archive": "https://www.tabii.com"
+    },
+    {
+      "name": "Star TV",
+      "channel_id": "StarTV.tr",
+      "youtube": [
+        "@startv"
+      ],
+      "expect_titles": [
+        "Star TV"
+      ],
+      "archive": "https://www.startv.com.tr/dizi"
+    },
+    {
+      "name": "Show TV",
+      "channel_id": "ShowTV.tr",
+      "youtube": [
+        "@showtv"
+      ],
+      "expect_titles": [
+        "Show TV"
+      ],
+      "archive": "https://www.showtv.com.tr/diziler"
+    },
+    {
+      "name": "Kanal D",
+      "channel_id": "KanalD.tr",
+      "youtube": [
+        "@kanald"
+      ],
+      "expect_titles": [
+        "Kanal D",
+        "KanalD"
+      ],
+      "archive": "https://www.kanald.com.tr/diziler"
+    },
+    {
+      "name": "Kanal 7",
+      "channel_id": "Kanal7.tr",
+      "youtube": [
+        "@kanal7"
+      ],
+      "expect_titles": [
+        "Kanal 7"
+      ],
+      "archive": "https://www.izle7.com"
+    },
+    {
+      "name": "ATV",
+      "channel_id": "ATV.tr",
+      "youtube": [
+        "@atv",
+        "@atvturkiye",
+        "@atvcomtr",
+        "@atvdiziler"
+      ],
+      "expect_titles": [
+        "atv",
+        "ATV Türkiye"
+      ],
+      "archive": "https://www.atv.com.tr/diziler"
+    },
+    {
+      "name": "NOW",
+      "channel_id": "NOW.tr",
+      "youtube": [
+        "@nowtvturkiye"
+      ],
+      "expect_titles": [
+        "NOW",
+        "NOW TV"
+      ],
+      "archive": "https://www.nowtv.com.tr/diziler"
+    },
+    {
+      "name": "TV8",
+      "channel_id": "TV8.tr",
+      "youtube": [
+        "@tv8"
+      ],
+      "expect_titles": [
+        "TV8"
+      ],
+      "archive": "https://www.tv8.com.tr"
+    }
   ]
 }

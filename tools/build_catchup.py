@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """
-AKREX TV "Tekrar İzle" toplayıcı.
-Kanalların resmî YouTube hesaplarının herkese açık RSS akışından son N saatte yüklenen
-tam bölümleri toplar ve channels/catchup.json'a yazar. Video yayıncının kendi kanalında
-açılır (YouTube uygulaması); AKREX TV hiçbir içeriği kopyalamaz veya yeniden yayınlamaz.
-Resmî arşiv sayfaları da erişilebilir olduğu doğrulanarak eklenir.
+AKREX TV "Tekrar İzle" arşivi (30 günlük, birikimli).
+
+Kaynaklar yalnızca kanalların KENDİ resmî yayınlarıdır:
+  * Yayıncının doğrulanmış (mavi tikli) YouTube hesabı ve o hesabın video başlıklarında
+    andığı, yine doğrulanmış resmî dizi hesapları (ör. @TeskilatTRT)
+  * Yayıncının kendi web sitesindeki dizi arşivi sayfası
+AKREX TV hiçbir videoyu kopyalamaz/yeniden yayınlamaz; videolar yayıncının kendi
+kanalında (YouTube uygulamasında, reklamlarıyla) açılır.
+
+Her çalışmada yeni videolar eklenir, 30 günden eski olanlar düşülür. Böylece arşiv
+kendiliğinden 1 aylık geçmişe ulaşır.
 """
 import json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -14,85 +20,233 @@ SRC = os.path.join(ROOT, "channels", "catchup_sources.json")
 OUT = os.path.join(ROOT, "channels", "catchup.json")
 REPORT = os.path.join(ROOT, "channels", "catchup_report.md")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "m": "http://search.yahoo.com/mrss/"}
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+NOW = datetime.now(timezone.utc)
+SKIP_WORDS = ("fragman", "tanıtım", "#shorts", "kamera arkası", "ön izleme", "önizleme", "yakında", "teaser")
+EP_RE = re.compile(r"(?:^|[|\-–:]\s*|\s)([^|\-–:@#\"“”]{2,60}?)\s+(\d{1,4})\.\s*B[öo]l[üu]m", re.I)
 
 
-def get(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9",
-                                               "Cookie": "CONSENT=YES+cb; SOCS=CAI"})
+def get(url, timeout=25):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA, "Accept-Language": "en-US,en;q=0.8,tr;q=0.6",
+        "Cookie": "CONSENT=YES+cb; SOCS=CAI"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.status, r.read().decode("utf-8", "ignore"), r.geturl()
+        return r.status, r.read().decode("utf-8", "ignore")
 
 
-def resolve_channel(handle):
-    """@kullanıcıadı -> (UC kanal kimliği, resmî kanal adı)"""
-    _, html, _ = get(f"https://www.youtube.com/{handle}")
-    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html) \
-        or re.search(r'"externalId":"(UC[\w-]{22})"', html) or re.search(r'"channelId":"(UC[\w-]{22})"', html)
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower().replace("ı", "i").replace("ş", "s").replace("ç", "c")
+                  .replace("ğ", "g").replace("ö", "o").replace("ü", "u"))
+
+
+def initial_data(html):
+    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", html, re.S)
     if not m:
-        return None, None
+        return {}
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return {}
+
+
+def walk(o, key):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == key:
+                yield v
+            yield from walk(v, key)
+    elif isinstance(o, list):
+        for v in o:
+            yield from walk(v, key)
+
+
+def channel_info(handle):
+    """@hesap -> (UC kimliği, ad, doğrulanmış mı) ya da None"""
+    _, html = get(f"https://www.youtube.com/{handle}?hl=en")
+    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html) \
+        or re.search(r'"externalId":"(UC[\w-]{22})"', html)
+    if not m:
+        return None
     t = re.search(r'<meta property="og:title" content="([^"]+)"', html)
-    return m.group(1), (t.group(1) if t else handle)
+    verified = "BADGE_STYLE_TYPE_VERIFIED" in html or "CHECK_CIRCLE_THICK" in html or '"Verified"' in html
+    return m.group(1), (t.group(1) if t else handle), verified
+
+
+def parse_ago(text):
+    """'3 days ago' -> datetime (yaklaşık)"""
+    m = re.search(r"(\d+)\s+(second|minute|hour|day|week|month|year)", text or "")
+    if not m:
+        return None
+    n, unit = int(m.group(1)), m.group(2)
+    delta = {"second": timedelta(seconds=n), "minute": timedelta(minutes=n), "hour": timedelta(hours=n),
+             "day": timedelta(days=n), "week": timedelta(weeks=n), "month": timedelta(days=30 * n),
+             "year": timedelta(days=365 * n)}[unit]
+    return NOW - delta
+
+
+def parse_len(text):
+    if not text:
+        return 0
+    parts = [int(x) for x in re.findall(r"\d+", text)]
+    sec = 0
+    for p in parts:
+        sec = sec * 60 + p
+    return sec
+
+
+def videos_page(handle):
+    """Kanalın 'Videolar' sekmesi: süre + yaklaşık tarih ile ~30 video"""
+    _, html = get(f"https://www.youtube.com/{handle}/videos?hl=en&gl=TR")
+    data = initial_data(html)
+    out = []
+    for vr in walk(data, "videoRenderer"):
+        vid = vr.get("videoId")
+        title = "".join(r.get("text", "") for r in (vr.get("title", {}).get("runs") or []))
+        length = vr.get("lengthText", {}).get("simpleText")
+        ago = vr.get("publishedTimeText", {}).get("simpleText")
+        if vid and title:
+            out.append({"id": vid, "title": title, "duration": parse_len(length), "published": parse_ago(ago)})
+    return out
+
+
+def rss(cid):
+    _, xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
+    root = ET.fromstring(xml)
+    out = []
+    for e in root.findall("a:entry", NS):
+        out.append({
+            "id": e.findtext("yt:videoId", namespaces=NS),
+            "title": (e.findtext("a:title", namespaces=NS) or "").strip(),
+            "published": datetime.fromisoformat(e.findtext("a:published", namespaces=NS).replace("Z", "+00:00")),
+            "duration": 0,
+        })
+    return out
+
+
+def episode_of(title):
+    matches = list(EP_RE.finditer(title))
+    if not matches:
+        return None, None
+    m = matches[-1]
+    series = re.sub(r"^(yeni|son|full|tek parça)\s+", "", m.group(1).strip(" |-–:'’\""), flags=re.I).strip()
+    series = re.sub(r"(?i)\s*dizisi$", "", series)
+    if len(series) < 2 or len(series) > 50:
+        return None, int(m.group(2))
+    return series, int(m.group(2))
 
 
 def main():
     cfg = json.load(open(SRC, encoding="utf-8"))
-    since = datetime.now(timezone.utc) - timedelta(hours=cfg.get("hours", 48))
-    keys = [k.lower() for k in cfg.get("title_keywords", [])]
-    items, platforms, report = [], [], []
-    for ch in cfg["channels"]:
-        # Resmî arşiv sayfası
+    days = cfg.get("days", 30)
+    cutoff = NOW - timedelta(days=days)
+    full_min = cfg.get("full_episode_minutes", 30) * 60
+
+    old = {}
+    if os.path.exists(OUT):
         try:
-            st, _, final = get(ch["archive"])
+            for it in json.load(open(OUT, encoding="utf-8")).get("items", []):
+                old[it["id"]] = it
+        except Exception:  # noqa: BLE001
+            pass
+
+    fresh, platforms, report = {}, [], []
+    for ch in cfg["channels"]:
+        try:
+            st, _ = get(ch["archive"])
             if st == 200:
                 platforms.append({"name": ch["name"], "channel_id": ch["channel_id"], "url": ch["archive"]})
-                report.append(f"- ✅ {ch['name']} arşiv sayfası açılıyor: {ch['archive']}")
+                report.append(f"- ✅ {ch['name']}: resmî arşiv sayfası açılıyor ({ch['archive']})")
         except Exception as e:  # noqa: BLE001
-            report.append(f"- ❌ {ch['name']} arşiv sayfası açılmadı ({type(e).__name__}): {ch['archive']}")
-        # Resmî YouTube kanalı
-        found = 0
-        for handle in ch.get("youtube", []):
+            report.append(f"- ❌ {ch['name']}: arşiv sayfası açılmadı ({type(e).__name__})")
+
+        expect = [norm(x) for x in ch.get("expect_titles", [ch["name"]])]
+        queue = list(ch.get("youtube", []))
+        visited, accepted = set(), []
+        while queue and len(visited) < cfg.get("max_accounts_per_channel", 14):
+            handle = queue.pop(0)
+            if handle.lower() in visited:
+                continue
+            visited.add(handle.lower())
+            is_main = handle in ch.get("youtube", [])
             try:
-                cid, title = resolve_channel(handle)
-                if not cid:
-                    report.append(f"- ❌ {ch['name']} {handle}: YouTube kanalı bulunamadı")
-                    continue
-                _, xml, _ = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
-                root = ET.fromstring(xml)
-                for e in root.findall("a:entry", NS):
-                    vid = e.findtext("yt:videoId", namespaces=NS)
-                    vt = e.findtext("a:title", namespaces=NS) or ""
-                    pub = datetime.fromisoformat(e.findtext("a:published", namespaces=NS).replace("Z", "+00:00"))
-                    if pub < since or not vid:
-                        continue
-                    low = vt.lower()
-                    if keys and not any(k in low for k in keys):
-                        continue
-                    if any(x in low for x in ("fragman", "tanıtım", "#shorts", "kamera arkası")):
-                        continue
-                    items.append({
-                        "id": vid, "title": vt.strip(), "channel": ch["name"], "channel_id": ch["channel_id"],
-                        "source": title, "published": pub.isoformat(),
-                        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-                        "url": f"https://www.youtube.com/watch?v={vid}",
-                    })
-                    found += 1
-                report.append(f"- ✅ {ch['name']} {handle} → {title} ({cid}): son {cfg.get('hours', 48)} saatte {found} bölüm")
-                break
+                info = channel_info(handle)
             except Exception as e:  # noqa: BLE001
-                report.append(f"- ❌ {ch['name']} {handle}: {type(e).__name__}: {str(e)[:80]}")
-    seen = set()
-    items = [i for i in sorted(items, key=lambda x: x["published"], reverse=True) if not (i["id"] in seen or seen.add(i["id"]))]
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+                report.append(f"  - ❌ {handle}: {type(e).__name__}")
+                continue
+            if not info:
+                report.append(f"  - ❌ {handle}: YouTube hesabı bulunamadı")
+                continue
+            cid, title, verified = info
+            if not verified:
+                report.append(f"  - ⛔ {handle} ({title}): doğrulanmış hesap değil, atlandı")
+                continue
+            if is_main and norm(title) not in expect:
+                report.append(f"  - ⛔ {handle} ({title}): hesap adı '{ch['name']}' ile eşleşmiyor, atlandı")
+                continue
+            vids = {}
+            try:
+                for v in rss(cid):
+                    vids[v["id"]] = v
+            except Exception as e:  # noqa: BLE001
+                report.append(f"  - ⚠ {handle}: RSS okunamadı ({type(e).__name__})")
+            try:
+                for v in videos_page(handle):
+                    base = vids.get(v["id"])
+                    if base:
+                        base["duration"] = v["duration"]
+                    else:
+                        vids[v["id"]] = v
+            except Exception as e:  # noqa: BLE001
+                report.append(f"  - ⚠ {handle}: video sayfası okunamadı ({type(e).__name__})")
+            n = 0
+            for v in vids.values():
+                t, low = v["title"], v["title"].lower()
+                # Ana kanal başlıklarında anılan resmî dizi hesaplarını keşfet
+                if is_main:
+                    for h in re.findall(r"@([\w.\-çğıöşüÇĞİÖŞÜ]{3,40})", t):
+                        if h.lower() not in visited and f"@{h}" not in queue:
+                            queue.append(f"@{h}")
+                if not v.get("published") or v["published"] < cutoff:
+                    continue
+                if any(w in low for w in SKIP_WORDS):
+                    continue
+                series, ep = episode_of(t)
+                if ep is None:
+                    continue
+                fresh[v["id"]] = {
+                    "id": v["id"], "title": t, "series": series or ch["name"], "episode": ep,
+                    "channel": ch["name"], "channel_id": ch["channel_id"], "source": title,
+                    "duration": v.get("duration", 0),
+                    "full": v.get("duration", 0) >= full_min,
+                    "published": v["published"].replace(microsecond=0).isoformat(),
+                    "thumbnail": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
+                    "url": f"https://www.youtube.com/watch?v={v['id']}",
+                }
+                n += 1
+            accepted.append(f"{handle} ({title}): {n} video")
+        report.append(f"- 📺 {ch['name']} YouTube: " + ("; ".join(accepted) if accepted else "doğrulanmış resmî hesap yok"))
+
+    merged = {**old, **fresh}
+    for k, v in list(merged.items()):
+        if old.get(k) and not fresh.get(k):
+            # süresi daha önce bilinmiyorsa eskisini koru
+            pass
+        if datetime.fromisoformat(v["published"]) < cutoff:
+            merged.pop(k)
+    items = sorted(merged.values(), key=lambda x: x["published"], reverse=True)
+
+    now = NOW.replace(microsecond=0).isoformat()
+    series_count = len({(i["channel"], i["series"]) for i in items})
+    header = ["# Tekrar İzle raporu", "", f"Son çalışma: {now}",
+              f"**{len(items)} video** ({sum(1 for i in items if i['full'])} tam bölüm), {series_count} dizi/program, "
+              f"{len(platforms)} resmî arşiv sayfası, son {days} gün", ""]
     if not items and not platforms:
-        print("Hiç kaynak doğrulanamadı; catchup.json güncellenmedi.", file=sys.stderr)
-        open(REPORT, "w", encoding="utf-8").write("\n".join(["# Tekrar İzle raporu", "", f"{now}", ""] + report))
+        open(REPORT, "w", encoding="utf-8").write("\n".join(header + report))
         sys.exit(2)
-    json.dump({"version": 1, "updated": now, "hours": cfg.get("hours", 48), "items": items, "platforms": platforms},
+    json.dump({"version": 2, "updated": now, "days": days, "items": items, "platforms": platforms},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    open(REPORT, "w", encoding="utf-8").write("\n".join(
-        ["# Tekrar İzle raporu", "", f"Son çalışma: {now}", f"**{len(items)} bölüm**, {len(platforms)} resmî arşiv", ""] + report))
-    print(f"{len(items)} bölüm, {len(platforms)} arşiv sayfası")
+    open(REPORT, "w", encoding="utf-8").write("\n".join(header + report))
+    print("\n".join(header[3:4]))
 
 
 if __name__ == "__main__":
