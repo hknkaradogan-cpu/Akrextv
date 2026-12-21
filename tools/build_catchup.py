@@ -327,6 +327,9 @@ def main():
         series |= set(ch.get("series", []))
         expect = {norm(x) for x in ch.get("expect_titles", [ch["name"]])}
         got = 0
+        why = {}
+        def rej(k):
+            why[k] = why.get(k, 0) + 1
         for sname in sorted(series):
             if not sname or len(sname) < 2:
                 continue
@@ -339,26 +342,30 @@ def main():
             ns = norm(sname)
             for r in results:
                 no = norm(r["owner"])
-                if not r["verified"] or r["duration"] < full_min:
-                    continue
+                if not r["verified"]:
+                    rej("mavi tik yok"); continue
+                if r["duration"] < full_min:
+                    rej("kısa"); continue
                 owners = {norm(x) for x in re.split(r"\s+(?:and|ve|&)\s+|,", r["owner"]) if x.strip()} | {no}
                 if not (owners & expect or (len(ns) >= 4 and any(ns[:12] in o or (o and o[:12] in ns) for o in owners))):
-                    continue  # yalnızca kanalın kendisi veya dizinin resmî hesabı
+                    rej("hesap eşleşmedi"); continue  # yalnızca kanalın kendisi veya dizinin resmî hesabı
                 if ns[:10] not in norm(r["title"]):
-                    continue
+                    rej("başlık eşleşmedi"); continue
                 low = r["title"].lower()
                 if any(w in low for w in SKIP_WORDS):
                     continue
                 _, ep = episode_of(r["title"])
                 if ep is None:
-                    continue
+                    rej("bölüm no yok"); continue
                 if r["id"] in old and old[r["id"]].get("published"):
                     r["published"] = datetime.fromisoformat(old[r["id"]]["published"])
                 if not r.get("published"):
                     r["published"] = upload_date(r["id"])
                     time.sleep(0.3)
-                if not r.get("published") or r["published"] < cutoff:
-                    continue
+                if not r.get("published"):
+                    rej("tarih yok"); continue
+                if r["published"] < cutoff:
+                    rej("30 günden eski"); continue
                 fresh[r["id"]] = {
                     "id": r["id"], "title": r["title"], "series": sname, "episode": ep,
                     "channel": ch["name"], "channel_id": ch["channel_id"], "source": r["owner"],
@@ -368,7 +375,7 @@ def main():
                     "url": f"https://www.youtube.com/watch?v={r['id']}",
                 }
                 got += 1
-        report.append(f"- 🔎 {ch['name']}: {len(series)} dizi/program arandı (sitesinden {len(from_site)}), {got} tam bölüm bulundu")
+        report.append(f"- 🔎 {ch['name']}: {len(series)} dizi/program arandı (sitesinden {len(from_site)}), {got} tam bölüm bulundu; elenen: {why}; diziler: {', '.join(sorted(series))[:300]}")
 
     merged = {**old, **fresh}
     for k, v in list(merged.items()):
