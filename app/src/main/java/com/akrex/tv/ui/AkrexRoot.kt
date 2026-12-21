@@ -102,6 +102,7 @@ object Routes {
     const val COUNTRIES = "countries"
     const val CATEGORIES = "categories"
     const val SEARCH = "search"
+    const val CATCHUP = "catchup"
     const val COUNTRY = "country/{code}"
     const val CATEGORY = "category/{key}"
     fun country(code: String) = "country/$code"
@@ -289,6 +290,7 @@ private fun AkrexNavHost(nav: NavHostController, vm: AppViewModel) {
                 onAllCategories = { nav.navigate(Routes.CATEGORIES) },
                 onAllChannels = { navigateTab(nav, Routes.LIVE) },
                 onRecents = { navigateTab(nav, Routes.RECENTS) },
+                onCatchup = { nav.navigate(Routes.CATCHUP) { launchSingleTop = true } },
             )
         }
         composable(Routes.LIVE) { ChannelListScreen(vm, ListMode.All) }
@@ -296,6 +298,7 @@ private fun AkrexNavHost(nav: NavHostController, vm: AppViewModel) {
         composable(Routes.RECENTS) { ChannelListScreen(vm, ListMode.Recents) }
         composable(Routes.SEARCH) { ChannelListScreen(vm, ListMode.Search) }
         composable(Routes.SETTINGS) { SettingsScreen(vm) }
+        composable(Routes.CATCHUP) { com.akrex.tv.ui.screens.CatchupScreen(vm) }
         composable(Routes.COUNTRIES) { CountriesScreen(vm) { nav.navigate(Routes.country(it)) } }
         composable(Routes.CATEGORIES) { CategoriesScreen(vm) { nav.navigate(Routes.category(it)) } }
         composable(Routes.COUNTRY, arguments = listOf(navArgument("code") { type = NavType.StringType })) {
@@ -322,6 +325,7 @@ private fun AkrexDrawer(currentRoute: String, onNavigate: (String) -> Unit, onRe
             Triple(Routes.COUNTRIES, "Ülkeler", Icons.Filled.Public),
             Triple(Routes.CATEGORIES, "Kategoriler", Icons.Filled.Category),
             Triple(Routes.LIVE, "Tüm Canlı Kanallar", Icons.Filled.LiveTv),
+            Triple(Routes.CATCHUP, "Tekrar İzle", Icons.Filled.History),
             Triple(Routes.FAVORITES, "Favoriler", Icons.Filled.Favorite),
             Triple(Routes.RECENTS, "Son İzlenen", Icons.Filled.History),
             Triple(Routes.SEARCH, "Kanal Ara", Icons.Filled.Search),

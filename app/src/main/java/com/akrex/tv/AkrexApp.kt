@@ -12,11 +12,14 @@ class AkrexApp : Application() {
         private set
     lateinit var network: NetworkMonitor
         private set
+    lateinit var catchup: com.akrex.tv.data.CatchupRepository
+        private set
 
     override fun onCreate() {
         super.onCreate()
         prefs = AppPrefs(this)
         repository = ChannelRepository(this, prefs)
         network = NetworkMonitor(this)
+        catchup = com.akrex.tv.data.CatchupRepository(this)
     }
 }

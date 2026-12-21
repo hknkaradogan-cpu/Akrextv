@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,10 +66,13 @@ fun openPlatform(context: Context, packages: List<String>, fallbackUrl: String) 
 @Composable
 fun PlatformShortcuts() {
     val context = LocalContext.current
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        platforms.forEach { p ->
+    androidx.compose.foundation.lazy.LazyRow(
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(platforms.size) { i -> val p = platforms[i]
             Column(
-                Modifier.weight(1f).akrexCard().pressable { openPlatform(context, p.packages, p.fallbackUrl) }
+                Modifier.width(104.dp).akrexCard().pressable { openPlatform(context, p.packages, p.fallbackUrl) }
                     .padding(vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -79,7 +83,7 @@ fun PlatformShortcuts() {
                     Text(p.badge, color = if (p.name == "Exxen") Color.Black else Color.White, fontWeight = FontWeight.Black, fontSize = 24.sp)
                 }
                 Spacer(Modifier.height(6.dp))
-                Text(p.name, color = AkrexColors.TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(p.name, color = AkrexColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
                 Text("Uygulamada aç", color = AkrexColors.TextSecondary, fontSize = 10.sp)
             }
         }

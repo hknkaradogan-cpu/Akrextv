@@ -34,6 +34,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val online: StateFlow<Boolean> = akrex.network.online
     val customSource: StateFlow<String> = prefs.customSourceUrl
     val dataSaver: StateFlow<Boolean> = prefs.dataSaver
+    val catchup: StateFlow<com.akrex.tv.data.CatchupState> = akrex.catchup.state
+
+    fun refreshCatchup() = viewModelScope.launch { akrex.catchup.load() }
 
     private val _update = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val update: StateFlow<UpdateState> = _update.asStateFlow()
@@ -78,6 +81,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             repo.loadInitial()
             repo.refresh()
         }
+        refreshCatchup()
         checkUpdate()
         // Bağlantı geri geldiğinde ve liste hiç güncellenemediyse tekrar dene
         viewModelScope.launch {

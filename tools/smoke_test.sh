@@ -3,6 +3,12 @@
 set -u
 APK="$1"; PKG="$2"; IDS="$3"
 mkdir -p shots
+tapText() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  b=$(python3 tools/find_text.py /tmp/ui.xml "$1")
+  if [ -n "$b" ]; then adb shell input tap $b; echo "tapped $1 at $b"; return 0; fi
+  return 1
+}
 adb root >/dev/null 2>&1; sleep 3
 adb install -r "$APK"
 adb shell settings put global window_animation_scale 0
@@ -14,12 +20,6 @@ adb exec-out screencap -p > shots/00_acilis.png
 sleep 14
 adb exec-out screencap -p > shots/01_ana_sayfa.png
 if [ "${UPDATE_TEST:-false}" = "true" ]; then
-  tapText() {
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
-    b=$(python3 tools/find_text.py /tmp/ui.xml "$1")
-    if [ -n "$b" ]; then adb shell input tap $b; echo "tapped $1 at $b"; return 0; fi
-    return 1
-  }
   tapText "Şimdi Güncelle"; sleep 25
   adb exec-out screencap -p > shots/u1_guncelleme.png
   tapText "Allow from this source" && { sleep 2; adb shell input keyevent 4; sleep 3; }
@@ -50,6 +50,10 @@ adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
 # Menü
 adb shell input tap $((W*7/100)) $((H*6/100)); sleep 2
 adb exec-out screencap -p > shots/07_menu.png
+tapText "Tekrar İzle"; sleep 6
+adb exec-out screencap -p > shots/08_tekrar_izle.png
+adb shell input swipe 540 1600 540 700 400; sleep 3
+adb exec-out screencap -p > shots/09_tekrar_izle_asagi.png
 
 i=0
 for id in ${IDS//,/ }; do

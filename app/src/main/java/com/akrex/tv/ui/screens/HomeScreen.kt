@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Public
@@ -79,10 +80,12 @@ fun HomeScreen(
     onAllCategories: () -> Unit,
     onAllChannels: () -> Unit,
     onRecents: () -> Unit,
+    onCatchup: () -> Unit,
 ) {
     val context = LocalContext.current
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     val recentIds by vm.recents.collectAsStateWithLifecycle()
+    val catchup by vm.catchup.collectAsStateWithLifecycle()
     val channels = catalog.channels
 
     val countsByGroup = remember(channels) { channels.groupingBy { it.group }.eachCount() }
@@ -163,6 +166,22 @@ fun HomeScreen(
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(popular, key = { it.id }) { ch ->
                         ChannelMiniCard(ch) { openChannel(context, ch, popular) }
+                    }
+                }
+            }
+
+            item { SectionHeader(Icons.Filled.Replay, "Tekrar İzle", onCatchup) }
+            item {
+                if (catchup.items.isEmpty()) {
+                    Text(
+                        "Kanalların resmî bölümleri yükleniyor… Tümünü Gör ile açabilirsiniz.",
+                        color = AkrexColors.TextSecondary, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                } else {
+                    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(catchup.items.take(12), key = { "c_" + it.id }) { ep ->
+                            com.akrex.tv.ui.screens.EpisodeCard(ep) { com.akrex.tv.ui.screens.openVideo(context, ep.url) }
+                        }
                     }
                 }
             }
