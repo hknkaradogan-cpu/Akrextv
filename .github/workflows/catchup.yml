@@ -52,7 +52,15 @@ jobs:
                   for v in o: walkk(v, depth + 1)
           walkk(d)
           print(sorted(keys.items(), key=lambda x: -x[1])[:25])
-          for r in b.search_long(os.environ["Q"])[:12]: print(r)
+          res = b.search_long(os.environ["Q"])
+          for r in res[:6]: print(r)
+          if res:
+              vid = res[0]["id"]
+              _, wh = b.get(f"https://www.youtube.com/watch?v={vid}&hl=en")
+              print("watch html", len(wh), "consent" in wh[:5000].lower())
+              for k in ("publishDate", "uploadDate", "datePublished", "dateText"):
+                  i = wh.find(k); print(k, i, wh[i:i+90].replace("\n", " ") if i >= 0 else "")
+              print("upload_date ->", b.upload_date(vid))
           vr = next(b.walk(d, "videoRenderer"), None)
           if vr: print(json.dumps({k: vr.get(k) for k in ("ownerBadges","ownerText","lengthText","publishedTimeText")}, ensure_ascii=False)[:1500])
           PY
