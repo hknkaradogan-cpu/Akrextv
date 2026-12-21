@@ -1,6 +1,6 @@
 # Tekrar İzle raporu
 
-Son çalışma: 2026-12-21T21:29:14+00:00
+Son çalışma: 2026-12-21T21:34:39+00:00
 **13 tam bölüm**, 13 dizi/program, 8 resmî arşiv sayfası, son 30 gün
 
 - ✅ TRT 1: resmî arşiv sayfası açılıyor (https://www.tabii.com)
@@ -23,12 +23,12 @@ Son çalışma: 2026-12-21T21:29:14+00:00
 - 📺 NOW YouTube: @nowtvturkiye (NOW): 5 video; @AliİhsanVarolileKumbaraTV (Ali İhsan Varol ile Kumbara): 10 video; @CaglaileYeniBirGun (Çağla ile Yeni Bir Gün): 11 video; @MemetÖzerileMutfakta (Memet Özer ile Mutfakta): 11 video
 - ✅ TV8: resmî arşiv sayfası açılıyor (https://www.tv8.com.tr)
 - 📺 TV8 YouTube: @tv8 (TV8): 0 video
-- 🔎 TRT 1: 8 dizi/program arandı (sitesinden 0), 0 tam bölüm bulundu
+- 🔎 TRT 1: 8 dizi/program arandı (sitesinden 0), 7 tam bölüm bulundu
 - 🔎 Star TV: 60 dizi/program arandı (sitesinden 60), 0 tam bölüm bulundu
 - 🔎 Show TV: 17 dizi/program arandı (sitesinden 13), 0 tam bölüm bulundu
 - 🔎 Kanal D: 4 dizi/program arandı (sitesinden 2), 0 tam bölüm bulundu
-- 🔎 Kanal 7: 5 dizi/program arandı (sitesinden 0), 0 tam bölüm bulundu
-- 🔎 ATV: 6 dizi/program arandı (sitesinden 0), 0 tam bölüm bulundu
-- 🔎 NOW: 4 dizi/program arandı (sitesinden 0), 0 tam bölüm bulundu
+- 🔎 Kanal 7: 5 dizi/program arandı (sitesinden 0), 1 tam bölüm bulundu
+- 🔎 ATV: 6 dizi/program arandı (sitesinden 0), 4 tam bölüm bulundu
+- 🔎 NOW: 4 dizi/program arandı (sitesinden 0), 1 tam bölüm bulundu
 - 🔎 TV8: 0 dizi/program arandı (sitesinden 0), 0 tam bölüm bulundu
 - ⛔ Yayıncının uygulama içinde oynatmayı kapattığı 7 bölüm listeye alınmadı
