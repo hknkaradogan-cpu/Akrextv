@@ -67,6 +67,7 @@ fun openEpisode(context: Context, ep: CatchupItem, all: List<CatchupItem>) {
     val list = same.map {
         com.akrex.tv.player.VideoPlayerActivity.Episode(
             it.id, it.title, listOfNotNull(if (it.episode > 0) "${it.episode}. Bölüm" else null, it.series, it.channel, ago(it.publishedMs).ifBlank { null }).joinToString(" • "),
+            it.embeddable,
         )
     }
     com.akrex.tv.player.VideoPlayerActivity.start(context, list, same.indexOfFirst { it.id == ep.id }.coerceAtLeast(0))
@@ -92,9 +93,7 @@ private fun duration(sec: Int): String = when {
 @Composable
 fun CatchupScreen(vm: AppViewModel) {
     val context = LocalContext.current
-    val rawState by vm.catchup.collectAsStateWithLifecycle()
-    val blocked by vm.prefs.blockedVideos.collectAsStateWithLifecycle()
-    val state = remember(rawState, blocked) { rawState.copy(items = rawState.items.filter { it.id !in blocked }) }
+    val state by vm.catchup.collectAsStateWithLifecycle()
     var channel by rememberSaveable { mutableStateOf<String?>(null) }
 
 
@@ -116,7 +115,7 @@ fun CatchupScreen(vm: AppViewModel) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 Text("Tekrar İzle", style = MaterialTheme.typography.headlineMedium, color = Color.White)
                 Text(
-                    "Son ${state.days} gün • ${filtered.size} tam bölüm • kanalların resmî hesaplarından, uygulama içinde",
+                    "Son ${state.days} gün • ${filtered.size} tam bölüm • kanalların resmî yayınları, uygulama içinde",
                     color = AkrexColors.TextSecondary, fontSize = 12.sp,
                 )
             }

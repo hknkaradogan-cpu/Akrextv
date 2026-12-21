@@ -12,7 +12,7 @@ kanalında (YouTube uygulamasında, reklamlarıyla) açılır.
 Her çalışmada yeni videolar eklenir, 30 günden eski olanlar düşülür. Böylece arşiv
 kendiliğinden 1 aylık geçmişe ulaşır.
 """
-import json, os, re, sys, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -344,9 +344,22 @@ def main():
         report.append(f"- 📺 {ch['name']} YouTube: " + ("; ".join(accepted) if accepted else "doğrulanmış resmî hesap yok"))
 
     # 2. aşama: her dizi için resmî hesaplardaki TAM bölümleri ara
-    import time
     for ch in cfg["channels"]:
         series = {it["series"] for it in fresh.values() if it["channel"] == ch["name"] and it["series"] != ch["name"]}
+        expect0 = {norm(x) for x in ch.get("expect_titles", [ch["name"]])}
+        discovered = set()
+        for q in (f"{ch['name']} yeni bölüm", f"{ch['name']} dizi bölüm full", f"{ch['name']} son bölüm tek parça", f"{ch['name']} dizileri"):
+            try:
+                for r in search_long(q):
+                    owners = {norm(x) for x in re.split(r"\s+(?:and|ve|&)\s+|,", r["owner"]) if x.strip()} | {norm(r["owner"])}
+                    if r["verified"] and r["duration"] >= full_min and owners & expect0:
+                        sn, ep = episode_of(r["title"])
+                        if sn and ep:
+                            discovered.add(sn)
+                time.sleep(0.6)
+            except Exception:  # noqa: BLE001
+                pass
+        series |= discovered
         from_site = archive_series(ch["archive"]) if cfg.get("scrape_archives", True) else []
         series |= set(from_site)
         series |= set(ch.get("series", []))
@@ -420,7 +433,7 @@ def main():
                     "url": f"https://www.youtube.com/watch?v={r['id']}",
                 }
                 got += 1
-        report.append(f"- 🔎 {ch['name']}: {len(series)} dizi/program arandı (sitesinden {len(from_site)}), {got} tam bölüm bulundu; elenen: {why}; diziler: {', '.join(sorted(series))[:300]}")
+        report.append(f"- 🔎 {ch['name']}: {len(series)} dizi/program arandı (sitesinden {len(from_site)}, aramayla keşfedilen {len(discovered)}), {got} tam bölüm bulundu; elenen: {why}; diziler: {', '.join(sorted(series))[:300]}")
 
     merged = {**old, **fresh}
     for k, v in list(merged.items()):
@@ -451,10 +464,9 @@ def main():
                 v["embeddable"] = e.code not in (401, 403, 404)
             except Exception:  # noqa: BLE001
                 continue
-        if not v.get("embeddable"):
-            best.pop((v["channel"], norm(v["series"]), v["episode"]), None)
-            blocked += 1
-    report.append(f"- ⛔ Yayıncının uygulama içinde oynatmayı kapattığı {blocked} bölüm listeye alınmadı (oEmbed kontrolü; kalanlar uygulamada otomatik atlanır)")
+        if v.get("embeddable") is False:
+            blocked += 1  # listede kalır; uygulama bunları YouTube mobil sayfasıyla uygulama içinde açar
+    report.append(f"- ℹ️ Gömülü oynatıcısı kapalı {blocked} bölüm uygulama içinde mobil oynatıcıyla açılır")
     items = sorted(best.values(), key=lambda x: x["published"], reverse=True)
 
     now = NOW.replace(microsecond=0).isoformat()

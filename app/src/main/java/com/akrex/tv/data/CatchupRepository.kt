@@ -28,6 +28,8 @@ data class CatchupItem(
     val publishedMs: Long,
     val thumbnail: String,
     val url: String,
+    /** false: yayıncı gömülü oynatıcıyı kapatmış, uygulama içi mobil oynatıcıyla açılır */
+    val embeddable: Boolean = true,
 )
 
 data class CatchupArchive(val name: String, val channelId: String, val url: String)
@@ -80,6 +82,7 @@ class CatchupRepository(private val context: Context) {
                     publishedMs = runCatching { fmt.parse(o.optString("published").take(19))!!.time }.getOrDefault(0L),
                     thumbnail = o.optString("thumbnail"),
                     url = o.optString("url").ifBlank { "https://www.youtube.com/watch?v=$id" },
+                    embeddable = o.optBoolean("embeddable", true),
                 )
             }
         }.orEmpty()

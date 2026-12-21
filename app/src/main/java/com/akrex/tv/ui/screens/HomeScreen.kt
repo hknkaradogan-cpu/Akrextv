@@ -85,9 +85,7 @@ fun HomeScreen(
     val context = LocalContext.current
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     val recentIds by vm.recents.collectAsStateWithLifecycle()
-    val catchupRaw by vm.catchup.collectAsStateWithLifecycle()
-    val blockedVideos by vm.prefs.blockedVideos.collectAsStateWithLifecycle()
-    val catchup = remember(catchupRaw, blockedVideos) { catchupRaw.copy(items = catchupRaw.items.filter { it.id !in blockedVideos }) }
+    val catchup by vm.catchup.collectAsStateWithLifecycle()
     val channels = catalog.channels
 
     val countsByGroup = remember(channels) { channels.groupingBy { it.group }.eachCount() }

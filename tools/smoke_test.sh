@@ -57,7 +57,7 @@ adb shell input swipe 540 1600 540 700 400; sleep 3
 adb exec-out screencap -p > shots/09_tekrar_izle_asagi.png
 adb shell input swipe 540 700 540 1700 300; sleep 2
 tapText "Wait" >/dev/null 2>&1
-tapText "TAM BÖLÜM" && sleep 30
+tapText "TAM BÖLÜM" && sleep 40
 adb exec-out screencap -p > shots/10_bolum_oynatici.png
 adb shell dumpsys activity activities | grep -m1 -o "VideoPlayerActivity" && echo "BOLUM_OYNATICI_ACIK" | tee -a shots/result.txt
 adb logcat -d -s AkrexVideo:I AkrexVideo:W chromium:I | grep -E "YT_|Uncaught|ERR" | tail -5 | tee -a shots/result.txt
