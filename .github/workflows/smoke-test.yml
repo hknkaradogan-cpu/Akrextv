@@ -30,7 +30,7 @@ jobs:
         env:
           OLD_BUILD: ${{ github.event.inputs.update_test }}
         run: |
-          if [ "$OLD_BUILD" = "true" ]; then export AKREX_VERSION_CODE=1 AKREX_VERSION_NAME=0.9.0; fi
+          if [ "$OLD_BUILD" = "true" ]; then export AKREX_VERSION_CODE=1 AKREX_VERSION_NAME=0.9.0; else export AKREX_VERSION_CODE=999999; fi
           chmod +x gradlew
           for i in 1 2 3; do ./gradlew --no-daemon assembleDebug && break; sleep 30; done
       - name: Test kanallarını seç

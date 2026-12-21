@@ -18,6 +18,7 @@ adb shell am start -W -n "$PKG/com.akrex.tv.MainActivity"
 sleep 1.2
 adb exec-out screencap -p > shots/00_acilis.png
 sleep 14
+tapText "Wait" >/dev/null 2>&1; sleep 1
 adb exec-out screencap -p > shots/01_ana_sayfa.png
 if [ "${UPDATE_TEST:-false}" = "true" ]; then
   tapText "Şimdi Güncelle"; sleep 25
@@ -55,7 +56,8 @@ adb exec-out screencap -p > shots/08_tekrar_izle.png
 adb shell input swipe 540 1600 540 700 400; sleep 3
 adb exec-out screencap -p > shots/09_tekrar_izle_asagi.png
 adb shell input swipe 540 700 540 1700 300; sleep 2
-tapText "TAM BÖLÜM" && sleep 25
+tapText "Wait" >/dev/null 2>&1
+tapText "TAM BÖLÜM" && sleep 30
 adb exec-out screencap -p > shots/10_bolum_oynatici.png
 adb shell dumpsys activity activities | grep -m1 -o "VideoPlayerActivity" && echo "BOLUM_OYNATICI_ACIK" | tee -a shots/result.txt
 adb shell input keyevent 4; sleep 2
