@@ -91,7 +91,7 @@ class VideoPlayerActivity : ComponentActivity() {
         val ids = intent.getStringArrayListExtra(EXTRA_IDS).orEmpty()
         val titles = intent.getStringArrayListExtra(EXTRA_TITLES).orEmpty()
         val subs = intent.getStringArrayListExtra(EXTRA_SUBS).orEmpty()
-        val episodes = ids.indices.map { Episode(ids[it], titles.getOrElse(it) { "" }, subs.getOrElse(it) { "" }) }
+        episodes = ids.indices.map { Episode(ids[it], titles.getOrElse(it) { "" }, subs.getOrElse(it) { "" }) }
         index = intent.getIntExtra(EXTRA_INDEX, 0).coerceIn(0, (episodes.size - 1).coerceAtLeast(0))
 
         web = WebView(this).apply {
@@ -118,6 +118,7 @@ class VideoPlayerActivity : ComponentActivity() {
     }
 
     private var currentId = ""
+    private var episodes: List<Episode> = emptyList()
 
     private fun load(id: String, first: Boolean = false) {
         currentId = id
@@ -142,6 +143,17 @@ class VideoPlayerActivity : ComponentActivity() {
         fun onError(code: String) = runOnUiThread {
             android.util.Log.w("AkrexVideo", "YT_ERROR code=$code id=${currentId}")
             status = "error:$code"
+            if (code == "150" || code == "101" || code == "100") {
+                // Bu bölüm uygulama içinde oynamıyor: hatırla, listeden gizle, sıradakine geç
+                (application as com.akrex.tv.AkrexApp).prefs.blockVideo(currentId)
+                val failedId = currentId
+                web.postDelayed({
+                    if (currentId == failedId && index + 1 < episodes.size) {
+                        index += 1
+                        load(episodes[index].id)
+                    }
+                }, 2500)
+            }
         }
     }
 
@@ -230,7 +242,8 @@ class VideoPlayerActivity : ComponentActivity() {
                     Spacer(Modifier.height(6.dp))
                     Text(
                         when (status.removePrefix("error:")) {
-                            "101", "150" -> "Yayıncı bu bölümün başka uygulamalarda oynatılmasına izin vermiyor."
+                            "101", "150" -> if (index + 1 < episodes.size) "Yayıncı bu bölümü uygulama içinde oynatmaya kapatmış. Sıradaki bölüme geçiliyor…"
+                                else "Yayıncı bu bölümü uygulama içinde oynatmaya kapatmış."
                             "100" -> "Bu bölüm kaldırılmış veya gizlenmiş."
                             else -> "Bölüm şu an oynatılamadı (kod ${status.removePrefix("error:")})."
                         },

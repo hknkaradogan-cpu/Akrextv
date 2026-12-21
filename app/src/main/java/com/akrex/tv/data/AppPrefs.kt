@@ -23,6 +23,16 @@ class AppPrefs(context: Context) {
     private val _dataSaver = MutableStateFlow(sp.getBoolean(KEY_SAVER, false))
     val dataSaver: StateFlow<Boolean> = _dataSaver.asStateFlow()
 
+    private val _blockedVideos = MutableStateFlow(sp.getStringSet("blocked_videos", emptySet())!!.toSet())
+    /** Uygulama içinde oynatılamadığı görülen (yayıncının gömmeyi kapattığı) videolar */
+    val blockedVideos: StateFlow<Set<String>> = _blockedVideos.asStateFlow()
+
+    fun blockVideo(id: String) {
+        val next = (_blockedVideos.value + id).toList().takeLast(500).toSet()
+        _blockedVideos.value = next
+        sp.edit().putStringSet("blocked_videos", next).apply()
+    }
+
     fun toggleFavorite(id: String) {
         val next = _favorites.value.toMutableSet().apply { if (!add(id)) remove(id) }
         _favorites.value = next

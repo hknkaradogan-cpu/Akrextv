@@ -92,7 +92,9 @@ private fun duration(sec: Int): String = when {
 @Composable
 fun CatchupScreen(vm: AppViewModel) {
     val context = LocalContext.current
-    val state by vm.catchup.collectAsStateWithLifecycle()
+    val rawState by vm.catchup.collectAsStateWithLifecycle()
+    val blocked by vm.prefs.blockedVideos.collectAsStateWithLifecycle()
+    val state = remember(rawState, blocked) { rawState.copy(items = rawState.items.filter { it.id !in blocked }) }
     var channel by rememberSaveable { mutableStateOf<String?>(null) }
 
 
