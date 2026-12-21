@@ -12,7 +12,7 @@ kanalında (YouTube uygulamasında, reklamlarıyla) açılır.
 Her çalışmada yeni videolar eklenir, 30 günden eski olanlar düşülür. Böylece arşiv
 kendiliğinden 1 aylık geçmişe ulaşır.
 """
-import json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +27,7 @@ EP_RE = re.compile(r"(?:^|[|\-–:]\s*|\s)([^|\-–:@#\"“”]{2,60}?)\s+(\d{1,
 
 
 def get(url, timeout=25):
+    url = urllib.parse.quote(url, safe=":/?&=%@.-_~")
     req = urllib.request.Request(url, headers={
         "User-Agent": UA, "Accept-Language": "en-US,en;q=0.8,tr;q=0.6",
         "Cookie": "CONSENT=YES+cb; SOCS=CAI"})
@@ -99,6 +100,16 @@ def videos_page(handle):
     _, html = get(f"https://www.youtube.com/{handle}/videos?hl=en&gl=TR")
     data = initial_data(html)
     out = []
+    for lv in walk(data, "lockupViewModel"):
+        vid = lv.get("contentId")
+        if not vid or lv.get("contentType") not in (None, "LOCKUP_CONTENT_TYPE_VIDEO"):
+            continue
+        blob = json.dumps(lv, ensure_ascii=False)
+        title = next((t.get("content") for t in walk(lv, "title") if isinstance(t, dict) and t.get("content")), None)
+        dur = next((x for x in re.findall(r'"text":\s*"(\d{1,2}:\d{2}(?::\d{2})?)"', blob)), None)
+        ago = next((x for x in re.findall(r'"content":\s*"([^"]*\bago)"', blob)), None)
+        if title:
+            out.append({"id": vid, "title": title, "duration": parse_len(dur), "published": parse_ago(ago)})
     for vr in walk(data, "videoRenderer"):
         vid = vr.get("videoId")
         title = "".join(r.get("text", "") for r in (vr.get("title", {}).get("runs") or []))
@@ -180,7 +191,7 @@ def main():
                 report.append(f"  - ❌ {handle}: YouTube hesabı bulunamadı")
                 continue
             cid, title, verified = info
-            if not verified:
+            if not verified and not (is_main and norm(title) in expect):
                 report.append(f"  - ⛔ {handle} ({title}): doğrulanmış hesap değil, atlandı")
                 continue
             if is_main and norm(title) not in expect:
