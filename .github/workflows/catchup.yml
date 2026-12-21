@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "41 */3 * * *"   # 3 saatte bir
   workflow_dispatch:
+    inputs:
+      debug_query:
+        description: "Teşhis: sadece bu aramayı yap ve sonuçları yaz"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -26,11 +31,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Teşhis araması
+        if: ${{ github.event.inputs.debug_query != '' && github.event.inputs.debug_query != null }}
+        env:
+          Q: ${{ github.event.inputs.debug_query }}
+        run: |
+          python3 - <<'PY'
+          import os, sys, json, re
+          sys.path.insert(0, "tools"); import build_catchup as b
+          _, html = b.get("https://www.youtube.com/results?hl=en&gl=TR&sp=EgIYAg%253D%253D&search_query=" + b.urllib.parse.quote(os.environ["Q"]))
+          d = b.initial_data(html)
+          print("html", len(html), "initialData keys", list(d)[:8])
+          keys = {}
+          def walkk(o, depth=0):
+              if isinstance(o, dict):
+                  for k, v in o.items():
+                      if k.endswith("Renderer") or k.endswith("ViewModel"): keys[k] = keys.get(k, 0) + 1
+                      walkk(v, depth + 1)
+              elif isinstance(o, list):
+                  for v in o: walkk(v, depth + 1)
+          walkk(d)
+          print(sorted(keys.items(), key=lambda x: -x[1])[:25])
+          for r in b.search_long(os.environ["Q"])[:12]: print(r)
+          vr = next(b.walk(d, "videoRenderer"), None)
+          if vr: print(json.dumps({k: vr.get(k) for k in ("ownerBadges","ownerText","lengthText","publishedTimeText")}, ensure_ascii=False)[:1500])
+          PY
       - run: python3 tools/build_catchup.py
+        if: ${{ github.event.inputs.debug_query == '' || github.event.inputs.debug_query == null }}
       - name: Rapor
         if: always()
         run: test -f channels/catchup_report.md && cat channels/catchup_report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Kaydet
+        if: ${{ github.event.inputs.debug_query == '' || github.event.inputs.debug_query == null }}
         run: |
           git config user.name "akrex-bot"
           git config user.email "akrex-bot@users.noreply.github.com"
