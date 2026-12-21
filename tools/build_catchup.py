@@ -147,6 +147,11 @@ def upload_date(vid):
     d = None
     try:
         _, html = get(f"https://www.youtube.com/watch?v={vid}&hl=en")
+        h = re.search(r'"(?:publishDate|dateText)":\{"simpleText":"(?:Premiered |Streamed live on |Started streaming on )?([A-Z][a-z]{2} \d{1,2}, \d{4})"', html)
+        if h:
+            d = datetime.strptime(h.group(1), "%b %d, %Y").replace(tzinfo=timezone.utc, hour=20)
+            _DATE_CACHE[vid] = d
+            return d
         m = re.search(r'"(?:publishDate|uploadDate)":\s*"([0-9T:+\-.]{10,30})"', html) \
             or re.search(r'itemprop="(?:datePublished|uploadDate)" content="([^"]+)"', html)
         if m:
