@@ -117,7 +117,10 @@ class VideoPlayerActivity : ComponentActivity() {
         }
     }
 
+    private var currentId = ""
+
     private fun load(id: String, first: Boolean = false) {
+        currentId = id
         status = "loading"
         if (first) {
             web.loadDataWithBaseURL("https://app.akrex.tv/", html(id), "text/html", "utf-8", null)
@@ -129,11 +132,17 @@ class VideoPlayerActivity : ComponentActivity() {
     private inner class Bridge {
         @JavascriptInterface
         fun onState(s: String) = runOnUiThread {
-            if (s == "s1") status = "playing"   // YT.PlayerState.PLAYING
+            if (s == "s1") {
+                if (status != "playing") android.util.Log.i("AkrexVideo", "YT_PLAYING id=${currentId}")
+                status = "playing"   // YT.PlayerState.PLAYING
+            }
         }
 
         @JavascriptInterface
-        fun onError(code: String) = runOnUiThread { status = "error:$code" }
+        fun onError(code: String) = runOnUiThread {
+            android.util.Log.w("AkrexVideo", "YT_ERROR code=$code id=${currentId}")
+            status = "error:$code"
+        }
     }
 
     @Composable
@@ -220,7 +229,11 @@ class VideoPlayerActivity : ComponentActivity() {
                     Icon(Icons.Filled.ErrorOutline, null, tint = AkrexColors.Live, modifier = Modifier.size(40.dp))
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Yayıncı bu bölümün başka uygulamalarda oynatılmasına izin vermiyor.",
+                        when (status.removePrefix("error:")) {
+                            "101", "150" -> "Yayıncı bu bölümün başka uygulamalarda oynatılmasına izin vermiyor."
+                            "100" -> "Bu bölüm kaldırılmış veya gizlenmiş."
+                            else -> "Bölüm şu an oynatılamadı (kod ${status.removePrefix("error:")})."
+                        },
                         color = Color.White, fontSize = 13.sp, textAlign = TextAlign.Center,
                     )
                     current?.let { ep ->
@@ -252,7 +265,7 @@ class VideoPlayerActivity : ComponentActivity() {
     }
 
     private fun html(id: String) = """
-        <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+        <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
         <style>html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden}#p{position:absolute;top:0;left:0;width:100%;height:100%}</style>
         </head><body><div id="p"></div>
         <script src="https://www.youtube.com/iframe_api"></script>
@@ -260,7 +273,8 @@ class VideoPlayerActivity : ComponentActivity() {
         var player;
         function onYouTubeIframeAPIReady(){
           player=new YT.Player('p',{width:'100%',height:'100%',videoId:'$id',
-            playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,modestbranding:1,origin:'https://app.akrex.tv'},
+            host:'https://www.youtube.com',
+            playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,modestbranding:1,origin:'https://app.akrex.tv',widget_referrer:'https://app.akrex.tv/'},
             events:{
               onReady:function(e){e.target.playVideo();Android.onState('ready');},
               onStateChange:function(e){Android.onState('s'+e.data);},

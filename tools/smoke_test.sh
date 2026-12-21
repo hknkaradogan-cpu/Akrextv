@@ -60,6 +60,8 @@ tapText "Wait" >/dev/null 2>&1
 tapText "TAM BÖLÜM" && sleep 30
 adb exec-out screencap -p > shots/10_bolum_oynatici.png
 adb shell dumpsys activity activities | grep -m1 -o "VideoPlayerActivity" && echo "BOLUM_OYNATICI_ACIK" | tee -a shots/result.txt
+adb logcat -d -s AkrexVideo:I AkrexVideo:W chromium:I | grep -E "YT_|Uncaught|ERR" | tail -5 | tee -a shots/result.txt
+adb shell dumpsys package com.google.android.webview | grep -m1 versionName | tee -a shots/result.txt
 adb shell input keyevent 4; sleep 2
 
 i=0
