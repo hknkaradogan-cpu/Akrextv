@@ -137,6 +137,23 @@ def search_long(query):
     return out
 
 
+def embed_playable(vid):
+    body = json.dumps({
+        "context": {"client": {"clientName": "WEB_EMBEDDED_PLAYER", "clientVersion": "1.20241201.01.00", "hl": "tr", "gl": "TR"},
+                    "thirdParty": {"embedUrl": "https://app.akrex.tv/"}},
+        "videoId": vid, "contentCheckOk": True, "racyCheckOk": True,
+    }).encode()
+    req = urllib.request.Request("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", data=body, headers={
+        "User-Agent": UA, "Content-Type": "application/json", "Origin": "https://www.youtube.com",
+        "Referer": f"https://www.youtube.com/embed/{vid}"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            st = json.load(r).get("playabilityStatus", {})
+        return st.get("status") == "OK"
+    except Exception:  # noqa: BLE001
+        return None
+
+
 _DATE_CACHE = {}
 
 
@@ -392,23 +409,20 @@ def main():
         k = (v["channel"], norm(v["series"]), v["episode"])
         if k not in best or v.get("duration", 0) > best[k].get("duration", 0):
             best[k] = v
-    # Uygulama içinde oynatılabilir mi? (yayıncı gömmeyi kapattıysa oEmbed 401 döner)
+    # Uygulama içinde (gömülü oynatıcıda) gerçekten oynatılabilir mi?
+    # YouTube'un gömülü oynatıcısının kendi oynatılabilirlik sorgusu kullanılır (hata 150/101'i önceden yakalar).
     blocked = 0
     for v in list(best.values()):
-        if "embeddable" not in v:
-            try:
-                urllib.request.urlopen(urllib.request.Request(
-                    "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(v["url"], safe=""),
-                    headers={"User-Agent": UA}), timeout=15).read()
-                v["embeddable"] = True
-            except urllib.error.HTTPError as e:
-                v["embeddable"] = e.code not in (401, 403, 404)
-            except Exception:  # noqa: BLE001
+        if v.get("embed_check") != 2:
+            ok = embed_playable(v["id"])
+            if ok is None:
                 continue
+            v["embeddable"] = ok
+            v["embed_check"] = 2
         if not v.get("embeddable"):
             best.pop((v["channel"], norm(v["series"]), v["episode"]), None)
             blocked += 1
-    report.append(f"- ⛔ Yayıncının uygulama içinde oynatmayı kapattığı {blocked} bölüm listeye alınmadı")
+    report.append(f"- ⛔ Yayıncının uygulama içinde oynatmayı kapattığı {blocked} bölüm listeye alınmadı (YouTube gömülü oynatıcı kontrolü)")
     items = sorted(best.values(), key=lambda x: x["published"], reverse=True)
 
     now = NOW.replace(microsecond=0).isoformat()
