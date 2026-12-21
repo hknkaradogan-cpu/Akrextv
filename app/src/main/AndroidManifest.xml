@@ -48,6 +48,13 @@
             android:supportsPictureInPicture="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
             tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".player.VideoPlayerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AkrexTV.Player"
+            android:hardwareAccelerated="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -179,8 +179,8 @@ fun HomeScreen(
                     )
                 } else {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        items(catchup.items.take(12), key = { "c_" + it.id }) { ep ->
-                            com.akrex.tv.ui.screens.EpisodeCard(ep) { com.akrex.tv.ui.screens.openVideo(context, ep.url) }
+                        items(catchup.items.filter { it.full }.take(12), key = { "c_" + it.id }) { ep ->
+                            com.akrex.tv.ui.screens.EpisodeCard(ep) { com.akrex.tv.ui.screens.openEpisode(context, ep, catchup.items) }
                         }
                     }
                 }

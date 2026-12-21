@@ -59,6 +59,19 @@ fun openVideo(context: Context, url: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 }
 
+/** Bölümü uygulama içinde oynatır; aynı dizinin diğer bölümleri listede gelir. */
+fun openEpisode(context: Context, ep: CatchupItem, all: List<CatchupItem>) {
+    val same = all.filter { it.channel == ep.channel && it.series == ep.series }
+        .sortedWith(compareByDescending<CatchupItem> { it.episode }.thenByDescending { it.publishedMs })
+        .ifEmpty { listOf(ep) }
+    val list = same.map {
+        com.akrex.tv.player.VideoPlayerActivity.Episode(
+            it.id, it.title, listOfNotNull(if (it.episode > 0) "${it.episode}. Bölüm" else null, it.series, it.channel, ago(it.publishedMs).ifBlank { null }).joinToString(" • "),
+        )
+    }
+    com.akrex.tv.player.VideoPlayerActivity.start(context, list, same.indexOfFirst { it.id == ep.id }.coerceAtLeast(0))
+}
+
 fun ago(ms: Long): String {
     if (ms <= 0) return ""
     val min = (System.currentTimeMillis() - ms) / 60_000
@@ -81,11 +94,11 @@ fun CatchupScreen(vm: AppViewModel) {
     val context = LocalContext.current
     val state by vm.catchup.collectAsStateWithLifecycle()
     var channel by rememberSaveable { mutableStateOf<String?>(null) }
-    var onlyFull by rememberSaveable { mutableStateOf(false) }
+
 
     val channels = remember(state.items) { state.items.map { it.channel }.distinct() }
-    val filtered = remember(state.items, channel, onlyFull) {
-        state.items.filter { (channel == null || it.channel == channel) && (!onlyFull || it.full) }
+    val filtered = remember(state.items, channel) {
+        state.items.filter { (channel == null || it.channel == channel) && it.full }
     }
     val bySeries = remember(filtered) {
         filtered.groupBy { it.channel to it.series }.entries
@@ -101,7 +114,7 @@ fun CatchupScreen(vm: AppViewModel) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 Text("Tekrar İzle", style = MaterialTheme.typography.headlineMedium, color = Color.White)
                 Text(
-                    "Son ${state.days} gün • ${filtered.size} video • kanalların resmî YouTube hesaplarından",
+                    "Son ${state.days} gün • ${filtered.size} tam bölüm • kanalların resmî hesaplarından, uygulama içinde",
                     color = AkrexColors.TextSecondary, fontSize = 12.sp,
                 )
             }
@@ -110,9 +123,7 @@ fun CatchupScreen(vm: AppViewModel) {
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item { FilterChip(channel == null, { channel = null }, { Text("Tümü") }, colors = chipColors) }
                 items(channels) { c -> FilterChip(channel == c, { channel = if (channel == c) null else c }, { Text(c) }, colors = chipColors) }
-                if (state.items.any { it.full }) {
-                    item { FilterChip(onlyFull, { onlyFull = !onlyFull }, { Text("Sadece tam bölüm") }, colors = chipColors) }
-                }
+
             }
         }
         when {
@@ -120,7 +131,7 @@ fun CatchupScreen(vm: AppViewModel) {
                 Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = AkrexColors.Cyan) }
             }
             bySeries.isEmpty() -> item {
-                EmptyState("Henüz bölüm yok", "Liste 3 saatte bir kanalların resmî hesaplarından güncellenir.", Icons.Filled.History)
+                EmptyState("Henüz tam bölüm yok", "Liste 3 saatte bir kanalların resmî hesaplarından güncellenir.", Icons.Filled.History)
             }
             else -> bySeries.forEach { (key, eps) ->
                 item(key = "h_${key.first}_${key.second}") {
@@ -132,7 +143,7 @@ fun CatchupScreen(vm: AppViewModel) {
                 item(key = "r_${key.first}_${key.second}") {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(eps.sortedWith(compareByDescending<CatchupItem> { it.episode }.thenByDescending { it.publishedMs }), key = { it.id }) { ep ->
-                            EpisodeCard(ep) { openVideo(context, ep.url) }
+                            EpisodeCard(ep) { openEpisode(context, ep, state.items) }
                         }
                     }
                 }
