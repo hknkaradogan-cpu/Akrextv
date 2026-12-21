@@ -1,0 +1,17 @@
+{
+  "_comment": "Tekrar İzle kaynakları: yalnızca kanalların KENDİ resmî YouTube hesapları ve resmî arşiv sayfaları. Script her kaynağı doğrular; doğrulanamayan atlanır ve catchup_report.md'ye yazılır.",
+  "hours": 48,
+  "title_keywords": ["bölüm", "bolum", "final", "sezon"],
+  "channels": [
+    {"name": "Show TV", "channel_id": "ShowTV.tr", "youtube": ["@showtv"], "archive": "https://www.showtv.com.tr/diziler"},
+    {"name": "Kanal D", "channel_id": "KanalD.tr", "youtube": ["@kanald"], "archive": "https://www.kanald.com.tr/diziler"},
+    {"name": "Star TV", "channel_id": "StarTV.tr", "youtube": ["@startv", "@StarTVTurkiye"], "archive": "https://www.startv.com.tr/dizi"},
+    {"name": "ATV", "channel_id": "ATV.tr", "youtube": ["@atv", "@atvturkiye"], "archive": "https://www.atv.com.tr/diziler"},
+    {"name": "NOW", "channel_id": "NOW.tr", "youtube": ["@nowtvturkiye", "@NOWTurkiye"], "archive": "https://www.nowtv.com.tr/diziler"},
+    {"name": "TRT 1", "channel_id": "TRT1.tr", "youtube": ["@trt1"], "archive": "https://www.tabii.com"},
+    {"name": "TV8", "channel_id": "TV8.tr", "youtube": ["@tv8"], "archive": "https://www.tv8.com.tr"},
+    {"name": "Kanal 7", "channel_id": "Kanal7.tr", "youtube": ["@kanal7"], "archive": "https://www.izle7.com"},
+    {"name": "TV2", "channel_id": "TV2.tr", "youtube": ["@tv2"], "archive": "https://www.teve2.com.tr"},
+    {"name": "Beyaz TV", "channel_id": "BeyazTV.tr", "youtube": ["@beyaztv"], "archive": "https://www.beyaztv.com.tr"}
+  ]
+}
