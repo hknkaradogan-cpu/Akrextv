@@ -61,6 +61,15 @@ jobs:
               for k in ("publishDate", "uploadDate", "datePublished", "dateText"):
                   i = wh.find(k); print(k, i, wh[i:i+90].replace("\n", " ") if i >= 0 else "")
               print("upload_date ->", b.upload_date(vid))
+          import urllib.request
+          for vid in ["oDsIJXycNbc"] + [r["id"] for r in res[:2]]:
+              body = json.dumps({"context": {"client": {"clientName": "WEB_EMBEDDED_PLAYER", "clientVersion": "1.20241201.01.00", "hl": "tr", "gl": "TR"}, "thirdParty": {"embedUrl": "https://app.akrex.tv/"}}, "videoId": vid}).encode()
+              req = urllib.request.Request("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", data=body, headers={"User-Agent": b.UA, "Content-Type": "application/json", "Origin": "https://www.youtube.com", "Referer": f"https://www.youtube.com/embed/{vid}"})
+              try:
+                  st = json.load(urllib.request.urlopen(req, timeout=20)).get("playabilityStatus", {})
+                  print("PLAY", vid, st.get("status"), st.get("reason"), str(st.get("errorScreen"))[:200])
+              except Exception as e:
+                  print("PLAY", vid, "EXC", e)
           vr = next(b.walk(d, "videoRenderer"), None)
           if vr: print(json.dumps({k: vr.get(k) for k in ("ownerBadges","ownerText","lengthText","publishedTimeText")}, ensure_ascii=False)[:1500])
           PY

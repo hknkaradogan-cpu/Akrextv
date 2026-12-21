@@ -413,12 +413,16 @@ def main():
     # YouTube'un gömülü oynatıcısının kendi oynatılabilirlik sorgusu kullanılır (hata 150/101'i önceden yakalar).
     blocked = 0
     for v in list(best.values()):
-        if v.get("embed_check") != 2:
-            ok = embed_playable(v["id"])
-            if ok is None:
+        if "embeddable" not in v:
+            try:
+                urllib.request.urlopen(urllib.request.Request(
+                    "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(v["url"], safe=""),
+                    headers={"User-Agent": UA}), timeout=15).read()
+                v["embeddable"] = True
+            except urllib.error.HTTPError as e:
+                v["embeddable"] = e.code not in (401, 403, 404)
+            except Exception:  # noqa: BLE001
                 continue
-            v["embeddable"] = ok
-            v["embed_check"] = 2
         if not v.get("embeddable"):
             best.pop((v["channel"], norm(v["series"]), v["episode"]), None)
             blocked += 1
