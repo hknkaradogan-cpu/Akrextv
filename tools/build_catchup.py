@@ -128,13 +128,36 @@ def search_long(query):
         vid = vr.get("videoId")
         title = "".join(r.get("text", "") for r in (vr.get("title", {}).get("runs") or []))
         owner = "".join(r.get("text", "") for r in (vr.get("ownerText", {}).get("runs") or []))
-        badges = json.dumps(vr.get("ownerBadges") or [])
-        verified = "VERIFIED" in badges
+        blob = json.dumps({k: vr.get(k) for k in ("ownerBadges", "ownerText", "longBylineText")}, ensure_ascii=False)
+        verified = "VERIFIED" in blob or "CHECK_CIRCLE_FILLED" in blob or "CHECK_CIRCLE_THICK" in blob
         if vid and title:
             out.append({"id": vid, "title": title, "owner": owner, "verified": verified,
                         "duration": parse_len(vr.get("lengthText", {}).get("simpleText")),
                         "published": parse_ago(vr.get("publishedTimeText", {}).get("simpleText"))})
     return out
+
+
+_DATE_CACHE = {}
+
+
+def upload_date(vid):
+    """Arama sonucunda tarih yoksa video sayfasındaki yayın tarihini okur."""
+    if vid in _DATE_CACHE:
+        return _DATE_CACHE[vid]
+    d = None
+    try:
+        _, html = get(f"https://www.youtube.com/watch?v={vid}&hl=en")
+        m = re.search(r'"(?:publishDate|uploadDate)":\s*"([0-9T:+\-.]{10,30})"', html) \
+            or re.search(r'itemprop="(?:datePublished|uploadDate)" content="([^"]+)"', html)
+        if m:
+            raw = m.group(1)
+            d = datetime.fromisoformat(raw if "T" in raw else raw + "T00:00:00+00:00")
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=timezone.utc)
+    except Exception:  # noqa: BLE001
+        pass
+    _DATE_CACHE[vid] = d
+    return d
 
 
 def archive_series(url):
@@ -311,11 +334,10 @@ def main():
             ns = norm(sname)
             for r in results:
                 no = norm(r["owner"])
-                if not r["verified"] or not r.get("published") or r["published"] < cutoff:
+                if not r["verified"] or r["duration"] < full_min:
                     continue
-                if r["duration"] < full_min:
-                    continue
-                if not (no in expect or (len(ns) >= 4 and (ns[:12] in no or no[:12] in ns))):
+                owners = {norm(x) for x in re.split(r"\s+(?:and|ve|&)\s+|,", r["owner"]) if x.strip()} | {no}
+                if not (owners & expect or (len(ns) >= 4 and any(ns[:12] in o or (o and o[:12] in ns) for o in owners))):
                     continue  # yalnızca kanalın kendisi veya dizinin resmî hesabı
                 if ns[:10] not in norm(r["title"]):
                     continue
@@ -324,6 +346,13 @@ def main():
                     continue
                 _, ep = episode_of(r["title"])
                 if ep is None:
+                    continue
+                if r["id"] in old and old[r["id"]].get("published"):
+                    r["published"] = datetime.fromisoformat(old[r["id"]]["published"])
+                if not r.get("published"):
+                    r["published"] = upload_date(r["id"])
+                    time.sleep(0.3)
+                if not r.get("published") or r["published"] < cutoff:
                     continue
                 fresh[r["id"]] = {
                     "id": r["id"], "title": r["title"], "series": sname, "episode": ep,
