@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-21T23:40:00+00:00",
+ "updated": "2026-12-22T02:51:08+00:00",
  "days": 30,
  "items": [
   {
@@ -310,7 +310,7 @@
    "episode": 236,
    "channel": "TRT 1",
    "channel_id": "TRT1.tr",
-   "source": "Gönül Dağı",
+   "source": "Gönül Dağı and TRT 1",
    "duration": 8652,
    "full": true,
    "published": "2026-12-19T20:48:07+00:00",
@@ -1144,6 +1144,21 @@
    "embeddable": false
   },
   {
+   "id": "cO2lxUhNI2s",
+   "title": "Lezzetli Tavsiye 125. Bölüm (Siirt)",
+   "series": "Lezzetli Tavsiye",
+   "episode": 125,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3142,
+   "full": true,
+   "published": "2026-12-14T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/cO2lxUhNI2s/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=cO2lxUhNI2s",
+   "embeddable": true
+  },
+  {
    "id": "ZtFDrMr6Ku8",
    "title": "Kod Adı Kırlangıç 98. Bölüm @trt1",
    "series": "Kod Adı Kırlangıç",
@@ -1384,6 +1399,21 @@
    "embeddable": false
   },
   {
+   "id": "wf3vFWKz2-U",
+   "title": "En İyi Ben Pişiririm 100. Bölüm | 11 Aralık 2026",
+   "series": "En İyi Ben Pişiririm",
+   "episode": 100,
+   "channel": "Kanal 7",
+   "channel_id": "Kanal7.tr",
+   "source": "Kanal 7",
+   "duration": 3495,
+   "full": true,
+   "published": "2026-12-11T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/wf3vFWKz2-U/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=wf3vFWKz2-U",
+   "embeddable": true
+  },
+  {
    "id": "OT_qp7CZPJI",
    "title": "Kazara Aşk 1. Bölüm (4K)",
    "series": "Kazara Aşk",
@@ -1579,6 +1609,21 @@
    "embeddable": false
   },
   {
+   "id": "P4gtfITMP3c",
+   "title": "Zuhal Topal'la Yemekteyiz 1148. Bölüm | 09.12.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1148,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz",
+   "duration": 7476,
+   "full": true,
+   "published": "2026-12-09T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/P4gtfITMP3c/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=P4gtfITMP3c",
+   "embeddable": false
+  },
+  {
    "id": "HG3VxPX5F1k",
    "title": "Mehmed: Fetihler Sultanı 94. Bölüm @trt1",
    "series": "Fetihler Sultanı",
@@ -1626,7 +1671,7 @@
   {
    "id": "2W6uirYQYqc",
    "title": "Esra Erol ile Var Mısın Yok Musun 54. Bölüm @atvturkiye",
-   "series": "Var Mısın Yok Musun",
+   "series": "Esra Erol ile Var Mısın Yok Musun",
    "episode": 54,
    "channel": "ATV",
    "channel_id": "ATV.tr",
@@ -1667,6 +1712,21 @@
    "thumbnail": "https://i.ytimg.com/vi/XYtFqajE-5Y/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=XYtFqajE-5Y",
    "embeddable": false
+  },
+  {
+   "id": "SKjy10vk7xU",
+   "title": "Zuhal Topal'la Yemekteyiz 1147. Bölüm | 08.12.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1147,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz and TV8",
+   "duration": 7341,
+   "full": true,
+   "published": "2026-12-08T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/SKjy10vk7xU/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=SKjy10vk7xU",
+   "embeddable": true
   },
   {
    "id": "HWabK42QbY0",
@@ -1744,6 +1804,21 @@
    "embeddable": false
   },
   {
+   "id": "Sc6fthu9XCQ",
+   "title": "Zuhal Topal'la Yemekteyiz 1146. Bölüm | 07.12.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1146,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz and TV8",
+   "duration": 7418,
+   "full": true,
+   "published": "2026-12-07T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Sc6fthu9XCQ/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Sc6fthu9XCQ",
+   "embeddable": false
+  },
+  {
    "id": "w_HeIrEidm0",
    "title": "Kod Adı Kırlangıç 97. Bölüm @trt1",
    "series": "Kod Adı Kırlangıç",
@@ -1816,6 +1891,36 @@
    "published": "2026-12-06T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/CCzNPh2ofbo/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=CCzNPh2ofbo",
+   "embeddable": true
+  },
+  {
+   "id": "JK7rbCrlXAA",
+   "title": "Teşkilat 196. Bölüm @trt1",
+   "series": "Teşkilat",
+   "episode": 196,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "Teşkilat and TRT 1",
+   "duration": 7329,
+   "full": true,
+   "published": "2026-12-06T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/JK7rbCrlXAA/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=JK7rbCrlXAA",
+   "embeddable": true
+  },
+  {
+   "id": "Y_sgW2x622s",
+   "title": "Fazilet Hanım ve Kızları 12. Bölüm (4K)",
+   "series": "Fazilet Hanım ve Kızları",
+   "episode": 12,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Fazilet Hanım ve Kızları",
+   "duration": 9004,
+   "full": true,
+   "published": "2026-12-06T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Y_sgW2x622s/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Y_sgW2x622s",
    "embeddable": true
   },
   {
@@ -2269,6 +2374,21 @@
    "embeddable": true
   },
   {
+   "id": "d4Q1SkeFL74",
+   "title": "Pazar Gezmesi 51. Bölüm - Ekin Uzunlar",
+   "series": "Pazar Gezmesi",
+   "episode": 51,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2861,
+   "full": true,
+   "published": "2026-11-29T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/d4Q1SkeFL74/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=d4Q1SkeFL74",
+   "embeddable": true
+  },
+  {
    "id": "xq_2bvHPp-4",
    "title": "Asiye 5.Bölüm @asiye_tvseries",
    "series": "Asiye",
@@ -2569,6 +2689,21 @@
    "embeddable": false
   },
   {
+   "id": "IDVEhOiMlz4",
+   "title": "Fazilet Hanım ve Kızları 1. Bölüm (4K)",
+   "series": "Fazilet Hanım ve Kızları",
+   "episode": 1,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Fazilet Hanım ve Kızları",
+   "duration": 7983,
+   "full": true,
+   "published": "2026-11-25T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/IDVEhOiMlz4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=IDVEhOiMlz4",
+   "embeddable": true
+  },
+  {
    "id": "RGKPXVlHGe8",
    "title": "Evlilik Güzeldir 11. Bölüm @trt1",
    "series": "Evlilik Güzeldir",
@@ -2612,6 +2747,36 @@
    "thumbnail": "https://i.ytimg.com/vi/jQ6JRxfqiLI/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=jQ6JRxfqiLI",
    "embeddable": false
+  },
+  {
+   "id": "cwIBv311v0w",
+   "title": "Beni Affet 1472. Bölüm",
+   "series": "Beni Affet",
+   "episode": 1472,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Beni Affet",
+   "duration": 2644,
+   "full": true,
+   "published": "2026-11-24T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/cwIBv311v0w/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=cwIBv311v0w",
+   "embeddable": false
+  },
+  {
+   "id": "60QRJpLQaSw",
+   "title": "Zuhal Topal'la Yemekteyiz 1137. Bölüm | 24.11.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1137,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz and TV8",
+   "duration": 7218,
+   "full": true,
+   "published": "2026-11-24T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/60QRJpLQaSw/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=60QRJpLQaSw",
+   "embeddable": true
   },
   {
    "id": "6K44nKMPXsw",
@@ -2672,6 +2837,21 @@
    "thumbnail": "https://i.ytimg.com/vi/jRNxUdlBvjA/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=jRNxUdlBvjA",
    "embeddable": false
+  },
+  {
+   "id": "b9pOWflV5-k",
+   "title": "Zuhal Topal'la Yemekteyiz 1136. Bölüm | 23.11.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1136,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz and TV8",
+   "duration": 7405,
+   "full": true,
+   "published": "2026-11-23T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/b9pOWflV5-k/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=b9pOWflV5-k",
+   "embeddable": true
   },
   {
    "id": "xsFNqB4J6yE",
