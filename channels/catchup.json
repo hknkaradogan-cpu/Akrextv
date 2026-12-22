@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-22T02:51:08+00:00",
+ "updated": "2026-12-22T10:44:56+00:00",
  "days": 30,
  "items": [
   {
@@ -694,6 +694,36 @@
    "embeddable": false
   },
   {
+   "id": "QJ-rm_vTldo",
+   "title": "Annemizi Saklarken 1. Bölüm (Genişletilmiş Versiyon)",
+   "series": "Annemizi Saklarken",
+   "episode": 1,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Annemizi Saklarken",
+   "duration": 18023,
+   "full": true,
+   "published": "2026-12-17T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/QJ-rm_vTldo/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=QJ-rm_vTldo",
+   "embeddable": false
+  },
+  {
+   "id": "V9lIl_c-sRU",
+   "title": "En İyi Ben Pişiririm 104. Bölüm | 17 Aralık 2026",
+   "series": "En iyi Ben Pişiririm",
+   "episode": 104,
+   "channel": "Kanal 7",
+   "channel_id": "Kanal7.tr",
+   "source": "Kanal 7",
+   "duration": 3535,
+   "full": true,
+   "published": "2026-12-17T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/V9lIl_c-sRU/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=V9lIl_c-sRU",
+   "embeddable": true
+  },
+  {
    "id": "2M2ZjEwXBdQ",
    "title": "Güneşli Günler 1. Bölüm @trt1",
    "series": "Güneşli Günler",
@@ -816,7 +846,7 @@
   {
    "id": "AE4UkuEycQQ",
    "title": "En İyi Ben Pişiririm 103. Bölüm | 16 Aralık 2026",
-   "series": "En İyi Ben Pişiririm",
+   "series": "En iyi Ben Pişiririm",
    "episode": 103,
    "channel": "Kanal 7",
    "channel_id": "Kanal7.tr",
@@ -951,7 +981,7 @@
   {
    "id": "mZ1yXGwcVfo",
    "title": "En İyi Ben Pişiririm 102. Bölüm | 15 Aralık 2026",
-   "series": "En İyi Ben Pişiririm",
+   "series": "En iyi Ben Pişiririm",
    "episode": 102,
    "channel": "Kanal 7",
    "channel_id": "Kanal7.tr",
@@ -1491,7 +1521,7 @@
   {
    "id": "C6Jj7APAn-w",
    "title": "En İyi Ben Pişiririm 99. Bölüm | 10 Aralık 2026",
-   "series": "En İyi Ben Pişiririm",
+   "series": "En iyi Ben Pişiririm",
    "episode": 99,
    "channel": "Kanal 7",
    "channel_id": "Kanal7.tr",
@@ -1516,6 +1546,21 @@
    "published": "2026-12-10T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/vlkH9WhrJus/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=vlkH9WhrJus",
+   "embeddable": false
+  },
+  {
+   "id": "IcI9zFA9gtk",
+   "title": "Çağla ile Yeni Bir Gün 1722. Bölüm",
+   "series": "Çağla ile Yeni Bir Gün",
+   "episode": 1722,
+   "channel": "NOW",
+   "channel_id": "NOW.tr",
+   "source": "Çağla ile Yeni Bir Gün",
+   "duration": 4374,
+   "full": true,
+   "published": "2026-12-10T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/IcI9zFA9gtk/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=IcI9zFA9gtk",
    "embeddable": false
   },
   {
@@ -1624,6 +1669,21 @@
    "embeddable": false
   },
   {
+   "id": "Ke4YJYgaUn0",
+   "title": "En İyi Ben Pişiririm 98. Bölüm | 9 Aralık 2026",
+   "series": "En iyi Ben Pişiririm",
+   "episode": 98,
+   "channel": "Kanal 7",
+   "channel_id": "Kanal7.tr",
+   "source": "Kanal 7",
+   "duration": 3844,
+   "full": true,
+   "published": "2026-12-09T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Ke4YJYgaUn0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Ke4YJYgaUn0",
+   "embeddable": true
+  },
+  {
    "id": "HG3VxPX5F1k",
    "title": "Mehmed: Fetihler Sultanı 94. Bölüm @trt1",
    "series": "Fetihler Sultanı",
@@ -1671,7 +1731,7 @@
   {
    "id": "2W6uirYQYqc",
    "title": "Esra Erol ile Var Mısın Yok Musun 54. Bölüm @atvturkiye",
-   "series": "Esra Erol ile Var Mısın Yok Musun",
+   "series": "Var Mısın Yok Musun",
    "episode": 54,
    "channel": "ATV",
    "channel_id": "ATV.tr",
@@ -1727,6 +1787,36 @@
    "thumbnail": "https://i.ytimg.com/vi/SKjy10vk7xU/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=SKjy10vk7xU",
    "embeddable": true
+  },
+  {
+   "id": "96zSgod0OB8",
+   "title": "En İyi Ben Pişiririm 97. Bölüm | 8 Aralık 2026",
+   "series": "En iyi Ben Pişiririm",
+   "episode": 97,
+   "channel": "Kanal 7",
+   "channel_id": "Kanal7.tr",
+   "source": "Kanal 7",
+   "duration": 3406,
+   "full": true,
+   "published": "2026-12-08T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/96zSgod0OB8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=96zSgod0OB8",
+   "embeddable": true
+  },
+  {
+   "id": "OEPWz0ZZmB4",
+   "title": "Çağla ile Yeni Bir Gün 1720. Bölüm",
+   "series": "Çağla ile Yeni Bir Gün",
+   "episode": 1720,
+   "channel": "NOW",
+   "channel_id": "NOW.tr",
+   "source": "Çağla ile Yeni Bir Gün",
+   "duration": 4489,
+   "full": true,
+   "published": "2026-12-08T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/OEPWz0ZZmB4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=OEPWz0ZZmB4",
+   "embeddable": false
   },
   {
    "id": "HWabK42QbY0",
@@ -1817,6 +1907,21 @@
    "thumbnail": "https://i.ytimg.com/vi/Sc6fthu9XCQ/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=Sc6fthu9XCQ",
    "embeddable": false
+  },
+  {
+   "id": "6Ieu_KbUX5M",
+   "title": "3'te 3 246. Bölüm",
+   "series": "3'te 3",
+   "episode": 246,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3775,
+   "full": true,
+   "published": "2026-12-07T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/6Ieu_KbUX5M/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=6Ieu_KbUX5M",
+   "embeddable": true
   },
   {
    "id": "w_HeIrEidm0",
@@ -2087,6 +2192,21 @@
    "thumbnail": "https://i.ytimg.com/vi/TnwbRB9P0c4/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=TnwbRB9P0c4",
    "embeddable": true
+  },
+  {
+   "id": "GQNs3LbPCUY",
+   "title": "Sevdiğim Sensin 27. Bölüm",
+   "series": "Sevdiğim Sensin",
+   "episode": 27,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Sevdiğim Sensin",
+   "duration": 8273,
+   "full": true,
+   "published": "2026-12-03T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/GQNs3LbPCUY/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=GQNs3LbPCUY",
+   "embeddable": false
   },
   {
    "id": "3t3BHmUlJ80",
@@ -2704,6 +2824,21 @@
    "embeddable": true
   },
   {
+   "id": "DEQUiUUaYss",
+   "title": "Temizlik Benim İşim 13. Bölüm | 25.11.2026 @tv8TemizlikBenimİsim",
+   "series": "Temizlik Benim İşim",
+   "episode": 13,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "TV8",
+   "duration": 7088,
+   "full": true,
+   "published": "2026-11-25T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/DEQUiUUaYss/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=DEQUiUUaYss",
+   "embeddable": false
+  },
+  {
    "id": "RGKPXVlHGe8",
    "title": "Evlilik Güzeldir 11. Bölüm @trt1",
    "series": "Evlilik Güzeldir",
@@ -2776,6 +2911,21 @@
    "published": "2026-11-24T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/60QRJpLQaSw/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=60QRJpLQaSw",
+   "embeddable": true
+  },
+  {
+   "id": "B3DmfHZ3YQA",
+   "title": "Haysiyet 11. Bölüm  |  Full Bölüm",
+   "series": "Haysiyet",
+   "episode": 11,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "Haysiyet and KanalD",
+   "duration": 8707,
+   "full": true,
+   "published": "2026-11-24T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/B3DmfHZ3YQA/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=B3DmfHZ3YQA",
    "embeddable": true
   },
   {
