@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-23T01:42:53+00:00",
+ "updated": "2026-12-23T10:50:38+00:00",
  "days": 30,
  "items": [
   {
@@ -1264,6 +1264,21 @@
    "embeddable": true
   },
   {
+   "id": "mwIuXG_yjjE",
+   "title": "Gelin Evi 1826. Bölüm | 15 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1826,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi",
+   "duration": 6854,
+   "full": true,
+   "published": "2026-12-15T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/mwIuXG_yjjE/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=mwIuXG_yjjE",
+   "embeddable": true
+  },
+  {
    "id": "NbndzuHLKKU",
    "title": "Evlilik Güzeldir 14. Bölüm @trt1",
    "series": "Evlilik Güzeldir",
@@ -1426,6 +1441,21 @@
    "published": "2026-12-14T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/cO2lxUhNI2s/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=cO2lxUhNI2s",
+   "embeddable": true
+  },
+  {
+   "id": "y49UhJhn_xA",
+   "title": "Gelin Evi 1825. Bölüm | 14 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1825,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6772,
+   "full": true,
+   "published": "2026-12-14T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/y49UhJhn_xA/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=y49UhJhn_xA",
    "embeddable": true
   },
   {
@@ -2326,6 +2356,21 @@
    "published": "2026-12-05T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/I-PKCd6CA6I/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=I-PKCd6CA6I",
+   "embeddable": true
+  },
+  {
+   "id": "uuVB7hhrTak",
+   "title": "Lezzetli Tavsiye 124. Bölüm (Sakarya)",
+   "series": "Lezzetli Tavsiye",
+   "episode": 124,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3197,
+   "full": true,
+   "published": "2026-12-05T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/uuVB7hhrTak/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=uuVB7hhrTak",
    "embeddable": true
   },
   {
