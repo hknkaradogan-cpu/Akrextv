@@ -275,7 +275,8 @@ def collect_films(fcfg, report):
             prev = []
     min_sec = fcfg.get("min_minutes", 70) * 60
     keys = [norm(k) for k in fcfg.get("owner_keywords", [])]
-    found = {f["id"]: f for f in prev}
+    allow = {norm(x) for x in fcfg.get("owner_allow", [])}
+    found = {f["id"]: f for f in prev if not allow or norm(f.get("owner", "")) in allow}
     owners_ok = {}
     for q in fcfg.get("queries", []):
         try:
@@ -289,8 +290,10 @@ def collect_films(fcfg, report):
             low = r["title"].lower()
             if not r["verified"] or r["duration"] < min_sec:
                 continue
-            if not any(k and k in no for k in keys):
-                continue  # yalnızca film şirketi / yapımcı kanalları
+            if allow and no not in allow:
+                continue  # yalnızca filmin yapımcısı / hak sahibi şirketlerin kanalları
+            if not allow and not any(k and k in no for k in keys):
+                continue
             if any(w in low for w in FILM_SKIP):
                 continue
             title = re.split(r"\s*[|│]\s*|\s+-\s+(?=tek parça|full|türk filmi)", r["title"], flags=re.I)[0].strip() or r["title"]
@@ -307,8 +310,12 @@ def collect_films(fcfg, report):
             f["embeddable"] = oembed_ok(f["url"])
     # Aynı şirketten en fazla 6 film; gömülebilenler önce
     films.sort(key=lambda f: (not f.get("embeddable", True), -f["duration"]))
-    per, out = {}, []
+    per, out, seen_t = {}, [], set()
     for f in films:
+        tk = norm(re.sub(r"\(.*?\)|\b(19|20)\d\d\b|tek par[cç]a|full hd|hd|türk filmi|komedi filmi|yerli film", "", f["title"], flags=re.I))[:24]
+        if tk in seen_t:
+            continue
+        seen_t.add(tk)
         if per.get(f["owner"], 0) >= 6:
             continue
         per[f["owner"]] = per.get(f["owner"], 0) + 1

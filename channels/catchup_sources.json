@@ -100,7 +100,7 @@
     }
   ],
   "films": {
-    "_comment": "Ücretsiz filmler: yalnızca hakları elinde olan resmî film şirketlerinin doğrulanmış (mavi tikli) YouTube kanallarındaki tek parça filmler.",
+    "_comment": "Ücretsiz filmler: yalnızca filmin yapımcısı/hak sahibi şirketlerin (owner_allow) doğrulanmış YouTube kanallarındaki tek parça filmler. Derleme/yeniden yükleme kanalları alınmaz.",
     "min_minutes": 70,
     "max_films": 20,
     "queries": [
@@ -110,7 +110,15 @@
       "komedi filmi tek parça yerli",
       "aile filmi tek parça türk",
       "dram filmi tek parça yerli",
-      "aksiyon filmi tek parça türk"
+      "aksiyon filmi tek parça türk",
+      "Avşar Film tek parça film",
+      "TAFF Pictures tek parça film",
+      "Erler Film tek parça",
+      "AT Yapım film tek parça",
+      "Boyut Film tek parça",
+      "Medyapım film tek parça",
+      "25 Film tek parça film",
+      "Arzu Film tek parça"
     ],
     "owner_keywords": [
       "film",
@@ -123,6 +131,25 @@
       "yeşilçam",
       "yesilcam"
     ],
-    "handles": []
+    "handles": [],
+    "owner_allow": [
+      "Avşar Film",
+      "Erler Film Türker İnanoğlu",
+      "Erler Film",
+      "TAFF Pictures",
+      "Medyapım",
+      "AT Yapım",
+      "Boyut Film",
+      "25 Film",
+      "Özen Film",
+      "Gülşah Film",
+      "Enis Özkan Film",
+      "Arzu Film",
+      "BKM",
+      "Bir Film",
+      "Ay Yapım",
+      "O3 Medya",
+      "Ay Yapım Film"
+    ]
   }
 }
