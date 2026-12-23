@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-22T19:37:22+00:00",
+ "updated": "2026-12-23T01:42:53+00:00",
  "days": 30,
  "items": [
   {
@@ -137,6 +137,51 @@
    "thumbnail": "https://i.ytimg.com/vi/eEK8I4NpZ_U/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=eEK8I4NpZ_U",
    "embeddable": false
+  },
+  {
+   "id": "AjmdYihbINA",
+   "title": "Mehmed: Fetihler Sultanı 96. Bölüm @trt1",
+   "series": "Fetihler Sultanı",
+   "episode": 96,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "Mehmed: Fetihler Sultanı and TRT 1",
+   "duration": 8533,
+   "full": true,
+   "published": "2026-12-22T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/AjmdYihbINA/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=AjmdYihbINA",
+   "embeddable": true
+  },
+  {
+   "id": "T13boS8cBT0",
+   "title": "Arda'nın Mutfağı 302. Bölüm| Papaz Yahnisi, Sebzeli Pilav, Merengli Limonlu Kek",
+   "series": "Arda'nın Mutfağı",
+   "episode": 302,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2658,
+   "full": true,
+   "published": "2026-12-22T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/T13boS8cBT0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=T13boS8cBT0",
+   "embeddable": true
+  },
+  {
+   "id": "ie1faC8Grl4",
+   "title": "Arda ile Omuz Omuza 273. Bölüm I Doğaç Yıldız",
+   "series": "Arda ile Omuz Omuza",
+   "episode": 273,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2709,
+   "full": true,
+   "published": "2026-12-22T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/ie1faC8Grl4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=ie1faC8Grl4",
+   "embeddable": true
   },
   {
    "id": "G6v9oEGo-V8",
@@ -651,7 +696,7 @@
   {
    "id": "8RPggzJ8Z2Y",
    "title": "En İyi Ben Pişiririm 105. Bölüm | 18 Aralık 2026",
-   "series": "En İyi Ben Pişiririm",
+   "series": "En iyi Ben Pişiririm",
    "episode": 105,
    "channel": "Kanal 7",
    "channel_id": "Kanal7.tr",
@@ -1187,6 +1232,36 @@
    "thumbnail": "https://i.ytimg.com/vi/jkTuuwoS38E/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=jkTuuwoS38E",
    "embeddable": false
+  },
+  {
+   "id": "mdpXL0YKtCc",
+   "title": "Arda ile Omuz Omuza 272. Bölüm I Helin Kandemir",
+   "series": "Arda ile Omuz Omuza",
+   "episode": 272,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2401,
+   "full": true,
+   "published": "2026-12-15T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/mdpXL0YKtCc/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=mdpXL0YKtCc",
+   "embeddable": true
+  },
+  {
+   "id": "iwmuez4jVwk",
+   "title": "Arda'nın Mutfağı 301. Bölüm| Milföylü Tavuk Kapama, Ekşili Pırasa,  Brookie",
+   "series": "Arda'nın Mutfağı",
+   "episode": 301,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2610,
+   "full": true,
+   "published": "2026-12-15T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/iwmuez4jVwk/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=iwmuez4jVwk",
+   "embeddable": true
   },
   {
    "id": "NbndzuHLKKU",
@@ -2406,7 +2481,7 @@
   {
    "id": "bde0BsoCKXE",
    "title": "Esra Erol ile Var Mısın Yok Musun 53. Bölüm @atvturkiye",
-   "series": "Esra Erol ile Var Mısın Yok Musun",
+   "series": "Var Mısın Yok Musun",
    "episode": 53,
    "channel": "ATV",
    "channel_id": "ATV.tr",
@@ -2704,6 +2779,21 @@
    "embeddable": true
   },
   {
+   "id": "BPP6_Sjy5Ec",
+   "title": "3'te 3 245. Bölüm",
+   "series": "3'te 3",
+   "episode": 245,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3762,
+   "full": true,
+   "published": "2026-11-29T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/BPP6_Sjy5Ec/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=BPP6_Sjy5Ec",
+   "embeddable": true
+  },
+  {
    "id": "xq_2bvHPp-4",
    "title": "Asiye 5.Bölüm @asiye_tvseries",
    "series": "Asiye",
@@ -2762,6 +2852,21 @@
    "thumbnail": "https://i.ytimg.com/vi/SVg0JUHu9JE/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=SVg0JUHu9JE",
    "embeddable": true
+  },
+  {
+   "id": "uowz-xdnQQQ",
+   "title": "Memet Özer ile Mutfakta 505. Bölüm | Aslı Gümüşel, Selahattin Dönmez",
+   "series": "Memet Özer ile Mutfakta",
+   "episode": 505,
+   "channel": "NOW",
+   "channel_id": "NOW.tr",
+   "source": "Memet Özer ile Mutfakta",
+   "duration": 2709,
+   "full": true,
+   "published": "2026-11-28T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/uowz-xdnQQQ/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=uowz-xdnQQQ",
+   "embeddable": false
   },
   {
    "id": "XAAQmEIS-eo",
@@ -3066,7 +3171,7 @@
   {
    "id": "4D5FKaJYlQs",
    "title": "Esra Erol ile Var Mısın Yok Musun 50. Bölüm @atvturkiye",
-   "series": "Var Mısın Yok Musun",
+   "series": "Esra Erol ile Var Mısın Yok Musun",
    "episode": 50,
    "channel": "ATV",
    "channel_id": "ATV.tr",
@@ -3136,6 +3241,21 @@
    "published": "2026-11-24T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/B3DmfHZ3YQA/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=B3DmfHZ3YQA",
+   "embeddable": true
+  },
+  {
+   "id": "HvRoFPGQ9K8",
+   "title": "Arda ile Omuz Omuza 269. Bölüm - Yusuf Çim ve Nil Sude Albayrak",
+   "series": "Arda ile Omuz Omuza",
+   "episode": 269,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2642,
+   "full": true,
+   "published": "2026-11-24T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/HvRoFPGQ9K8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=HvRoFPGQ9K8",
    "embeddable": true
   },
   {
@@ -3211,81 +3331,6 @@
    "published": "2026-11-23T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/b9pOWflV5-k/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=b9pOWflV5-k",
-   "embeddable": true
-  },
-  {
-   "id": "xsFNqB4J6yE",
-   "title": "3'te 3 244. Bölüm @3te3tv",
-   "series": "3'te 3",
-   "episode": 244,
-   "channel": "TRT 1",
-   "channel_id": "TRT1.tr",
-   "source": "TRT 1",
-   "duration": 3764,
-   "full": true,
-   "published": "2026-11-22T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/xsFNqB4J6yE/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=xsFNqB4J6yE",
-   "embeddable": true
-  },
-  {
-   "id": "CpFrxpktbjk",
-   "title": "Asiye 4.Bölüm @asiye_tvseries",
-   "series": "Asiye",
-   "episode": 4,
-   "channel": "Kanal 7",
-   "channel_id": "Kanal7.tr",
-   "source": "ASİYE and 6 more",
-   "duration": 6326,
-   "full": true,
-   "published": "2026-11-22T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/CpFrxpktbjk/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=CpFrxpktbjk",
-   "embeddable": true
-  },
-  {
-   "id": "6n1VAvz-X3g",
-   "title": "Beni Affet 1468. Bölüm",
-   "series": "Beni Affet",
-   "episode": 1468,
-   "channel": "Star TV",
-   "channel_id": "StarTV.tr",
-   "source": "Beni Affet",
-   "duration": 2594,
-   "full": true,
-   "published": "2026-11-22T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/6n1VAvz-X3g/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=6n1VAvz-X3g",
-   "embeddable": false
-  },
-  {
-   "id": "YaizEDQUQM4",
-   "title": "Pazar Gezmesi 50. Bölüm - Gülten Dayıoğlu",
-   "series": "Pazar Gezmesi",
-   "episode": 50,
-   "channel": "Kanal D",
-   "channel_id": "KanalD.tr",
-   "source": "KanalD",
-   "duration": 2808,
-   "full": true,
-   "published": "2026-11-22T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/YaizEDQUQM4/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=YaizEDQUQM4",
-   "embeddable": true
-  },
-  {
-   "id": "ZdErOMLOzV0",
-   "title": "Kim Milyoner Olmak İster? 1260. Bölüm @atvturkiye",
-   "series": "Kim Milyoner Olmak İster?",
-   "episode": 1260,
-   "channel": "ATV",
-   "channel_id": "ATV.tr",
-   "source": "Kim Milyoner Olmak İster? and atv",
-   "duration": 8654,
-   "full": true,
-   "published": "2026-11-22T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/ZdErOMLOzV0/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=ZdErOMLOzV0",
    "embeddable": true
   }
  ],
