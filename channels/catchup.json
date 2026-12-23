@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-23T19:14:22+00:00",
+ "updated": "2026-12-23T19:24:30+00:00",
  "days": 30,
  "items": [
   {
@@ -106,21 +106,6 @@
    "published": "2026-12-23T15:15:04+00:00",
    "thumbnail": "https://i.ytimg.com/vi/gxYc0yBECk4/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=gxYc0yBECk4",
-   "embeddable": true
-  },
-  {
-   "id": "T13boS8cBT0",
-   "title": "Arda'nın Mutfağı 302. Bölüm| Papaz Yahnisi, Sebzeli Pilav, Merengli Limonlu Kek",
-   "series": "Arda'nın Mutfağı",
-   "episode": 302,
-   "channel": "Kanal D",
-   "channel_id": "KanalD.tr",
-   "source": "KanalD",
-   "duration": 2658,
-   "full": true,
-   "published": "2026-12-22T21:30:20+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/T13boS8cBT0/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=T13boS8cBT0",
    "embeddable": true
   },
   {
@@ -3778,13 +3763,13 @@
    "embeddable": true
   },
   {
-   "id": "g7C1pwXULiQ",
-   "title": "Ayşecik'le Ömercik",
-   "full_title": "Ayşecik'le Ömercik - HD Tek Parça",
-   "owner": "ARZU FİLM",
-   "duration": 6038,
-   "thumbnail": "https://i.ytimg.com/vi/g7C1pwXULiQ/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=g7C1pwXULiQ",
+   "id": "sttcB4_JKEo",
+   "title": "Kadın İşi Banka Soygunu",
+   "full_title": "Kadın İşi Banka Soygunu Tek Parça Full HD İzle (Yerli Film)",
+   "owner": "TAFF Pictures",
+   "duration": 6039,
+   "thumbnail": "https://i.ytimg.com/vi/sttcB4_JKEo/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=sttcB4_JKEo",
    "embeddable": true
   }
  ]
