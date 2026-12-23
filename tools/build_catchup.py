@@ -249,8 +249,87 @@ def episode_of(title):
     return series, int(m.group(2))
 
 
+FILM_SKIP = ("fragman", "trailer", "teaser", "kamera arkası", "sahne", "#shorts", "dizi", "bölüm", "bolum", "canlı", "live")
+
+
+def oembed_ok(url):
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(url, safe=""),
+            headers={"User-Agent": UA}), timeout=15).read()
+        return True
+    except urllib.error.HTTPError as e:
+        return e.code not in (401, 403, 404)
+    except Exception:  # noqa: BLE001
+        return True
+
+
+def collect_films(fcfg, report):
+    if not fcfg:
+        return []
+    prev = []
+    if os.path.exists(OUT):
+        try:
+            prev = json.load(open(OUT, encoding="utf-8")).get("films", [])
+        except Exception:  # noqa: BLE001
+            prev = []
+    min_sec = fcfg.get("min_minutes", 70) * 60
+    keys = [norm(k) for k in fcfg.get("owner_keywords", [])]
+    found = {f["id"]: f for f in prev}
+    owners_ok = {}
+    for q in fcfg.get("queries", []):
+        try:
+            results = search_long(q)
+            time.sleep(0.7)
+        except Exception as e:  # noqa: BLE001
+            report.append(f"  - ⚠ film araması hatası ({q}): {type(e).__name__}")
+            continue
+        for r in results:
+            no = norm(r["owner"])
+            low = r["title"].lower()
+            if not r["verified"] or r["duration"] < min_sec:
+                continue
+            if not any(k and k in no for k in keys):
+                continue  # yalnızca film şirketi / yapımcı kanalları
+            if any(w in low for w in FILM_SKIP):
+                continue
+            title = re.split(r"\s*[|│]\s*|\s+-\s+(?=tek parça|full|türk filmi)", r["title"], flags=re.I)[0].strip() or r["title"]
+            found.setdefault(r["id"], {
+                "id": r["id"], "title": title, "full_title": r["title"], "owner": r["owner"],
+                "duration": r["duration"],
+                "thumbnail": f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg",
+                "url": f"https://www.youtube.com/watch?v={r['id']}",
+            })
+            owners_ok[r["owner"]] = owners_ok.get(r["owner"], 0) + 1
+    films = list(found.values())
+    for f in films:
+        if "embeddable" not in f:
+            f["embeddable"] = oembed_ok(f["url"])
+    # Aynı şirketten en fazla 6 film; gömülebilenler önce
+    films.sort(key=lambda f: (not f.get("embeddable", True), -f["duration"]))
+    per, out = {}, []
+    for f in films:
+        if per.get(f["owner"], 0) >= 6:
+            continue
+        per[f["owner"]] = per.get(f["owner"], 0) + 1
+        out.append(f)
+        if len(out) >= fcfg.get("max_films", 20):
+            break
+    report.append(f"- 🎬 Ücretsiz filmler: {len(out)} film; kaynak kanallar: " + ", ".join(f"{k} ({v})" for k, v in owners_ok.items()))
+    report.extend(f"  - {f['title']} — {f['owner']} ({f['duration'] // 60} dk)" for f in out)
+    return out
+
+
 def main():
     cfg = json.load(open(SRC, encoding="utf-8"))
+    if os.environ.get("FILMS_ONLY"):
+        data = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"version": 2, "items": [], "platforms": []}
+        rep = []
+        data["films"] = collect_films(cfg.get("films") or {}, rep)
+        json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        open(REPORT, "a", encoding="utf-8").write("\n" + "\n".join(rep) + "\n")
+        print("\n".join(rep))
+        return
     days = cfg.get("days", 30)
     cutoff = NOW - timedelta(days=days)
     full_min = cfg.get("full_episode_minutes", 30) * 60
@@ -435,6 +514,9 @@ def main():
                 got += 1
         report.append(f"- 🔎 {ch['name']}: {len(series)} dizi/program arandı (sitesinden {len(from_site)}, aramayla keşfedilen {len(discovered)}), {got} tam bölüm bulundu; elenen: {why}; diziler: {', '.join(sorted(series))[:300]}")
 
+    # 3. aşama: ücretsiz tam filmler (resmî film şirketi kanalları)
+    films = collect_films(cfg.get("films") or {}, report)
+
     merged = {**old, **fresh}
     for k, v in list(merged.items()):
         if old.get(k) and not fresh.get(k):
@@ -485,7 +567,7 @@ def main():
         json.dump(store, open(DATES, "w", encoding="utf-8"), indent=0)
     except Exception:  # noqa: BLE001
         pass
-    json.dump({"version": 2, "updated": now, "days": days, "items": items, "platforms": platforms},
+    json.dump({"version": 2, "updated": now, "days": days, "items": items, "platforms": platforms, "films": films},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(REPORT, "w", encoding="utf-8").write("\n".join(header + report))
     print("\n".join(header[3:4]))

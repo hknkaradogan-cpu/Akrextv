@@ -98,5 +98,31 @@
       ],
       "archive": "https://www.tv8.com.tr"
     }
-  ]
+  ],
+  "films": {
+    "_comment": "Ücretsiz filmler: yalnızca hakları elinde olan resmî film şirketlerinin doğrulanmış (mavi tikli) YouTube kanallarındaki tek parça filmler.",
+    "min_minutes": 70,
+    "max_films": 20,
+    "queries": [
+      "yerli film tek parça full hd",
+      "türk filmi tek parça",
+      "yeşilçam filmi tek parça full",
+      "komedi filmi tek parça yerli",
+      "aile filmi tek parça türk",
+      "dram filmi tek parça yerli",
+      "aksiyon filmi tek parça türk"
+    ],
+    "owner_keywords": [
+      "film",
+      "films",
+      "pictures",
+      "yapım",
+      "yapim",
+      "sinema",
+      "movie",
+      "yeşilçam",
+      "yesilcam"
+    ],
+    "handles": []
+  }
 }
