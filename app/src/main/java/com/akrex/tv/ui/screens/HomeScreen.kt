@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Star
@@ -81,6 +82,7 @@ fun HomeScreen(
     onAllChannels: () -> Unit,
     onRecents: () -> Unit,
     onCatchup: () -> Unit,
+    onFilms: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val catalog by vm.catalog.collectAsStateWithLifecycle()
@@ -153,7 +155,9 @@ fun HomeScreen(
                 TileGrid(
                     Catalog.categories.map { c ->
                         @Composable { m: Modifier -> CategoryTile(c.key, c.name, countsByCategory[c.key], m) { onCategory(c.key) } }
-                    },
+                    } + listOf(@Composable { m: Modifier ->
+                        CategoryTile("movies", "Ücretsiz Filmler", catchup.films.size.takeIf { it > 0 }, m) { onFilms() }
+                    }),
                     categoryCols,
                 )
             }
@@ -166,6 +170,17 @@ fun HomeScreen(
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(popular, key = { it.id }) { ch ->
                         ChannelMiniCard(ch) { openChannel(context, ch, popular) }
+                    }
+                }
+            }
+
+            if (catchup.films.isNotEmpty()) {
+                item { SectionHeader(Icons.Filled.Movie, "Ücretsiz Filmler", onFilms, iconTint = AkrexColors.Gold) }
+                item {
+                    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(catchup.films, key = { "f_" + it.id }) { f ->
+                            com.akrex.tv.ui.screens.FilmMiniCard(f) { com.akrex.tv.ui.screens.openFilm(context, f, catchup.films) }
+                        }
                     }
                 }
             }

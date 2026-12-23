@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
@@ -103,6 +104,7 @@ object Routes {
     const val CATEGORIES = "categories"
     const val SEARCH = "search"
     const val CATCHUP = "catchup"
+    const val FILMS = "films"
     const val COUNTRY = "country/{code}"
     const val CATEGORY = "category/{key}"
     fun country(code: String) = "country/$code"
@@ -291,6 +293,7 @@ private fun AkrexNavHost(nav: NavHostController, vm: AppViewModel) {
                 onAllChannels = { navigateTab(nav, Routes.LIVE) },
                 onRecents = { navigateTab(nav, Routes.RECENTS) },
                 onCatchup = { nav.navigate(Routes.CATCHUP) { launchSingleTop = true } },
+                onFilms = { nav.navigate(Routes.FILMS) { launchSingleTop = true } },
             )
         }
         composable(Routes.LIVE) { ChannelListScreen(vm, ListMode.All) }
@@ -299,6 +302,7 @@ private fun AkrexNavHost(nav: NavHostController, vm: AppViewModel) {
         composable(Routes.SEARCH) { ChannelListScreen(vm, ListMode.Search) }
         composable(Routes.SETTINGS) { SettingsScreen(vm) }
         composable(Routes.CATCHUP) { com.akrex.tv.ui.screens.CatchupScreen(vm) }
+        composable(Routes.FILMS) { com.akrex.tv.ui.screens.FilmsScreen(vm) }
         composable(Routes.COUNTRIES) { CountriesScreen(vm) { nav.navigate(Routes.country(it)) } }
         composable(Routes.CATEGORIES) { CategoriesScreen(vm) { nav.navigate(Routes.category(it)) } }
         composable(Routes.COUNTRY, arguments = listOf(navArgument("code") { type = NavType.StringType })) {
@@ -326,6 +330,7 @@ private fun AkrexDrawer(currentRoute: String, onNavigate: (String) -> Unit, onRe
             Triple(Routes.CATEGORIES, "Kategoriler", Icons.Filled.Category),
             Triple(Routes.LIVE, "Tüm Canlı Kanallar", Icons.Filled.LiveTv),
             Triple(Routes.CATCHUP, "Tekrar İzle", Icons.Filled.History),
+            Triple(Routes.FILMS, "Ücretsiz Filmler", Icons.Filled.Movie),
             Triple(Routes.FAVORITES, "Favoriler", Icons.Filled.Favorite),
             Triple(Routes.RECENTS, "Son İzlenen", Icons.Filled.History),
             Triple(Routes.SEARCH, "Kanal Ara", Icons.Filled.Search),

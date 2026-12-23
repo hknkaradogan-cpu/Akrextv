@@ -213,7 +213,7 @@ class VideoPlayerActivity : ComponentActivity() {
         Column(Modifier.fillMaxSize().background(AkrexColors.BackgroundBrush).statusBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Geri", tint = Color.White) }
-                Text("Tekrar İzle", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
+                Text(intent.getStringExtra(EXTRA_HEADER) ?: "Tekrar İzle", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
                 IconButton(onClick = toggle) { Icon(Icons.Filled.Fullscreen, "Tam ekran", tint = Color.White) }
             }
             VideoBox(current, Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black))
@@ -224,7 +224,7 @@ class VideoPlayerActivity : ComponentActivity() {
                 }
             }
             if (episodes.size > 1) {
-                Text("Diğer bölümler", color = AkrexColors.TextSecondary, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
+                Text(if (intent.getStringExtra(EXTRA_HEADER) == "Ücretsiz Filmler") "Diğer filmler" else "Diğer bölümler", color = AkrexColors.TextSecondary, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
                 LazyColumn(
                     contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -340,14 +340,16 @@ class VideoPlayerActivity : ComponentActivity() {
         private const val EXTRA_SUBS = "subs"
         private const val EXTRA_INDEX = "index"
         private const val EXTRA_EMBED = "embed"
+        private const val EXTRA_HEADER = "header"
 
-        fun start(context: Context, episodes: List<Episode>, index: Int) {
+        fun start(context: Context, episodes: List<Episode>, index: Int, header: String = "Tekrar İzle") {
             context.startActivity(
                 Intent(context, VideoPlayerActivity::class.java)
                     .putStringArrayListExtra(EXTRA_IDS, ArrayList(episodes.map { it.id }))
                     .putStringArrayListExtra(EXTRA_TITLES, ArrayList(episodes.map { it.title }))
                     .putStringArrayListExtra(EXTRA_SUBS, ArrayList(episodes.map { it.subtitle }))
                     .putExtra(EXTRA_INDEX, index)
+                    .putExtra(EXTRA_HEADER, header)
                     .putExtra(EXTRA_EMBED, episodes.map { it.embed }.toBooleanArray())
             )
         }

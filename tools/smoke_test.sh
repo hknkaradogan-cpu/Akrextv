@@ -51,6 +51,10 @@ adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
 # Menü
 adb shell input tap $((W*7/100)) $((H*6/100)); sleep 2
 adb exec-out screencap -p > shots/07_menu.png
+tapText "Ücretsiz Filmler"; sleep 5
+adb exec-out screencap -p > shots/11_filmler.png
+adb shell input keyevent 4; sleep 2
+adb shell input tap $((W*7/100)) $((H*6/100)); sleep 2
 tapText "Tekrar İzle"; sleep 6
 adb exec-out screencap -p > shots/08_tekrar_izle.png
 adb shell input swipe 540 1600 540 700 400; sleep 3

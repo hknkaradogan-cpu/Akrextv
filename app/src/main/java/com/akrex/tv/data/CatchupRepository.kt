@@ -32,12 +32,23 @@ data class CatchupItem(
     val embeddable: Boolean = true,
 )
 
+/** Hak sahibi film şirketinin resmî kanalında ücretsiz yayınlanan tam film. */
+data class FilmItem(
+    val id: String,
+    val title: String,
+    val owner: String,
+    val durationSec: Int,
+    val thumbnail: String,
+    val embeddable: Boolean,
+)
+
 data class CatchupArchive(val name: String, val channelId: String, val url: String)
 
 data class CatchupState(
     val items: List<CatchupItem> = emptyList(),
     val archives: List<CatchupArchive> = emptyList(),
     val days: Int = 30,
+    val films: List<FilmItem> = emptyList(),
     val updated: String? = null,
     val loading: Boolean = true,
     val error: String? = null,
@@ -91,7 +102,18 @@ class CatchupRepository(private val context: Context) {
                 arr.optJSONObject(i)?.let { CatchupArchive(it.optString("name"), it.optString("channel_id"), it.optString("url")) }
             }
         }.orEmpty()
-        return CatchupState(items, archives, root.optInt("days", 30), root.optString("updated").ifBlank { null })
+        val films = root.optJSONArray("films")?.let { arr ->
+            (0 until arr.length()).mapNotNull { i ->
+                val o = arr.optJSONObject(i) ?: return@mapNotNull null
+                val id = o.optString("id").ifBlank { return@mapNotNull null }
+                FilmItem(
+                    id, o.optString("title"), o.optString("owner"), o.optInt("duration", 0),
+                    o.optString("thumbnail").ifBlank { "https://i.ytimg.com/vi/$id/hqdefault.jpg" },
+                    o.optBoolean("embeddable", true),
+                )
+            }
+        }.orEmpty()
+        return CatchupState(items, archives, root.optInt("days", 30), films, root.optString("updated").ifBlank { null })
     }
 
     private fun download(url: String): String {
