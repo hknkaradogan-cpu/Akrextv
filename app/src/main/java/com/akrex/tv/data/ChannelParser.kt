@@ -67,7 +67,8 @@ object ChannelParser {
                 }.orEmpty(),
             )
         }
-        return Parsed(list.distinctBy { it.id }, root.str("updated"))
+        // Ücretli kanallar gösterilmez (yalnızca ücretsiz yayınlar)
+        return Parsed(list.filter { !it.paid }.distinctBy { it.id }, root.str("updated"))
     }
 
     private val attrRegex = Regex("""([a-zA-Z0-9\-]+)="([^"]*)"""")
