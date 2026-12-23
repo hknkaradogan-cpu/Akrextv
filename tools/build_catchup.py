@@ -319,6 +319,7 @@ def collect_films(fcfg, report):
         t = re.split(r"\s*[|│]\s*|\s+I\s+", f.get("full_title") or f["title"])[0]
         t = re.sub(r"\s*\((19|20)\d\d\)?\s*$", "", t)
         t = re.sub(r"(?i)\s*-?\s*(hd\s*)?tek par[cç]a.*$|\s*-?\s*full (hd|movie|film).*$", "", t).strip(" -")
+        t = re.sub(r"\s*\(\s*(19|20)\d\d[^)]*$", "", t).strip(" -")
         f["title"] = t or f["title"]
         if per.get(f["owner"], 0) >= 6:
             continue
