@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-23T19:24:30+00:00",
+ "updated": "2026-12-24T01:50:59+00:00",
  "days": 30,
  "items": [
   {
@@ -77,6 +77,21 @@
    "thumbnail": "https://i.ytimg.com/vi/WqD_smZyTj0/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=WqD_smZyTj0",
    "embeddable": false
+  },
+  {
+   "id": "tEtymCp86Z0",
+   "title": "Sevdan Bir Ateş 16. Bölüm @showtv",
+   "series": "Sevdan Bir Ateş",
+   "episode": 16,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Sevdan Bir Ateş and Show TV",
+   "duration": 8836,
+   "full": true,
+   "published": "2026-12-23T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/tEtymCp86Z0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=tEtymCp86Z0",
+   "embeddable": true
   },
   {
    "id": "UvHCSnpwHeQ",
@@ -274,6 +289,21 @@
    "embeddable": true
   },
   {
+   "id": "T13boS8cBT0",
+   "title": "Arda'nın Mutfağı 302. Bölüm| Papaz Yahnisi, Sebzeli Pilav, Merengli Limonlu Kek",
+   "series": "Arda'nın Mutfağı",
+   "episode": 302,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2658,
+   "full": true,
+   "published": "2026-12-22T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/T13boS8cBT0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=T13boS8cBT0",
+   "embeddable": true
+  },
+  {
    "id": "G6v9oEGo-V8",
    "title": "Ali İhsan Varol ile Kumbara 64. Bölüm",
    "series": "Ali İhsan Varol ile Kumbara",
@@ -436,6 +466,21 @@
    "published": "2026-12-21T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/3_3QxGjs3YU/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=3_3QxGjs3YU",
+   "embeddable": true
+  },
+  {
+   "id": "9Farz4CDjr8",
+   "title": "Üvey Anne 1. Bölüm 4K",
+   "series": "Anne",
+   "episode": 1,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Üvey Anne",
+   "duration": 8641,
+   "full": true,
+   "published": "2026-12-21T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/9Farz4CDjr8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=9Farz4CDjr8",
    "embeddable": true
   },
   {
@@ -844,6 +889,21 @@
    "embeddable": false
   },
   {
+   "id": "VAdqg4bXzBU",
+   "title": "Gelin Evi 1829. Bölüm | 18 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1829,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi",
+   "duration": 6907,
+   "full": true,
+   "published": "2026-12-18T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/VAdqg4bXzBU/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=VAdqg4bXzBU",
+   "embeddable": true
+  },
+  {
    "id": "3f_WvddCzjE",
    "title": "Çağla ile Yeni Bir Gün 1728. Bölüm",
    "series": "Çağla ile Yeni Bir Gün",
@@ -1036,6 +1096,21 @@
    "published": "2026-12-17T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/V9lIl_c-sRU/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=V9lIl_c-sRU",
+   "embeddable": true
+  },
+  {
+   "id": "czCqtFI5lQw",
+   "title": "Gelin Evi 1828. Bölüm | 17 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1828,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi",
+   "duration": 6652,
+   "full": true,
+   "published": "2026-12-17T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/czCqtFI5lQw/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=czCqtFI5lQw",
    "embeddable": true
   },
   {
@@ -1381,6 +1456,21 @@
    "published": "2026-12-15T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/mwIuXG_yjjE/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=mwIuXG_yjjE",
+   "embeddable": true
+  },
+  {
+   "id": "A0uwNlrCDnQ",
+   "title": "Temizlik Benim İşim 27. Bölüm | 15.12.2026 @tv8TemizlikBenimİsim",
+   "series": "Temizlik Benim İşim",
+   "episode": 27,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "TemizlikBenimİsim and TV8",
+   "duration": 6787,
+   "full": true,
+   "published": "2026-12-15T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/A0uwNlrCDnQ/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=A0uwNlrCDnQ",
    "embeddable": true
   },
   {
@@ -1939,6 +2029,21 @@
    "embeddable": false
   },
   {
+   "id": "OATZmE8admg",
+   "title": "Gelin Evi 1823. Bölüm | 10 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1823,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6426,
+   "full": true,
+   "published": "2026-12-10T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/OATZmE8admg/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=OATZmE8admg",
+   "embeddable": true
+  },
+  {
    "id": "DT866phCkV8",
    "title": "Kaderimin Oyunu 11. Bölüm (Yenilenmiş Görüntü)",
    "series": "Kaderimin Oyunu",
@@ -2056,6 +2161,21 @@
    "published": "2026-12-09T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/Ke4YJYgaUn0/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=Ke4YJYgaUn0",
+   "embeddable": true
+  },
+  {
+   "id": "qK15OcFUaCc",
+   "title": "Gelin Evi 1822. Bölüm | 9 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1822,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6492,
+   "full": true,
+   "published": "2026-12-09T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/qK15OcFUaCc/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=qK15OcFUaCc",
    "embeddable": true
   },
   {
@@ -2192,6 +2312,21 @@
    "thumbnail": "https://i.ytimg.com/vi/OEPWz0ZZmB4/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=OEPWz0ZZmB4",
    "embeddable": false
+  },
+  {
+   "id": "ukVd5AsKTFM",
+   "title": "Gelin Evi 1821. Bölüm | 8 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1821,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6605,
+   "full": true,
+   "published": "2026-12-08T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/ukVd5AsKTFM/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=ukVd5AsKTFM",
+   "embeddable": true
   },
   {
    "id": "HWabK42QbY0",
@@ -2674,6 +2809,21 @@
    "embeddable": false
   },
   {
+   "id": "B44Xqzj_Kqo",
+   "title": "Temizlik Benim İşim 18. Bölüm | 02.12.2026 @tv8TemizlikBenimİsim",
+   "series": "Temizlik Benim İşim",
+   "episode": 18,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "TemizlikBenimİsim and TV8",
+   "duration": 7280,
+   "full": true,
+   "published": "2026-12-02T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/B44Xqzj_Kqo/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=B44Xqzj_Kqo",
+   "embeddable": true
+  },
+  {
    "id": "Mj7iKnHjadk",
    "title": "Mehmed: Fetihler Sultanı 93. Bölüm @trt1",
    "series": "Fetihler Sultanı",
@@ -3032,6 +3182,21 @@
    "thumbnail": "https://i.ytimg.com/vi/uowz-xdnQQQ/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=uowz-xdnQQQ",
    "embeddable": false
+  },
+  {
+   "id": "fpF_ZsGjXV8",
+   "title": "Lezzetli Tavsiye 123. Bölüm (Osmaniye)",
+   "series": "Lezzetli Tavsiye",
+   "episode": 123,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3149,
+   "full": true,
+   "published": "2026-11-28T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/fpF_ZsGjXV8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=fpF_ZsGjXV8",
+   "embeddable": true
   },
   {
    "id": "XAAQmEIS-eo",
@@ -3454,79 +3619,19 @@
    "embeddable": true
   },
   {
-   "id": "6K44nKMPXsw",
-   "title": "Ah Nerede 1. Bölüm (HD)",
-   "series": "Ah Nerede",
-   "episode": 1,
+   "id": "WZEdxCJDijY",
+   "title": "Anne Yarısı 9. Bölüm",
+   "series": "Anne",
+   "episode": 9,
    "channel": "Star TV",
    "channel_id": "StarTV.tr",
-   "source": "Ah Nerede",
-   "duration": 12607,
+   "source": "Anne Yarısı",
+   "duration": 9757,
    "full": true,
-   "published": "2026-11-23T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/6K44nKMPXsw/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=6K44nKMPXsw",
+   "published": "2026-11-24T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/WZEdxCJDijY/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=WZEdxCJDijY",
    "embeddable": false
-  },
-  {
-   "id": "VX-ouUFkz5M",
-   "title": "Uzak Şehir 74. Bölüm",
-   "series": "Uzak Şehir",
-   "episode": 74,
-   "channel": "Kanal D",
-   "channel_id": "KanalD.tr",
-   "source": "Uzak Şehir",
-   "duration": 8270,
-   "full": true,
-   "published": "2026-11-23T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/VX-ouUFkz5M/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=VX-ouUFkz5M",
-   "embeddable": false
-  },
-  {
-   "id": "WT9DXLt3Ml0",
-   "title": "Rafıklar 9. Bölüm (4K)  | 21 Kasım Cumartesi",
-   "series": "Rafıklar",
-   "episode": 9,
-   "channel": "Kanal 7",
-   "channel_id": "Kanal7.tr",
-   "source": "Kanal 7",
-   "duration": 3847,
-   "full": true,
-   "published": "2026-11-23T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/WT9DXLt3Ml0/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=WT9DXLt3Ml0",
-   "embeddable": true
-  },
-  {
-   "id": "jRNxUdlBvjA",
-   "title": "Çağla ile Yeni Bir Gün 1709. Bölüm",
-   "series": "Çağla ile Yeni Bir Gün",
-   "episode": 1709,
-   "channel": "NOW",
-   "channel_id": "NOW.tr",
-   "source": "Çağla ile Yeni Bir Gün",
-   "duration": 4506,
-   "full": true,
-   "published": "2026-11-23T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/jRNxUdlBvjA/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=jRNxUdlBvjA",
-   "embeddable": false
-  },
-  {
-   "id": "b9pOWflV5-k",
-   "title": "Zuhal Topal'la Yemekteyiz 1136. Bölüm | 23.11.2026 @Yemekteyiz ​",
-   "series": "Zuhal Topal'la Yemekteyiz",
-   "episode": 1136,
-   "channel": "TV8",
-   "channel_id": "TV8.tr",
-   "source": "Zuhal Topal'la Yemekteyiz and TV8",
-   "duration": 7405,
-   "full": true,
-   "published": "2026-11-23T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/b9pOWflV5-k/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=b9pOWflV5-k",
-   "embeddable": true
   }
  ],
  "platforms": [
@@ -3620,6 +3725,16 @@
    "duration": 7183,
    "thumbnail": "https://i.ytimg.com/vi/0iyoCGxjXfs/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=0iyoCGxjXfs",
+   "embeddable": true
+  },
+  {
+   "id": "tIjbRzAMShU",
+   "title": "Sürgün",
+   "full_title": "Sürgün | Saadet Aksoy, Tolgahan Sayışman, Mahir Günşiray, Ruhsar Öcal | Full HD",
+   "owner": "Erler Film Türker İnanoğlu",
+   "duration": 7166,
+   "thumbnail": "https://i.ytimg.com/vi/tIjbRzAMShU/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=tIjbRzAMShU",
    "embeddable": true
   },
   {
@@ -3760,16 +3875,6 @@
    "duration": 6166,
    "thumbnail": "https://i.ytimg.com/vi/n7eNfEmycSI/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=n7eNfEmycSI",
-   "embeddable": true
-  },
-  {
-   "id": "sttcB4_JKEo",
-   "title": "Kadın İşi Banka Soygunu",
-   "full_title": "Kadın İşi Banka Soygunu Tek Parça Full HD İzle (Yerli Film)",
-   "owner": "TAFF Pictures",
-   "duration": 6039,
-   "thumbnail": "https://i.ytimg.com/vi/sttcB4_JKEo/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=sttcB4_JKEo",
    "embeddable": true
   }
  ]

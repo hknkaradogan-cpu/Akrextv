@@ -1,43 +1,51 @@
 # Tekrar İzle raporu
 
-Son çalışma: 2026-12-23T19:24:30+00:00
-**232 tam bölüm**, 51 dizi/program, 8 resmî arşiv sayfası, son 30 gün
+Son çalışma: 2026-12-24T01:50:59+00:00
+**242 tam bölüm**, 50 dizi/program, 8 resmî arşiv sayfası, son 30 gün
 
 - ✅ TRT 1: resmî arşiv sayfası açılıyor (https://www.tabii.com)
-  - ❌ @TurkiyeLingo: HTTPError
-- 📺 TRT 1 YouTube: @trt1 (TRT 1): 5 video; @TeskilatTRT (Teşkilat): 11 video; @güneşligünlertrt (Güneşli Günler): 4 video; @mehmedfetihlersultani (Mehmed: Fetihler Sultanı): 13 video; @GonulDagiTRT (Gönül Dağı): 5 video; @evlilikgüzeldirtrt (Evlilik Güzeldir): 10 video; @tasacakbudeniztrt (Taşacak Bu Deniz): 7 video; @kodadikirlangic (Kod Adı Kırlangıç): 11 video
+  - ⚠ @trt1: RSS okunamadı (HTTPError)
+  - ⚠ @TeskilatTRT: RSS okunamadı (HTTPError)
+  - ⚠ @evlilikgüzeldirtrt: RSS okunamadı (HTTPError)
+- 📺 TRT 1 YouTube: @trt1 (TRT 1): 0 video; @güneşligünlertrt (Güneşli Günler): 4 video; @mehmedfetihlersultani (Mehmed: Fetihler Sultanı): 13 video; @GonulDagiTRT (Gönül Dağı): 5 video; @TeskilatTRT (Teşkilat): 0 video; @evlilikgüzeldirtrt (Evlilik Güzeldir): 0 video; @tasacakbudeniztrt (Taşacak Bu Deniz): 7 video; @kodadikirlangic (Kod Adı Kırlangıç): 11 video
 - ✅ Star TV: resmî arşiv sayfası açılıyor (https://www.startv.com.tr/dizi)
 - 📺 Star TV YouTube: @startv (Star TV): 0 video
 - ✅ Show TV: resmî arşiv sayfası açılıyor (https://www.showtv.com.tr/diziler)
-- 📺 Show TV YouTube: @showtv (Show TV): 11 video
+- 📺 Show TV YouTube: @showtv (Show TV): 12 video
 - ✅ Kanal D: resmî arşiv sayfası açılıyor (https://www.kanald.com.tr/diziler)
-- 📺 Kanal D YouTube: @kanald (KanalD): 3 video
+- 📺 Kanal D YouTube: @kanald (KanalD): 1 video
 - ✅ Kanal 7: resmî arşiv sayfası açılıyor (https://www.izle7.com)
-- 📺 Kanal 7 YouTube: @kanal7 (Kanal 7): 4 video; @bilmezlerkikalbimdesinkanal7 (Bilmezler ki Kalbimdesin Hint Dizisi - Imlie): 10 video; @AsiyeDizisi (Asiye Dizisi): 15 video; @GelinDizisi (Gelin Dizisi): 13 video; @KalbimSanaEmanetKanal7 (Kalbim Sana Emanet - Aku Mencintaimu Karena Allah): 8 video
+  - ⚠ @kanal7: RSS okunamadı (HTTPError)
+  - ❌ @bilmezlerkikalbimd...: HTTPError
+  - ⚠ @AsiyeDizisi: RSS okunamadı (HTTPError)
+- 📺 Kanal 7 YouTube: @kanal7 (Kanal 7): 0 video; @GelinDizisi (Gelin Dizisi): 13 video; @AsiyeDizisi (Asiye Dizisi): 0 video; @bilmezlerkikalbimdesinkanal7 (Bilmezler ki Kalbimdesin Hint Dizisi - Imlie): 10 video; @KalbimSanaEmanetKanal7 (Kalbim Sana Emanet - Aku Mencintaimu Karena Allah): 8 video
 - ✅ ATV: resmî arşiv sayfası açılıyor (https://www.atv.com.tr/diziler)
   - ⛔ @atv (hkatv): doğrulanmış hesap değil, atlandı
   - ❌ @atvcomtr: HTTPError
   - ❌ @atvdiziler: HTTPError
 - 📺 ATV YouTube: @atvturkiye (atv): 0 video; @VarMısınYokMusunatv (Var Mısın Yok Musun): 4 video; @EsraErolatv (Esra Erol&#39;da): 0 video; @GüneşinDoğduğuYeratv (Güneşin Doğduğu Yer): 2 video; @AltıÜstüİstanbul (Altı Üstü İstanbul): 0 video
 - ✅ NOW: resmî arşiv sayfası açılıyor (https://www.nowtv.com.tr/diziler)
+  - ⚠ @AliİhsanVarolileKumbaraTV: RSS okunamadı (HTTPError)
+  - ⚠ @CaglaileYeniBirGun: RSS okunamadı (HTTPError)
   - ⛔ @EUinTurkiye (EU in Turkiye): doğrulanmış hesap değil, atlandı
-- 📺 NOW YouTube: @nowtvturkiye (NOW): 5 video; @AliİhsanVarolileKumbaraTV (Ali İhsan Varol ile Kumbara): 10 video; @CaglaileYeniBirGun (Çağla ile Yeni Bir Gün): 12 video; @MemetÖzerileMutfakta (Memet Özer ile Mutfakta): 11 video
+- 📺 NOW YouTube: @nowtvturkiye (NOW): 5 video; @AliİhsanVarolileKumbaraTV (Ali İhsan Varol ile Kumbara): 0 video; @CaglaileYeniBirGun (Çağla ile Yeni Bir Gün): 0 video; @MemetÖzerileMutfakta (Memet Özer ile Mutfakta): 11 video
 - ✅ TV8: resmî arşiv sayfası açılıyor (https://www.tv8.com.tr)
 - 📺 TV8 YouTube: @tv8 (TV8): 0 video
-- 🔎 TRT 1: 13 dizi/program arandı (sitesinden 0, aramayla keşfedilen 12), 26 tam bölüm bulundu; elenen: {'30 günden eski': 151, 'hesap eşleşmedi': 37, 'bölüm no yok': 12, 'kısa': 13, 'başlık eşleşmedi': 13, 'mavi tik yok': 8}; diziler: 3'te 3, Evlilik Güzeldir, Fetihler Sultanı, Gönül Dağı, Güneşli Günler, Hayallerinin Peşinde, Kod Adı Kırlangıç, Kumpas, Lezzetli Tavsiye, Mahrem, Taşacak Bu Deniz, Teşkilat, İncir Ağacı
-- 🔎 Star TV: 62 dizi/program arandı (sitesinden 60, aramayla keşfedilen 2), 20 tam bölüm bulundu; elenen: {'kısa': 133, 'mavi tik yok': 226, 'hesap eşleşmedi': 325, '30 günden eski': 384, 'bölüm no yok': 94, 'başlık eşleşmedi': 18}; diziler: Acayip Hikayeler, Ada Masalı, Adını Sen Koy, Ah Nerede, Aile Reisi, Akrep, Anne, Anneler ile Kızları, Annemizi Saklarken, Aramızda Kalsın, Ateşböceği, Ateşe Yürümek, Ay Tutulması, Ağır Roman Yeni Dünya, Aşkın Bedeli, Baba Ocağı, Babalar ve Evlatlar, Babil, Başkalarının Hayatı, Behzat Ç., Ben de Özle
-- 🔎 Show TV: 12 dizi/program arandı (sitesinden 0, aramayla keşfedilen 12), 23 tam bölüm bulundu; elenen: {'hesap eşleşmedi': 42, '30 günden eski': 107, 'kısa': 15, 'mavi tik yok': 34, 'bölüm no yok': 10, 'başlık eşleşmedi': 9}; diziler: Acı Aşk, Beyaz Yalan, Ezra, Gelin Evi, Kızılcık Şerbeti, Menekşe, Ne Münasebet, Roman Havası, Sevdaluk, Sevdan Bir Ateş, Yaz Bir Şarkı, Yılanların Öcü
-- 🔎 Kanal D: 7 dizi/program arandı (sitesinden 0, aramayla keşfedilen 6), 11 tam bölüm bulundu; elenen: {'30 günden eski': 64, 'kısa': 9, 'hesap eşleşmedi': 24, 'mavi tik yok': 30, 'başlık eşleşmedi': 2}; diziler: Arda ile Omuz Omuza, Arda'nın Mutfağı, Haysiyet, Karakuyu, Kayıp, Pazar Gezmesi, Susuz Yaz
-- 🔎 Kanal 7: 8 dizi/program arandı (sitesinden 0, aramayla keşfedilen 4), 14 tam bölüm bulundu; elenen: {'30 günden eski': 61, 'bölüm no yok': 9, 'başlık eşleşmedi': 10, 'hesap eşleşmedi': 21, 'mavi tik yok': 37, 'kısa': 8}; diziler: 4. Sezon, Asiye, Bilmezler Ki Kalbimdesin, En İyi Ben Pişiririm, Gelin, Hz. Yusuf, Kalbim Sana Emanet, Rafıklar
-- 🔎 ATV: 16 dizi/program arandı (sitesinden 0, aramayla keşfedilen 15), 17 tam bölüm bulundu; elenen: {'30 günden eski': 183, 'mavi tik yok': 26, 'hesap eşleşmedi': 50, 'bölüm no yok': 31, 'kısa': 10, 'başlık eşleşmedi': 3}; diziler: A.B.İ., Altı Üstü İstanbul, Aşk Zamanı, Aşk ve Mavi, Aşk ve Taht, Eve Dönüş, Gençliğim Eyvah, Günebakan, Güneşin Doğduğu Yer, Kara Ekmek, Kehribar, Kim Milyoner Olmak İster?, Reis, Senden Başka, Sıla, Var Mısın Yok Musun
-- 🔎 NOW: 15 dizi/program arandı (sitesinden 0, aramayla keşfedilen 12), 21 tam bölüm bulundu; elenen: {'mavi tik yok': 91, '30 günden eski': 180, 'hesap eşleşmedi': 6, 'bölüm no yok': 2}; diziler: Ali İhsan Varol ile Kumbara, Aşk Yeniden, Babam Sınıfta Kaldı, Fatih Savaş ile Sabah Sohbetleri, Kaybolan Çiçekler, Kiraz Mevsimi, Köklerin Çağrısı, Kıskanmak, Memet Özer ile Mutfakta, Not Defteri, Sakıncalı, Senden Daha Güzel, Yaz Şarkısı, Çağla ile Yeni Bir Gün, İnadına Aşk
-- 🔎 TV8: 4 dizi/program arandı (sitesinden 0, aramayla keşfedilen 4), 18 tam bölüm bulundu; elenen: {'30 günden eski': 18, 'bölüm no yok': 2, 'mavi tik yok': 28, 'kısa': 2}; diziler: Gençlik Rüzgarı, Temizlik Benim İşim, Zuhal Topal'la Yemekteyiz, Şaşkın Bakkal
-- 🎬 Ücretsiz filmler: 20 film; kaynak kanallar: TAFF Pictures (36), Avşar Film (26), AT Yapım (4), ARZU FİLM (21), Boyut Film (13), Erler Film Türker İnanoğlu (22), Gülşah Film (1), 25 Film (10), Enis Özkan Film (1), Özen Film (1), Medyapım (5)
+- 🔎 TRT 1: 13 dizi/program arandı (sitesinden 0, aramayla keşfedilen 12), 25 tam bölüm bulundu; elenen: {'30 günden eski': 151, 'hesap eşleşmedi': 36, 'bölüm no yok': 14, 'mavi tik yok': 8, 'başlık eşleşmedi': 15, 'kısa': 11}; diziler: 3'te 3, Evlilik Güzeldir, Fetihler Sultanı, Gönül Dağı, Güneşli Günler, Hayallerinin Peşinde, Kod Adı Kırlangıç, Kumpas, Lezzetli Tavsiye, Mahrem, Taşacak Bu Deniz, Teşkilat, İncir Ağacı
+- 🔎 Star TV: 62 dizi/program arandı (sitesinden 60, aramayla keşfedilen 2), 23 tam bölüm bulundu; elenen: {'kısa': 235, 'mavi tik yok': 223, 'hesap eşleşmedi': 424, 'bölüm no yok': 97, '30 günden eski': 424, 'başlık eşleşmedi': 30}; diziler: Acayip Hikayeler, Ada Masalı, Adını Sen Koy, Ah Nerede, Aile Reisi, Akrep, Anne, Anneler ile Kızları, Annemizi Saklarken, Aramızda Kalsın, Ateşböceği, Ateşe Yürümek, Ay Tutulması, Ağır Roman Yeni Dünya, Aşkın Bedeli, Baba Ocağı, Babalar ve Evlatlar, Babil, Başkalarının Hayatı, Behzat Ç., Ben de Özle
+- 🔎 Show TV: 10 dizi/program arandı (sitesinden 0, aramayla keşfedilen 10), 30 tam bölüm bulundu; elenen: {'30 günden eski': 79, 'hesap eşleşmedi': 36, 'kısa': 18, 'mavi tik yok': 24, 'başlık eşleşmedi': 4, 'bölüm no yok': 9}; diziler: Acı Aşk, Beyaz Yalan, Ezra, Gelin Evi, Kızılcık Şerbeti, Menekşe, Roman Havası, Sevdaluk, Sevdan Bir Ateş, Yılanların Öcü
+- 🔎 Kanal D: 5 dizi/program arandı (sitesinden 0, aramayla keşfedilen 4), 7 tam bölüm bulundu; elenen: {'kısa': 11, '30 günden eski': 46, 'mavi tik yok': 20, 'hesap eşleşmedi': 14, 'başlık eşleşmedi': 2}; diziler: Arda'nın Mutfağı, Haysiyet, Karakuyu, Kayıp, Pazar Gezmesi
+- 🔎 Kanal 7: 8 dizi/program arandı (sitesinden 0, aramayla keşfedilen 5), 9 tam bölüm bulundu; elenen: {'30 günden eski': 67, 'bölüm no yok': 13, 'hesap eşleşmedi': 20, 'başlık eşleşmedi': 8, 'mavi tik yok': 36, 'kısa': 7}; diziler: 4. Sezon, Bilmezler Ki Kalbimdesin, En iyi Ben Pişiririm, En İyi Ben Pişiririm, Gelin, Hz. Yusuf, Kalbim Sana Emanet, Rafıklar
+- 🔎 ATV: 14 dizi/program arandı (sitesinden 0, aramayla keşfedilen 13), 16 tam bölüm bulundu; elenen: {'30 günden eski': 169, 'hesap eşleşmedi': 31, 'mavi tik yok': 27, 'bölüm no yok': 26, 'kısa': 10, 'başlık eşleşmedi': 1}; diziler: A.B.İ., Altı Üstü İstanbul, Aşk Zamanı, Aşk ve Mavi, Aşk ve Taht, Eve Dönüş, Gençliğim Eyvah, Güneşin Doğduğu Yer, Huzur Sokağı, Kara Ekmek, Kehribar, Kim Milyoner Olmak İster?, Sıla, Var Mısın Yok Musun
+- 🔎 NOW: 3 dizi/program arandı (sitesinden 0, aramayla keşfedilen 0), 16 tam bölüm bulundu; elenen: {'mavi tik yok': 20, '30 günden eski': 23, 'bölüm no yok': 1}; diziler: Ali İhsan Varol ile Kumbara, Memet Özer ile Mutfakta, Çağla ile Yeni Bir Gün
+- 🔎 TV8: 4 dizi/program arandı (sitesinden 0, aramayla keşfedilen 4), 19 tam bölüm bulundu; elenen: {'30 günden eski': 17, 'bölüm no yok': 2, 'mavi tik yok': 28, 'kısa': 2}; diziler: Gençlik Rüzgarı, Temizlik Benim İşim, Zuhal Topal'la Yemekteyiz, Şaşkın Bakkal
+- 🎬 Ücretsiz filmler: 20 film; kaynak kanallar: TAFF Pictures (33), Boyut Film (16), Avşar Film (28), ARZU FİLM (22), AT Yapım (7), Erler Film Türker İnanoğlu (22), Gülşah Film (1), 25 Film (9), Medyapım (5)
   - The Miracle (Mucize) — Boyut Film (130 dk)
   - Miracle 2: Love — Boyut Film (123 dk)
   - Sonsuz — Avşar Film (121 dk)
   - Bir Çağan Irmak Filmi: Bizi Hatırla — Avşar Film (119 dk)
   - The Visitor — AT Yapım (119 dk)
+  - Sürgün — Erler Film Türker İnanoğlu (119 dk)
   - Beyaz Melek — Boyut Film (117 dk)
   - I Saw the Sun (Güneşi Gördüm) — Boyut Film (116 dk)
   - Babam ve Oğlum — Avşar Film (112 dk)
@@ -52,5 +60,4 @@ Son çalışma: 2026-12-23T19:24:30+00:00
   - Çocuklar Sana Emanet — Avşar Film (104 dk)
   - Ölümlü Dünya — TAFF Pictures (103 dk)
   - Tamirci Parçası — Erler Film Türker İnanoğlu (102 dk)
-  - Kadın İşi Banka Soygunu — TAFF Pictures (100 dk)
-- ℹ️ Gömülü oynatıcısı kapalı 72 bölüm uygulama içinde mobil oynatıcıyla açılır
+- ℹ️ Gömülü oynatıcısı kapalı 71 bölüm uygulama içinde mobil oynatıcıyla açılır
