@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-26T17:49:44+00:00",
+ "updated": "2026-12-26T22:22:44+00:00",
  "days": 30,
  "items": [
   {
@@ -31,6 +31,66 @@
    "published": "2026-12-26T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/XWdfGD1nSoY/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=XWdfGD1nSoY",
+   "embeddable": false
+  },
+  {
+   "id": "OvCBxUT6dz4",
+   "title": "Gönül Dağı 237. Bölüm @trt1",
+   "series": "Gönül Dağı",
+   "episode": 237,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "Gönül Dağı",
+   "duration": 8969,
+   "full": true,
+   "published": "2026-12-26T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/OvCBxUT6dz4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=OvCBxUT6dz4",
+   "embeddable": true
+  },
+  {
+   "id": "Clu6CU_IM8M",
+   "title": "Kim Milyoner Olmak İster? 1269. Bölüm @atvturkiye",
+   "series": "Kim Milyoner Olmak İster?",
+   "episode": 1269,
+   "channel": "ATV",
+   "channel_id": "ATV.tr",
+   "source": "Kim Milyoner Olmak İster? and atv",
+   "duration": 9008,
+   "full": true,
+   "published": "2026-12-26T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Clu6CU_IM8M/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Clu6CU_IM8M",
+   "embeddable": true
+  },
+  {
+   "id": "5GMOzuyNUbw",
+   "title": "Güller ve Günahlar 47. Bölüm - Full Bölüm",
+   "series": "Güller ve Günahlar",
+   "episode": 47,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "Güller ve Günahlar",
+   "duration": 8699,
+   "full": true,
+   "published": "2026-12-26T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/5GMOzuyNUbw/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=5GMOzuyNUbw",
+   "embeddable": true
+  },
+  {
+   "id": "Cfu7Txocjn4",
+   "title": "Ali İhsan Varol ile Kumbara 68. Bölüm",
+   "series": "Ali İhsan Varol ile Kumbara",
+   "episode": 68,
+   "channel": "NOW",
+   "channel_id": "NOW.tr",
+   "source": "Ali İhsan Varol ile Kumbara",
+   "duration": 5998,
+   "full": true,
+   "published": "2026-12-26T19:15:39+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Cfu7Txocjn4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Cfu7Txocjn4",
    "embeddable": false
   },
   {
@@ -570,6 +630,21 @@
    "embeddable": false
   },
   {
+   "id": "jFmbKLnJbM8",
+   "title": "Güneşin Doğduğu Yer 14. Bölüm",
+   "series": "Güneşin Doğduğu Yer",
+   "episode": 14,
+   "channel": "ATV",
+   "channel_id": "ATV.tr",
+   "source": "Güneşin Doğduğu Yer",
+   "duration": 8701,
+   "full": true,
+   "published": "2026-12-24T21:16:45+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/jFmbKLnJbM8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=jFmbKLnJbM8",
+   "embeddable": true
+  },
+  {
    "id": "fyC_j_eLqVI",
    "title": "Güneşli Günler 2. Bölüm @trt1",
    "series": "Güneşli Günler",
@@ -717,21 +792,6 @@
    "published": "2026-12-24T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/J1JNcuS-Hdw/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=J1JNcuS-Hdw",
-   "embeddable": true
-  },
-  {
-   "id": "jFmbKLnJbM8",
-   "title": "Güneşin Doğduğu Yer 14. Bölüm",
-   "series": "Güneşin Doğduğu Yer",
-   "episode": 14,
-   "channel": "ATV",
-   "channel_id": "ATV.tr",
-   "source": "Güneşin Doğduğu Yer and atv",
-   "duration": 8701,
-   "full": true,
-   "published": "2026-12-24T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/jFmbKLnJbM8/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=jFmbKLnJbM8",
    "embeddable": true
   },
   {
@@ -4577,126 +4637,6 @@
    "thumbnail": "https://i.ytimg.com/vi/in14r_-mA5w/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=in14r_-mA5w",
    "embeddable": false
-  },
-  {
-   "id": "TAAThIM21s8",
-   "title": "Küçük Hesaplar 1. Bölüm (Uzun Versiyon)",
-   "series": "Küçük Hesaplar",
-   "episode": 1,
-   "channel": "Star TV",
-   "channel_id": "StarTV.tr",
-   "source": "Küçük Hesaplar",
-   "duration": 14792,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/TAAThIM21s8/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=TAAThIM21s8",
-   "embeddable": true
-  },
-  {
-   "id": "vGSNOakPRsE",
-   "title": "En İyi Ben Pişiririm 89. Bölüm | 26 Kasım 2026",
-   "series": "En İyi Ben Pişiririm",
-   "episode": 89,
-   "channel": "Kanal 7",
-   "channel_id": "Kanal7.tr",
-   "source": "Kanal 7",
-   "duration": 3571,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/vGSNOakPRsE/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=vGSNOakPRsE",
-   "embeddable": true
-  },
-  {
-   "id": "MPHFOs1eeC4",
-   "title": "Güneşin Doğduğu Yer 10. Bölüm",
-   "series": "Güneşin Doğduğu Yer",
-   "episode": 10,
-   "channel": "ATV",
-   "channel_id": "ATV.tr",
-   "source": "Güneşin Doğduğu Yer and atv",
-   "duration": 8660,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/MPHFOs1eeC4/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=MPHFOs1eeC4",
-   "embeddable": true
-  },
-  {
-   "id": "r4jbWifFthw",
-   "title": "Sevdiğim Sensin 26. Bölüm",
-   "series": "Sevdiğim Sensin",
-   "episode": 26,
-   "channel": "Star TV",
-   "channel_id": "StarTV.tr",
-   "source": "Sevdiğim Sensin",
-   "duration": 8412,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/r4jbWifFthw/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=r4jbWifFthw",
-   "embeddable": false
-  },
-  {
-   "id": "rSrkSOgS2oc",
-   "title": "Çağla ile Yeni Bir Gün 1712. Bölüm",
-   "series": "Çağla ile Yeni Bir Gün",
-   "episode": 1712,
-   "channel": "NOW",
-   "channel_id": "NOW.tr",
-   "source": "Çağla ile Yeni Bir Gün",
-   "duration": 4485,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/rSrkSOgS2oc/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=rSrkSOgS2oc",
-   "embeddable": false
-  },
-  {
-   "id": "BN9po0OGGrI",
-   "title": "Temizlik Benim İşim 14. Bölüm | 26.11.2026 @tv8TemizlikBenimİsim",
-   "series": "Temizlik Benim İşim",
-   "episode": 14,
-   "channel": "TV8",
-   "channel_id": "TV8.tr",
-   "source": "TemizlikBenimİsim and TV8",
-   "duration": 7021,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/BN9po0OGGrI/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=BN9po0OGGrI",
-   "embeddable": false
-  },
-  {
-   "id": "NQsg66pBODc",
-   "title": "Zuhal Topal'la Yemekteyiz 1139. Bölüm | 26.11.2026 @Yemekteyiz ​",
-   "series": "Zuhal Topal'la Yemekteyiz",
-   "episode": 1139,
-   "channel": "TV8",
-   "channel_id": "TV8.tr",
-   "source": "Zuhal Topal'la Yemekteyiz",
-   "duration": 7337,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/NQsg66pBODc/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=NQsg66pBODc",
-   "embeddable": false
-  },
-  {
-   "id": "vq2JLyabOKE",
-   "title": "Gelin Evi 1813. Bölüm | 26 Kasım 2026",
-   "series": "Gelin Evi",
-   "episode": 1813,
-   "channel": "Show TV",
-   "channel_id": "ShowTV.tr",
-   "source": "Gelin Evi and Show TV",
-   "duration": 6639,
-   "full": true,
-   "published": "2026-11-26T20:00:00+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/vq2JLyabOKE/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=vq2JLyabOKE",
-   "embeddable": true
   }
  ],
  "platforms": [
@@ -4873,6 +4813,16 @@
    "embeddable": true
   },
   {
+   "id": "wGCkLXXS10Y",
+   "title": "Biz Böyleyiz",
+   "full_title": "Biz Böyleyiz | Özge Özpirinçci & Engin Öztürk | Komedi ve Dram [4K]",
+   "owner": "Avşar Film",
+   "duration": 6635,
+   "thumbnail": "https://i.ytimg.com/vi/wGCkLXXS10Y/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=wGCkLXXS10Y",
+   "embeddable": true
+  },
+  {
    "id": "jj_FQRjvC4I",
    "title": "Aşk Filmlerinin Unutulmaz Yönetmeni",
    "full_title": "Aşk Filmlerinin Unutulmaz Yönetmeni | Şener Şen, Pıtırcık Akerman | Türk Filmi | Full HD",
@@ -4930,16 +4880,6 @@
    "duration": 6414,
    "thumbnail": "https://i.ytimg.com/vi/WdGv4-VTCLI/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=WdGv4-VTCLI",
-   "embeddable": true
-  },
-  {
-   "id": "30XH7HUiUsw",
-   "title": "Çocuklar Sana Emanet",
-   "full_title": "Çocuklar Sana Emanet | Engin Akyürek & Hilal Altınbilek Tek Parça HD İzle",
-   "owner": "Avşar Film",
-   "duration": 6296,
-   "thumbnail": "https://i.ytimg.com/vi/30XH7HUiUsw/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=30XH7HUiUsw",
    "embeddable": true
   }
  ]
