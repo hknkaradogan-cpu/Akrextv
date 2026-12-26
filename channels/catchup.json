@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-26T10:34:13+00:00",
+ "updated": "2026-12-26T17:49:44+00:00",
  "days": 30,
  "items": [
   {
@@ -169,6 +169,21 @@
    "embeddable": false
   },
   {
+   "id": "cytHpfDQFwI",
+   "title": "#YENİDEN Baba Ocağı 46. Bölüm",
+   "series": "Baba Ocağı",
+   "episode": 46,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Baba Ocağı",
+   "duration": 4490,
+   "full": true,
+   "published": "2026-12-25T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/cytHpfDQFwI/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=cytHpfDQFwI",
+   "embeddable": true
+  },
+  {
    "id": "9ELVTVWsdDI",
    "title": "Ali İhsan Varol ile Kumbara 67. Bölüm",
    "series": "Ali İhsan Varol ile Kumbara",
@@ -255,7 +270,6 @@
    "source": "Annemizi Saklarken",
    "duration": 7386,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-25T11:02:30+00:00",
    "thumbnail": "https://i.ytimg.com/vi/EtHuU6v2Q1g/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=EtHuU6v2Q1g",
@@ -378,7 +392,6 @@
    "source": "Sensiz Olmaz Hint Dizisi",
    "duration": 5743,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-25T11:02:30+00:00",
    "thumbnail": "https://i.ytimg.com/vi/lRS3Eynmo-s/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=lRS3Eynmo-s",
@@ -558,8 +571,8 @@
   },
   {
    "id": "fyC_j_eLqVI",
-   "title": "Güneşli Günler 2. Bölüm @trt1",
-   "series": "Güneşli Günler",
+   "title": "Güneşli Günler 2. Bölüm @trt1",
+   "series": "Güneşli Günler",
    "episode": 2,
    "channel": "TRT 1",
    "channel_id": "TRT1.tr",
