@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-26T22:22:44+00:00",
+ "updated": "2026-12-27T06:29:21+00:00",
  "days": 30,
  "items": [
   {
@@ -636,7 +636,7 @@
    "episode": 14,
    "channel": "ATV",
    "channel_id": "ATV.tr",
-   "source": "Güneşin Doğduğu Yer",
+   "source": "Güneşin Doğduğu Yer and atv",
    "duration": 8701,
    "full": true,
    "published": "2026-12-24T21:16:45+00:00",
@@ -3618,6 +3618,21 @@
    "embeddable": true
   },
   {
+   "id": "ATgYz5u9NTk",
+   "title": "Gelin Evi 1820. Bölüm | 7 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1820,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 7030,
+   "full": true,
+   "published": "2026-12-07T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/ATgYz5u9NTk/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=ATgYz5u9NTk",
+   "embeddable": true
+  },
+  {
    "id": "w_HeIrEidm0",
    "title": "Kod Adı Kırlangıç 97. Bölüm @trt1",
    "series": "Kod Adı Kırlangıç",
@@ -3960,6 +3975,21 @@
    "published": "2026-12-04T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/OhWNAUss6UY/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=OhWNAUss6UY",
+   "embeddable": true
+  },
+  {
+   "id": "xu9npO26unI",
+   "title": "Gelin Evi 1819. Bölüm | 4 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1819,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6950,
+   "full": true,
+   "published": "2026-12-04T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/xu9npO26unI/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=xu9npO26unI",
    "embeddable": true
   },
   {
@@ -4353,6 +4383,21 @@
    "embeddable": false
   },
   {
+   "id": "s_JtIcdWGNY",
+   "title": "Gelin Evi 1815. Bölüm | 30 Kasım 2026",
+   "series": "Gelin Evi",
+   "episode": 1815,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6783,
+   "full": true,
+   "published": "2026-11-30T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/s_JtIcdWGNY/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=s_JtIcdWGNY",
+   "embeddable": true
+  },
+  {
    "id": "A3MBwhhNbwU",
    "title": "Teşkilat 195. Bölüm @trt1",
    "series": "Teşkilat",
@@ -4620,6 +4665,21 @@
    "published": "2026-11-27T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/G5n0iq5Wmso/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=G5n0iq5Wmso",
+   "embeddable": true
+  },
+  {
+   "id": "J_iB_erDp8U",
+   "title": "Gelin Evi 1814. Bölüm | 27 Kasım 2026",
+   "series": "Gelin Evi",
+   "episode": 1814,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6613,
+   "full": true,
+   "published": "2026-11-27T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/J_iB_erDp8U/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=J_iB_erDp8U",
    "embeddable": true
   },
   {
