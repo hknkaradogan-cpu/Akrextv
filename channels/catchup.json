@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-27T13:55:38+00:00",
+ "updated": "2026-12-27T19:59:06+00:00",
  "days": 30,
  "items": [
   {
@@ -16,6 +16,21 @@
    "published": "2026-12-27T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/TmNe3bW8OUQ/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=TmNe3bW8OUQ",
+   "embeddable": true
+  },
+  {
+   "id": "cdcythlnjKA",
+   "title": "Kod Adı Kırlangıç 100. Bölüm @trt1",
+   "series": "Kod Adı Kırlangıç",
+   "episode": 100,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "Kod Adı Kırlangıç",
+   "duration": 4274,
+   "full": true,
+   "published": "2026-12-27T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/cdcythlnjKA/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=cdcythlnjKA",
    "embeddable": true
   },
   {
@@ -3078,6 +3093,21 @@
    "embeddable": false
   },
   {
+   "id": "-R_MQYXpSUo",
+   "title": "Zuhal Topal'la Yemekteyiz 1150. Bölüm | 11.12.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1150,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz",
+   "duration": 7335,
+   "full": true,
+   "published": "2026-12-11T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/-R_MQYXpSUo/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=-R_MQYXpSUo",
+   "embeddable": false
+  },
+  {
    "id": "OT_qp7CZPJI",
    "title": "Kazara Aşk 1. Bölüm (4K)",
    "series": "Kazara Aşk",
@@ -4441,6 +4471,21 @@
    "thumbnail": "https://i.ytimg.com/vi/s_JtIcdWGNY/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=s_JtIcdWGNY",
    "embeddable": true
+  },
+  {
+   "id": "1kA1vDoKUFQ",
+   "title": "Zuhal Topal'la Yemekteyiz 1141. Bölüm | 30.11.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1141,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz and TV8",
+   "duration": 7390,
+   "full": true,
+   "published": "2026-11-30T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/1kA1vDoKUFQ/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=1kA1vDoKUFQ",
+   "embeddable": false
   },
   {
    "id": "A3MBwhhNbwU",
