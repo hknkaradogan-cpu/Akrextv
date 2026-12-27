@@ -1,8 +1,23 @@
 {
  "version": 2,
- "updated": "2026-12-27T06:29:21+00:00",
+ "updated": "2026-12-27T13:55:38+00:00",
  "days": 30,
  "items": [
+  {
+   "id": "TmNe3bW8OUQ",
+   "title": "Pazar Gezmesi 55. Bölüm I Fedon",
+   "series": "Pazar Gezmesi",
+   "episode": 55,
+   "channel": "Kanal D",
+   "channel_id": "KanalD.tr",
+   "source": "KanalD",
+   "duration": 2861,
+   "full": true,
+   "published": "2026-12-27T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/TmNe3bW8OUQ/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=TmNe3bW8OUQ",
+   "embeddable": true
+  },
   {
    "id": "SbZXByxZebk",
    "title": "En İyi Ben Pişiririm 110. Bölüm | 25 Aralık 2026",
@@ -1185,6 +1200,21 @@
    "embeddable": true
   },
   {
+   "id": "hq3H0bMX6KM",
+   "title": "Anne Yarısı 13. Bölüm",
+   "series": "Anne",
+   "episode": 13,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Anne Yarısı",
+   "duration": 8436,
+   "full": true,
+   "published": "2026-12-22T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/hq3H0bMX6KM/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=hq3H0bMX6KM",
+   "embeddable": false
+  },
+  {
    "id": "G6v9oEGo-V8",
    "title": "Ali İhsan Varol ile Kumbara 64. Bölüm",
    "series": "Ali İhsan Varol ile Kumbara",
@@ -1232,7 +1262,7 @@
   {
    "id": "VDuBvuN4YN8",
    "title": "Evlilik Güzeldir 15. Bölüm @trt1",
-   "series": "Evlilik Güzeldir",
+   "series": "Evlilik Güzeldir I",
    "episode": 15,
    "channel": "TRT 1",
    "channel_id": "TRT1.tr",
@@ -2509,7 +2539,7 @@
   {
    "id": "NbndzuHLKKU",
    "title": "Evlilik Güzeldir 14. Bölüm @trt1",
-   "series": "Evlilik Güzeldir",
+   "series": "Evlilik Güzeldir I",
    "episode": 14,
    "channel": "TRT 1",
    "channel_id": "TRT1.tr",
@@ -3515,7 +3545,7 @@
   {
    "id": "HWabK42QbY0",
    "title": "Evlilik Güzeldir 13. Bölüm @trt1",
-   "series": "Evlilik Güzeldir",
+   "series": "Evlilik Güzeldir I",
    "episode": 13,
    "channel": "TRT 1",
    "channel_id": "TRT1.tr",
@@ -3750,6 +3780,21 @@
    "published": "2026-12-06T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/LXWWpJKqhcc/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=LXWWpJKqhcc",
+   "embeddable": true
+  },
+  {
+   "id": "6qJyW3G3VFY",
+   "title": "Aşk ve Mavi 60. Bölüm  @atvturkiye",
+   "series": "Aşk ve Mavi",
+   "episode": 60,
+   "channel": "ATV",
+   "channel_id": "ATV.tr",
+   "source": "Aşk ve Mavi",
+   "duration": 9344,
+   "full": true,
+   "published": "2026-12-06T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/6qJyW3G3VFY/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=6qJyW3G3VFY",
    "embeddable": true
   },
   {
@@ -4220,7 +4265,7 @@
   {
    "id": "FexUS6mWCTU",
    "title": "Evlilik Güzeldir 12. Bölüm @trt1",
-   "series": "Evlilik Güzeldir",
+   "series": "Evlilik Güzeldir I",
    "episode": 12,
    "channel": "TRT 1",
    "channel_id": "TRT1.tr",
@@ -4681,22 +4726,6 @@
    "thumbnail": "https://i.ytimg.com/vi/J_iB_erDp8U/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=J_iB_erDp8U",
    "embeddable": true
-  },
-  {
-   "id": "in14r_-mA5w",
-   "title": "Kıskanmak 14. Bölüm",
-   "series": "Kıskanmak",
-   "episode": 14,
-   "channel": "NOW",
-   "channel_id": "NOW.tr",
-   "source": "Kıskanmak and NOW",
-   "duration": 8192,
-   "full": true,
-   "approx_date": true,
-   "published": "2026-11-27T11:02:30+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/in14r_-mA5w/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=in14r_-mA5w",
-   "embeddable": false
   }
  ],
  "platforms": [
