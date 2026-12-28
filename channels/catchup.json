@@ -1,8 +1,38 @@
 {
  "version": 2,
- "updated": "2026-12-28T01:39:31+00:00",
+ "updated": "2026-12-28T12:22:08+00:00",
  "days": 30,
  "items": [
+  {
+   "id": "d1f0sN0cbao",
+   "title": "Çağla ile Yeni Bir Gün 1734. Bölüm",
+   "series": "Çağla ile Yeni Bir Gün",
+   "episode": 1734,
+   "channel": "NOW",
+   "channel_id": "NOW.tr",
+   "source": "Çağla ile Yeni Bir Gün",
+   "duration": 4542,
+   "full": true,
+   "published": "2026-12-28T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/d1f0sN0cbao/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=d1f0sN0cbao",
+   "embeddable": false
+  },
+  {
+   "id": "gHM6d46U4Bc",
+   "title": "Gelin Evi 1835. Bölüm | 28 Aralık 2026",
+   "series": "Gelin Evi",
+   "episode": 1835,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Gelin Evi and Show TV",
+   "duration": 6900,
+   "full": true,
+   "published": "2026-12-28T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/gHM6d46U4Bc/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=gHM6d46U4Bc",
+   "embeddable": true
+  },
   {
    "id": "TmNe3bW8OUQ",
    "title": "Pazar Gezmesi 55. Bölüm I Fedon",
@@ -61,6 +91,36 @@
    "published": "2026-12-27T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/vCq47M8txLY/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=vCq47M8txLY",
+   "embeddable": true
+  },
+  {
+   "id": "mRzWQCXRDuM",
+   "title": "Lezzetli Tavsiye 126. Bölüm (Diyarbakır)",
+   "series": "Lezzetli Tavsiye",
+   "episode": 126,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3192,
+   "full": true,
+   "published": "2026-12-27T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/mRzWQCXRDuM/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=mRzWQCXRDuM",
+   "embeddable": true
+  },
+  {
+   "id": "A121CR392-8",
+   "title": "3'te 3 249. Bölüm",
+   "series": "3'te 3",
+   "episode": 249,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3872,
+   "full": true,
+   "published": "2026-12-27T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/A121CR392-8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=A121CR392-8",
    "embeddable": true
   },
   {
@@ -4516,6 +4576,21 @@
    "thumbnail": "https://i.ytimg.com/vi/1kA1vDoKUFQ/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=1kA1vDoKUFQ",
    "embeddable": false
+  },
+  {
+   "id": "nNF_kk_gjqY",
+   "title": "En İyi Ben Pişiririm 91. Bölüm | 30 Kasım 2026",
+   "series": "En İyi Ben Pişiririm",
+   "episode": 91,
+   "channel": "Kanal 7",
+   "channel_id": "Kanal7.tr",
+   "source": "Kanal 7",
+   "duration": 3379,
+   "full": true,
+   "published": "2026-11-30T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/nNF_kk_gjqY/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=nNF_kk_gjqY",
+   "embeddable": true
   },
   {
    "id": "A3MBwhhNbwU",
