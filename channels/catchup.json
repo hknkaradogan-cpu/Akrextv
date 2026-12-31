@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-30T23:59:18+00:00",
+ "updated": "2026-12-31T07:15:59+00:00",
  "days": 30,
  "items": [
   {
@@ -28,7 +28,6 @@
    "source": "Kazara Aşk",
    "duration": 16186,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-30T17:16:14+00:00",
    "thumbnail": "https://i.ytimg.com/vi/Yb2FOfIMsng/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=Yb2FOfIMsng",
@@ -232,7 +231,6 @@
    "source": "Kara Ekmek",
    "duration": 5867,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-30T17:16:14+00:00",
    "thumbnail": "https://i.ytimg.com/vi/9PyfcGcVF8I/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=9PyfcGcVF8I",
@@ -241,7 +239,7 @@
   {
    "id": "pvUFzRhCJyg",
    "title": "Müge Anlı ile Tatlı Sert 1447. Bölüm - atv",
-   "series": "Müge Anlı ile Tatlı Sert",
+   "series": "Müge Anlı İle Tatlı Sert",
    "episode": 1447,
    "channel": "ATV",
    "channel_id": "ATV.tr",
@@ -554,6 +552,21 @@
    "thumbnail": "https://i.ytimg.com/vi/cpV4z_xKdeA/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=cpV4z_xKdeA",
    "embeddable": false
+  },
+  {
+   "id": "391ud5m_Xzs",
+   "title": "Rüya Gibi 25. Bölüm | 4K Özel Versiyon",
+   "series": "Rüya Gibi",
+   "episode": 25,
+   "channel": "Show TV",
+   "channel_id": "ShowTV.tr",
+   "source": "Rüya Gibi",
+   "duration": 2428,
+   "full": true,
+   "published": "2026-12-29T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/391ud5m_Xzs/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=391ud5m_Xzs",
+   "embeddable": true
   },
   {
    "id": "yLngZ3rxaII",
@@ -2788,6 +2801,21 @@
    "embeddable": false
   },
   {
+   "id": "n2D_ZSyhoig",
+   "title": "Gel Konuşalım 53. Bölüm | 18 Aralık 2026 @GelKonusalim",
+   "series": "Gel Konuşalım",
+   "episode": 53,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Gel Konuşalım and TV8",
+   "duration": 3333,
+   "full": true,
+   "published": "2026-12-18T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/n2D_ZSyhoig/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=n2D_ZSyhoig",
+   "embeddable": true
+  },
+  {
    "id": "3f_WvddCzjE",
    "title": "Çağla ile Yeni Bir Gün 1728. Bölüm",
    "series": "Çağla ile Yeni Bir Gün",
@@ -3659,6 +3687,21 @@
    "embeddable": false
   },
   {
+   "id": "Pt7yi_jg_eo",
+   "title": "Gel Konuşalım 49. Bölüm | 14 Aralık 2026 @GelKonusalim",
+   "series": "Gel Konuşalım",
+   "episode": 49,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Gel Konuşalım and TV8",
+   "duration": 5351,
+   "full": true,
+   "published": "2026-12-14T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Pt7yi_jg_eo/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Pt7yi_jg_eo",
+   "embeddable": true
+  },
+  {
    "id": "ZtFDrMr6Ku8",
    "title": "Kod Adı Kırlangıç 98. Bölüm @trt1",
    "series": "Kod Adı Kırlangıç",
@@ -4302,6 +4345,21 @@
    "published": "2026-12-09T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/qK15OcFUaCc/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=qK15OcFUaCc",
+   "embeddable": true
+  },
+  {
+   "id": "I45zhugjJe0",
+   "title": "Gel Konuşalım 46. Bölüm | 9 Aralık 2026 @GelKonusalim",
+   "series": "Gel Konuşalım",
+   "episode": 46,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Gel Konuşalım and TV8",
+   "duration": 5704,
+   "full": true,
+   "published": "2026-12-09T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/I45zhugjJe0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=I45zhugjJe0",
    "embeddable": true
   },
   {
@@ -5218,6 +5276,21 @@
    "thumbnail": "https://i.ytimg.com/vi/lAMRzW3GUpE/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=lAMRzW3GUpE",
    "embeddable": true
+  },
+  {
+   "id": "2Ne2bmYYJA8",
+   "title": "Zuhal Topal'la Yemekteyiz 1142. Bölüm | 01.12.2026 @Yemekteyiz ​",
+   "series": "Zuhal Topal'la Yemekteyiz",
+   "episode": 1142,
+   "channel": "TV8",
+   "channel_id": "TV8.tr",
+   "source": "Zuhal Topal'la Yemekteyiz",
+   "duration": 7342,
+   "full": true,
+   "published": "2026-12-01T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/2Ne2bmYYJA8/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=2Ne2bmYYJA8",
+   "embeddable": false
   }
  ],
  "platforms": [
