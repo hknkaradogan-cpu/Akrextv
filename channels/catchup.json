@@ -1,8 +1,40 @@
 {
  "version": 2,
- "updated": "2026-12-31T23:52:32+00:00",
+ "updated": "2027-01-01T07:36:15+00:00",
  "days": 30,
  "items": [
+  {
+   "id": "JGnUXCnVj70",
+   "title": "#YENİDEN Baba Ocağı 40. Bölüm",
+   "series": "Baba Ocağı",
+   "episode": 40,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Baba Ocağı",
+   "duration": 5483,
+   "full": true,
+   "approx_date": true,
+   "published": "2027-01-01T07:36:15+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/JGnUXCnVj70/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=JGnUXCnVj70",
+   "embeddable": true
+  },
+  {
+   "id": "pZutKOu5Qio",
+   "title": "Aşk ve Mavi 25. Bölüm @atvturkiye",
+   "series": "Aşk ve Mavi",
+   "episode": 25,
+   "channel": "ATV",
+   "channel_id": "ATV.tr",
+   "source": "Aşk ve Mavi",
+   "duration": 9493,
+   "full": true,
+   "approx_date": true,
+   "published": "2027-01-01T07:36:15+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/pZutKOu5Qio/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=pZutKOu5Qio",
+   "embeddable": true
+  },
   {
    "id": "VHBEVFJOrlo",
    "title": "En İyi Ben Pişiririm 114. Bölüm | 31 Aralık 2026",
@@ -453,7 +485,6 @@
    "source": "Halef: Köklerin Çağrısı and NOW",
    "duration": 8423,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-30T17:16:14+00:00",
    "thumbnail": "https://i.ytimg.com/vi/jIjax76kzQM/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=jIjax76kzQM",
@@ -1431,7 +1462,6 @@
    "source": "TRT 1",
    "duration": 3162,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-25T11:02:30+00:00",
    "thumbnail": "https://i.ytimg.com/vi/sC27E3FIu_U/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=sC27E3FIu_U",
@@ -1707,7 +1737,6 @@
    "source": "NOW",
    "duration": 7796,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-25T11:02:30+00:00",
    "thumbnail": "https://i.ytimg.com/vi/Rsxd8H2OrcI/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=Rsxd8H2OrcI",
@@ -3976,7 +4005,6 @@
    "source": "Kim Milyoner Olmak İster? and atv",
    "duration": 8752,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-13T11:02:30+00:00",
    "thumbnail": "https://i.ytimg.com/vi/lJC0AYbc6D0/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=lJC0AYbc6D0",
@@ -5420,11 +5448,6 @@
    "url": "https://www.izle7.com"
   },
   {
-   "name": "ATV",
-   "channel_id": "ATV.tr",
-   "url": "https://www.atv.com.tr/diziler"
-  },
-  {
    "name": "NOW",
    "channel_id": "NOW.tr",
    "url": "https://www.nowtv.com.tr/diziler"
@@ -5547,6 +5570,16 @@
    "embeddable": true
   },
   {
+   "id": "GagCx7rMfjg",
+   "title": "Kızım ve Ben",
+   "full_title": "Kızım ve Ben | Cüneyt Arkın, Gülşen Bubikoğlu | Türk Filmi | Full HD",
+   "owner": "Erler Film Türker İnanoğlu",
+   "duration": 6960,
+   "thumbnail": "https://i.ytimg.com/vi/GagCx7rMfjg/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=GagCx7rMfjg",
+   "embeddable": true
+  },
+  {
    "id": "_hBUgycpATk",
    "title": "Babam ve Oğlum",
    "full_title": "Babam ve Oğlum | Full HD | Çetin Tekindor & Fikret Kuşkan & Hümeyra | Çağan Irmak Filmi",
@@ -5624,16 +5657,6 @@
    "duration": 6520,
    "thumbnail": "https://i.ytimg.com/vi/mQHwEFK0opM/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=mQHwEFK0opM",
-   "embeddable": true
-  },
-  {
-   "id": "o_tB6fARtjk",
-   "title": "Selamsız Bandosu",
-   "full_title": "Selamsız Bandosu | Şener Şen, Ali Uyandıran | Türk Filmi | Full HD",
-   "owner": "Erler Film Türker İnanoğlu",
-   "duration": 6457,
-   "thumbnail": "https://i.ytimg.com/vi/o_tB6fARtjk/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=o_tB6fARtjk",
    "embeddable": true
   }
  ]
