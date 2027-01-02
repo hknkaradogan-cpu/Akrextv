@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2027-01-02T00:05:05+00:00",
+ "updated": "2027-01-02T07:01:44+00:00",
  "days": 30,
  "items": [
   {
@@ -106,6 +106,21 @@
    "published": "2027-01-01T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/Ce-dAVEF-cI/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=Ce-dAVEF-cI",
+   "embeddable": true
+  },
+  {
+   "id": "Ev_xAht_tUA",
+   "title": "Fatih Savaş ile Sabah Sohbetleri 210. Bölüm",
+   "series": "Fatih Savaş ile Sabah Sohbetleri",
+   "episode": 210,
+   "channel": "NOW",
+   "channel_id": "NOW.tr",
+   "source": "NOW",
+   "duration": 2762,
+   "full": true,
+   "published": "2027-01-01T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Ev_xAht_tUA/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Ev_xAht_tUA",
    "embeddable": true
   },
   {
