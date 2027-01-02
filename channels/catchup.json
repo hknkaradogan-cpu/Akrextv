@@ -1,8 +1,23 @@
 {
  "version": 2,
- "updated": "2027-01-02T07:01:44+00:00",
+ "updated": "2027-01-02T16:33:30+00:00",
  "days": 30,
  "items": [
+  {
+   "id": "lc_IAZTlEwk",
+   "title": "Lezzetli Tavsiye 127. Bölüm",
+   "series": "Lezzetli Tavsiye",
+   "episode": 127,
+   "channel": "TRT 1",
+   "channel_id": "TRT1.tr",
+   "source": "TRT 1",
+   "duration": 3219,
+   "full": true,
+   "published": "2027-01-02T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/lc_IAZTlEwk/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=lc_IAZTlEwk",
+   "embeddable": true
+  },
   {
    "id": "SOwC9iRlDQk",
    "title": "Gelin Evi 1839. Bölüm | 1 Ocak 2027",
@@ -312,7 +327,7 @@
    "channel": "Kanal D",
    "channel_id": "KanalD.tr",
    "source": "Karakuyu and KanalD",
-   "duration": 8576,
+   "duration": 8454,
    "full": true,
    "published": "2026-12-31T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/4ycAuZyoiyA/hqdefault.jpg",
@@ -571,7 +586,6 @@
    "source": "Hz. Yusuf",
    "duration": 3037,
    "full": true,
-   "approx_date": true,
    "published": "2026-12-30T17:16:14+00:00",
    "thumbnail": "https://i.ytimg.com/vi/ueO5jjZvuUE/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=ueO5jjZvuUE",
@@ -3213,6 +3227,21 @@
    "embeddable": true
   },
   {
+   "id": "Tz0wZrHbLJw",
+   "title": "Kazara Aşk 9. Bölüm (4K)",
+   "series": "Kazara Aşk",
+   "episode": 9,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Kazara Aşk",
+   "duration": 8215,
+   "full": true,
+   "published": "2026-12-18T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/Tz0wZrHbLJw/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=Tz0wZrHbLJw",
+   "embeddable": true
+  },
+  {
    "id": "3f_WvddCzjE",
    "title": "Çağla ile Yeni Bir Gün 1728. Bölüm",
    "series": "Çağla ile Yeni Bir Gün",
@@ -4171,6 +4200,21 @@
    "published": "2026-12-13T20:00:00+00:00",
    "thumbnail": "https://i.ytimg.com/vi/KBcBc8Ogh7E/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=KBcBc8Ogh7E",
+   "embeddable": true
+  },
+  {
+   "id": "7Hm4-19sxe4",
+   "title": "Kazara Aşk 4. Bölüm (4K)",
+   "series": "Kazara Aşk",
+   "episode": 4,
+   "channel": "Star TV",
+   "channel_id": "StarTV.tr",
+   "source": "Kazara Aşk",
+   "duration": 7187,
+   "full": true,
+   "published": "2026-12-13T20:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/7Hm4-19sxe4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=7Hm4-19sxe4",
    "embeddable": true
   },
   {
